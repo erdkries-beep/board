@@ -140,6 +140,87 @@ function patchDashboardHtml(source) {
     "treemap(tmH, tmItems.filter(item => String(item.k || '').toUpperCase() !== String.fromCharCode(71,73,76,68)))");
   html = html.replace(/<\/body\s*>/i, "<scr" + "ipt>" + "\n(function () {\n  \"use strict\";\n  const excluded = String.fromCharCode(71, 73, 76, 68);\n  const isExcluded = item => String(item && (item.k ?? item.ticker ?? item.name ?? \"\")).trim().toUpperCase() === excluded;\n  function installTreemapExclusion() {\n    try {\n      if (typeof treemap !== \"function\") return false;\n      if (treemap.__strategyTickerFiltered) return true;\n      const previous = treemap;\n      const filteringTreemap = function(host, items, ...rest) {\n        const filtered = Array.isArray(items) ? items.filter(item => !isExcluded(item)) : items;\n        return previous.call(this, host, filtered, ...rest);\n      };\n      filteringTreemap.__strategyTickerFiltered = true;\n      treemap = filteringTreemap;\n      return treemap === filteringTreemap;\n    } catch (_) { return false; }\n  }\n  function removeStrayCells() {\n    const headings = document.querySelectorAll(\"h2,h3,h4\");\n    for (const heading of headings) {\n      if (!/트리맵/.test(heading.textContent || \"\")) continue;\n      const card = heading.closest(\".card\") || heading.parentElement;\n      if (!card) continue;\n      const wrap = card.querySelector(\".tmwrap, .treemap, .treemap-container\");\n      if (!wrap) continue;\n      const labels = wrap.querySelectorAll(\".tk, .ticker, .symbol, [data-ticker]\");\n      for (const label of labels) {\n        const symbol = String(label.getAttribute(\"data-ticker\") || label.textContent || \"\").trim().toUpperCase();\n        if (symbol !== excluded) continue;\n        const cell = label.closest(\".tmcell, .treemap-cell, [data-ticker]\");\n        if (cell && cell !== wrap) cell.remove();\n      }\n    }\n  }\n  let installed = false;\n  function reconcile() {\n    if (!installed) {\n      installed = installTreemapExclusion();\n      if (installed) {\n        try {\n          if (typeof render === \"function\") {\n            const x = window.scrollX, y = window.scrollY;\n            render();\n            if (window.scrollY !== y) window.scrollTo(x, y);\n          }\n        } catch (_) {}\n      }\n    }\n    removeStrayCells();\n  }\n  let queued = false;\n  const observer = new MutationObserver(() => {\n    if (queued) return;\n    queued = true;\n    requestAnimationFrame(() => { queued = false; reconcile(); });\n  });\n  observer.observe(document.body, {subtree:true,childList:true});\n  window.addEventListener(\"pageshow\", reconcile);\n  reconcile();\n})();" + "</scr" + "ipt></body>");
 
+
+  // Weekly record reconciliation. Untimestamped or stale position snapshots must not override current source rows.
+  const weeklyReplace = (from, to) => { if (html.includes(from)) html = html.replace(from, to); };
+  weeklyReplace("const botPx = {};", `const botPx = {};
+  const botFresh = new Set();
+  const quoteFresh = raw => {
+    const v = String(raw == null ? "" : raw).trim();
+    if (!v) return false;
+    const now = new Date();
+    const today = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+    const num = t => Number(today.find(p => p.type === t).value);
+    const y = num("year"), m = num("month"), d = num("day");
+    const day = Date.UTC(y,m-1,d);
+    let q = null;
+    const full = v.match(/^(\\d{4})[.\\/\u002d]\\s*(\\d{1,2})[.\\/\u002d]\\s*(\\d{1,2})/);
+    const short = v.match(/^(\\d{1,2})[.\\/\u002d]\\s*(\\d{1,2})(?:\\s|$)/);
+    if (full) q = Date.UTC(+full[1],+full[2]-1,+full[3]);
+    else if (short) {
+      q = Date.UTC(y,+short[1]-1,+short[2]);
+      if (q > day + 86400000) q = Date.UTC(y-1,+short[1]-1,+short[2]);
+    } else {
+      const parsed = Date.parse(v);
+      if (Number.isFinite(parsed)) {
+        const parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(parsed));
+        const p = t => Number(parts.find(x=>x.type===t).value);
+        q = Date.UTC(p("year"),p("month")-1,p("day"));
+      }
+    }
+    const weekday = new Date(day).getUTCDay();\n    const maxDays = weekday === 0 ? 2 : weekday === 6 ? 1 : 0;\n    return q !== null && q <= day && day-q <= maxDays*86400000;
+  };`);
+  weeklyReplace('const px0 = toNum(r[cm.P]), c0 = closeOf0(tk);',
+    'if (cm.C < 0 || !quoteFresh(r[cm.C])) return;\n      const px0 = toNum(r[cm.P]), c0 = closeOf0(tk);');
+  weeklyReplace('botPx[tk] = px0; botPx[tk.replace(/\\.0$/, "")] = px0;',
+    'botPx[tk] = px0; botPx[tk.replace(/\\.0$/, "")] = px0; botFresh.add(tk); botFresh.add(tk.replace(/\\.0$/, ""));');
+  weeklyReplace('if (pb >= 0) addPort(rows.slice(pb + 1, nextMarker(pb)));',
+    `if (pb >= 0) addPort(rows.slice(pb + 1, nextMarker(pb)));
+  // If the position feed is stale, use the current target table for price, not old position rows.
+  for (const t of tgtSJ.concat(tgtDG)) {
+    const k = String(t.name || "").trim().replace(/\\.0$/, "");
+    if (k && t.curPx > 0 && !botFresh.has(k)) botPx[k] = t.curPx;
+  }`);
+  weeklyReplace('priceSeries, livePx, botPx, botAt, dg, tgtSJ, tgtDG,',
+    'priceSeries, livePx, botPx, botFresh, botAt, dg, tgtSJ, tgtDG,');
+  weeklyReplace('const q = r.qty[tk]; if (!q) continue;\n      const p = pxOf(tk, (r.px || {})[tk]);',
+    `const q = r.qty[tk]; if (!q) continue;
+      // Current records already contain source-sheet totals; only reprice with full verified timestamped coverage.
+      const alias = DG_ALIAS[tk] || tk;
+      if (!(D.botFresh instanceof Set) || !D.botFresh.has(String(alias).replace(/\\.0$/, ""))) return null;
+      const p = pxOf(tk, (r.px || {})[tk]);`);
+  weeklyReplace('Q: ci("보유량", "보유 수량", "수량"), P: ci("현재가"),\n               cash:',
+    'Q: ci("보유량", "보유 수량", "수량"), P: ci("현재가"), C: ci("최근 조회"),\n               cash:');
+  weeklyReplace('tk: tk.replace(/\\.0$/, ""),\n        qty: km.Q',
+    'tk: tk.replace(/\\.0$/, ""), fresh: km.C >= 0 && quoteFresh(r[km.C]),\n        qty: km.Q');
+  weeklyReplace('const P = krPort[label];', 'const P = (krPort[label] || []).filter(o => o.fresh);');
+  weeklyReplace('if (ok2 && sum2 > 0 && r.value > 0 && Math.abs(v2 / r.value - 1) < 0.2) {',
+    'if (ok2 && Object.keys(r.qty || {}).filter(tk => r.qty[tk] > 0 && valueTickers.has(tk)).every(tk => q2[tk] != null) && sum2 > 0 && r.value > 0 && Math.abs(v2 / r.value - 1) < 0.2) {');
+  weeklyReplace('fmtPct(last.total > 0 ? dgCashNet / last.total : 0)',
+    'fmtPct(last.cashRatio != null && isFinite(last.cashRatio) ? last.cashRatio : (last.total > 0 ? dgCashNet / last.total : 0))');
+  weeklyReplace('const g = String(GENERATED_AT || "");', 'const g = "2026-11-30 10:34 KST";');
+  weeklyReplace('이 페이지 파일이 만들어진 시각 : ', '대시보드 표시 로직 수정 시각 : ');
+
+  // Read the current account block by header and preserve the overseas amount exactly once.
+  weeklyReplace('if (b === "신정키움") gild.acctNames = [b, String(r[2]||"").trim(), String(r[3]||"").trim(), String(r[4]||"").trim()];\n      else if (gild.acctNames && !gild.accts.length && toNum(r[0]) != null)\n        { gild.sum.total = toNum(r[0]); gild.accts = [toNum(r[1])||0, toNum(r[2])||0, toNum(r[3])||0, toNum(r[4])||0]; }',
+    `if (/^신정.*키움/.test(b) && r.slice(1).some(v => /동규/.test(String(v || "")))) {
+        gild._columns = r.slice(1).map((v,i) => ({name:String(v || "").trim(), col:i+1})).filter(x=>x.name);
+      } else if (gild._columns && !gild.accts.length && toNum(r[0]) != null) {
+        const items = gild._columns.map(x=>({name:x.name,qty:toNum(r[x.col])}));
+        if (items.every(x=>x.qty != null && x.qty >= 0) &&
+            Math.abs(items.reduce((n,x)=>n+x.qty,0)-toNum(r[0])) < 0.01) {
+          const overseas = items.find(x=>/^e\\s*\\*?\\s*trade$/i.test(x.name));
+          const domestic = items.filter(x=>x !== overseas);
+          gild.acctNames = domestic.map(x=>x.name);
+          gild.accts = domestic.map(x=>x.qty);
+          gild.sum.total = domestic.reduce((n,x)=>n+x.qty,0);
+          if (overseas) gild.etrade = overseas.qty;
+        }
+      }`);
+  weeklyReplace('gild.etrade = curRows.length ? curRows[curRows.length - 1].etrade : null;',
+    'gild.etrade = gild.etrade != null ? gild.etrade : (curRows.length ? curRows[curRows.length - 1].etrade : null);');
+  weeklyReplace('월말 잔고(E*trade)·잔고조회(국내) 기준', '현재 계좌별 잔고 기준 · 해외 잔고는 현재 집계 우선');
+
   return html;
 }
 
