@@ -408,7 +408,7 @@
     const all=el("button","총자산 · 비용지출",primary),weekly=el("button","투자 · 주간기록",primary);
     [all,weekly].forEach(x=>x.type="button");
     const legacy=document.getElementById("views");
-    const secondary=el("div",null);secondary.className="board-secondary";header.after(secondary);
+    const secondary=el("div",null);secondary.className="board-secondary";header.append(secondary);
     if(legacy){legacy.setAttribute("aria-label","현재 페이지의 세부 메뉴");secondary.append(legacy);}
     secondary.append(subnav);
     primary.append(tab);
