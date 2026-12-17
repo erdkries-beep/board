@@ -281,7 +281,7 @@
     if(column==="방향")return v==="증액"?"bui-return-up":v==="감액"?"bui-return-down":"";
     if(column==="처리 상태")return v==="확정"?"bui-rb-ok":"";
     if(column!=="배정 판단")return "";
-    if(/대기|미확정|오류|검증 필요|보류/.test(v))return "bui-dd-mid";
+    if(/대기|미확정|오류|검증 필요|보류/.test(v))return "bui-rb-wait";
     if(/^정상/.test(v))return "bui-rb-ok";
     if(/^별도 관리/.test(v))return "bui-rb-separate";
     return "";
@@ -313,11 +313,7 @@
     const m=String(value??"").trim().replace(/[−–﹣]/g,"-").match(/^([+-]?\d+(?:\.\d+)?)\s*%/);
     if(!m)return "";
     const n=Number(m[1]);
-    if(metric==="MDD (전체기간)"||metric==="현재 낙폭"){
-      const magnitude=Math.abs(n);
-      return magnitude===0?"":magnitude>=40?"bui-dd-high":magnitude>=20?"bui-dd-mid":"bui-dd-low";
-    }
-    if(metric==="CAGR"||metric.endsWith("수익률"))return n>0?"bui-return-up":n<0?"bui-return-down":"";
+    if(metric==="MDD (전체기간)"||metric==="현재 낙폭"||metric==="CAGR"||metric.endsWith("수익률"))return n>0?"bui-return-up":n<0?"bui-return-down":"";
     return "";
   }
   function groupMonitorRows(rows){
@@ -340,9 +336,8 @@
       a.addEventListener("click",e=>{e.preventDefault();const target=document.getElementById("board-monitor-group-"+i);target?.scrollIntoView({block:"start"});target?.focus({preventScroll:true});});
     });
     const legend=el("p",null,bar);legend.className="bui-monitor-legend bui-hint";
-    el("span","수익률 +",legend).className="bui-return-up";
-    el("span","수익률 −",legend).className="bui-return-down";
-    el("span","MDD·낙폭: 클수록 진하게",legend).className="bui-dd-mid";
+    el("span","양수 +",legend).className="bui-return-up";
+    el("span","음수 −",legend).className="bui-return-down";
     for(const [{ticker,count,rows:tableRows},i] of groups.map((entry,i)=>[entry,i])){
       const card=el("section",null,paper);card.id="board-monitor-group-"+i;card.tabIndex=-1;card.className="bui-monitor-card";
       const head=el("div",null,card);head.className="bui-monitor-heading";

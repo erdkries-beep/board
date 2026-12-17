@@ -176,9 +176,6 @@ html[data-board-layout] .board-secondary .board-strategy-secondary :is(a,button)
 }
 
 /* Grouped benchmark comparisons and low-glare metric tints. */
-#board-strategies{--m-up-bg:#fbeae7;--m-up-ink:#9b3c38;--m-down-bg:#e8effb;--m-down-ink:#2a538d;--m-dd-low:#fbf6e9;--m-dd-mid:#f8eac7;--m-dd-high:#f3d9a0;--m-dd-ink:#674a20}
-html[data-theme=dark] #board-strategies{--m-up-bg:#4a2c2a;--m-up-ink:#ffd0c8;--m-down-bg:#243a53;--m-down-ink:#c8ddff;--m-dd-low:#393423;--m-dd-mid:#524126;--m-dd-high:#674a25;--m-dd-ink:#ffe1a8}
-html[data-theme=work] #board-strategies{--m-up-bg:#edeae3;--m-up-ink:#4e4b43;--m-down-bg:#e4e2dd;--m-down-ink:#4e4b43;--m-dd-low:#f2efe9;--m-dd-mid:#e9e5dd;--m-dd-high:#ded9cf;--m-dd-ink:#4e4b43}
 #board-strategies .bui-monitor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;margin:6px 0}
 #board-strategies .bui-monitor-toolbar nav,#board-strategies .bui-monitor-legend{display:flex;gap:5px;flex-wrap:wrap;margin:0}
 #board-strategies .bui-monitor-toolbar nav a{font-size:12px;color:var(--paper-accent);background:var(--paper-tint);font-weight:750;border-radius:999px;padding:4px 9px;text-decoration:none}
@@ -189,11 +186,8 @@ html[data-theme=work] #board-strategies{--m-up-bg:#edeae3;--m-up-ink:#4e4b43;--m
 #board-strategies .bui-monitor-card table{margin:0}
 #board-strategies .bui-monitor-card thead th:not(:first-child){white-space:normal;max-inline-size:10rem;line-height:1.25;vertical-align:middle}
 #board-strategies .bui-monitor-card td{font-variant-numeric:tabular-nums}
-#board-strategies .bui-return-up{color:var(--m-up-ink)}
-#board-strategies .bui-return-down{color:var(--m-down-ink)}
-#board-strategies .bui-dd-low{color:var(--m-dd-low-ink)}
-#board-strategies .bui-dd-mid{color:var(--m-dd-mid-ink)}
-#board-strategies .bui-dd-high{color:var(--m-dd-high-ink)}
+#board-strategies .bui-return-up{color:var(--up)}
+#board-strategies .bui-return-down{color:var(--down)}
 #board-strategies .bui-tone{font-weight:650}
 
 /* Keep text labels and use the existing soft account-dashboard palette. */
@@ -201,6 +195,5 @@ html[data-theme=work] #board-strategies{--m-up-bg:#edeae3;--m-up-ink:#4e4b43;--m
 #board-strategies .bui-rb-ok{color:var(--paper-accent)}
 #board-strategies .bui-rb-separate{color:var(--paper-sub)}
 
-#board-strategies{--m-dd-low-ink:#846a43;--m-dd-mid-ink:#865510;--m-dd-high-ink:#72390c}
-html[data-theme=dark] #board-strategies{--m-dd-low-ink:#d0b382;--m-dd-mid-ink:#e6b66f;--m-dd-high-ink:#ffd080}
-html[data-theme=work] #board-strategies{--m-up-ink:#4d4941;--m-down-ink:#6d685e;--m-dd-low-ink:#726d64;--m-dd-mid-ink:#5d574d;--m-dd-high-ink:#454037}
+
+#board-strategies .bui-rb-wait{color:var(--paper-warn)}
