@@ -7,22 +7,20 @@
   const tab = document.createElement("button");
   tab.type="button"; tab.className="vbtn board-strategy-switch"; tab.textContent="전략 현황";
   tab.setAttribute("aria-expanded","false");
-  const style=document.createElement("style");
-  style.textContent="#board-strategies[hidden],#grid[hidden]{display:none!important}#board-strategies{max-width:none;padding:7px;color:inherit}#board-strategies nav,#board-strategies .board-actions{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}#board-strategies button{min-height:26px;width:auto;padding:2px 7px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:7px;font:inherit;font-size:.85em}#board-strategies button:focus-visible{outline:2px solid currentColor;outline-offset:2px}#board-strategies button[aria-pressed=true],#board-strategies button[aria-expanded=true]{font-weight:800}#board-strategies article{border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent);margin:2px 0;padding:4px 2px}#board-strategies .board-line{display:flex;justify-content:space-between;align-items:center;gap:5px}#board-strategies .board-line b{overflow-wrap:anywhere;min-width:0}#board-strategies .board-line .board-actions{flex-shrink:0;justify-content:flex-end}#board-strategies .board-scroll{overflow:auto}#board-strategies table{border-collapse:collapse;width:100%;text-align:left;font-size:.87em}#board-strategies td,#board-strategies th{padding:3px 6px;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}#board-strategies form{display:grid;gap:5px;max-width:28rem}#board-strategies label{display:grid}#board-strategies input{color:inherit;background:transparent}#board-strategies h2,#board-strategies h3,#board-strategies p{margin:.35em 0}";
-  style.textContent+="header.top #views a[hidden] {display:none!important} header.top .board-home {color:inherit;text-decoration:none} header.top #views {justify-content:center; flex-wrap:wrap; gap:5px} header.top #views .vbtn {width:auto; flex:0 0 auto; padding:3px 8px; min-height:26px} header.top .hrow {gap:6px} @media(max-width:550px){header.top .hrow2 {flex-wrap:wrap; justify-content:center} header.top .hrow2 #views {width:100%} header.top .hrow2 .spacer {display:none}}";
-  document.head.appendChild(style);
-  const sourceStamp=document.querySelector("header.top .ttl");
-  if(sourceStamp){
-    const badge=Array.from(sourceStamp.children).find(e=>e.textContent.trim().startsWith("소스"));
-    if(badge){badge.textContent="소스 12-17 11:47";badge.title="HTML 업데이트 · 한국시간";}
-  }
   const view=document.createElement("section");view.id="board-strategies";view.hidden=true;view.setAttribute("aria-label","전략 현황"); tab.setAttribute("aria-controls",view.id);
   const el=(tag,txt,parent)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=String(txt);if(parent)parent.appendChild(n);return n;};
-  const bar=el("div",null,view);bar.className="board-actions";
+  view.classList.add("bui-view");
+  const hero=el("div",null,view);hero.className="bui-hero";
+  const hTitle=el("div",null,hero);el("div","PORTFOLIO OPERATIONS",hTitle).className="bui-kicker";
+  const heroTitle=el("h2","전략 현황",hTitle);
+  const asof=el("aside",null,hero);asof.className="bui-asof";
+  el("span","읽기 전용",asof).className="bui-pill";
+  const status=el("p",null,asof);status.setAttribute("role","status");
+  const toolbar=el("div",null,view);toolbar.className="bui-toolbar";
+  const subnav=el("nav",null,toolbar);subnav.setAttribute("aria-label","전략 하위 메뉴");
+  const bar=el("div",null,toolbar);bar.className="board-actions";
   const back=el("button","기존 대시보드",bar);
   const grant=el("button","전략 데이터 조회",bar);
-  const status=el("p",null,view);status.setAttribute("role","status");
-  const subnav=el("nav",null,view);subnav.setAttribute("aria-label","전략 하위 메뉴");
   const opsLink=el("a","운영 현황",subnav),monitorLink=el("a","모니터링",subnav);
   const content=el("div",null,view);content.id="board-strategy-subpage";
   const key="strategyView";
@@ -32,7 +30,7 @@
     link.href=routeURL(p).href;link.setAttribute("aria-controls",content.id);
     link.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(routePage()!==p)history.pushState(history.state,"",routeURL(p));paint();});
   }
-  style.textContent+="#board-strategies nav[aria-label='전략 하위 메뉴'] a{display:inline-flex;align-items:center;min-height:26px;padding:2px 8px;color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:7px;font-size:.85em}#board-strategies nav a[aria-current=page]{font-weight:800;border-width:2px}";
+
 
   let perfRows=null,perfError=false,pending=null,current=null,group="a",original=null;
   const cursor={fast:{seq:0},slow:{seq:0}};let cachedKey=null;
@@ -92,12 +90,84 @@
       .finally(()=>{pending=null;});return pending;
   }
   grant.addEventListener("click",refresh);
-  function table(parent,rows){
-    if(!Array.isArray(rows)||rows.length===0){el("p","조회된 데이터 없음",parent);return;}
-    const w=el("div",null,parent);w.className="board-scroll";const t=el("table",null,w);
-    for(const [i,row] of rows.entries()){if(!Array.isArray(row))continue;const tr=el("tr",null,t);
-      row.forEach(value=>{const n=el(i===0?"th":"td",value==null?"":value,tr);if(i===0)n.scope="col";});}
+
+  function table(parent,rows,opts={}){
+    if(!Array.isArray(rows)||rows.length<2){el("p",opts.empty||"표시할 기록이 없습니다.",parent);return;}
+    const wrap=el("div",null,parent);wrap.className="bui-overflow";
+    const t=el("table",null,wrap);if(opts.label)t.setAttribute("aria-label",opts.label);
+    const th=el("tr",null,el("thead",null,t));
+    for(const h of rows[0])el("th",h,th).scope="col";
+    const tbody=el("tbody",null,t);
+    for(const row of rows.slice(1)){
+      if(!Array.isArray(row))continue;const tr=el("tr",null,tbody);
+      for(let i=0;i<rows[0].length;i++){
+        const d=el(opts.rowHeader&&i===0?"th":"td",row[i]==null||row[i]===""?"—":row[i],tr);
+        if(opts.rowHeader&&i===0)d.scope="row";
+      }
+    }
   }
+  const normCol=x=>String(x??"").normalize("NFKC").toLowerCase().replace(/[\s·]/g,"");
+  const cleanCell=x=>{
+    const a=String(x??"").trim();
+    if(/^#(?:REF!|ERROR!|VALUE!|N\/A|NAME\?|DIV\/0!)$/i.test(a)||/(?:\b[a-f\d]{32,}\b|\b(?:unified|sheet-close):)/i.test(a))return "";
+    return a;
+  };
+  const columns=(head,alts)=>{const ns=head.map(normCol);for(const x of alts){const n=ns.indexOf(normCol(x));if(n>=0)return n;}return -1;};
+  const dateCols=["뉴욕 거래일","거래일(뉴욕)","거래일","날짜","신호 기준일"];
+  const heldCols=["보유 수량","보유수량","종가후 주수","종가후 보유주수","실제 보유량 (BTC)"];
+  const statusCols=["상태","주문상태","체결 검증"];
+  const qtyCols=["주문량","주문수량","주문수량 (BTC)"];
+  const num=x=>{const a=cleanCell(x).replace(/,/g,"").replace(/\s*(?:주|BTC)$/i,"").trim();return /^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(a)?Number(a):null;};
+  const isDate=x=>/^\d{4}[-./]\s*\d{1,2}[-./]\s*\d{1,2}(?:\s|$)/.test(cleanCell(x));
+  function ledgerSummary(entry){
+    const [head=[],...rows]=entry.ledger,di=columns(head,dateCols),hi=columns(head,heldCols),si=columns(head,statusCols);
+    const valid=rows.filter(r=>di>=0&&isDate(r[di]));
+    const held=valid.find(r=>hi>=0&&num(r[hi])!=null);
+    const latest=valid[0], qty=held&&cleanCell(held[hi]),units=entry.group==="btc"?" BTC":"주";
+    const actual=qty==null||qty===""?"미확인":qty.replace(/\s*(?:주|BTC)$/i,"")+units;
+    const statusValue=latest&&si>=0?cleanCell(latest[si]):"";
+    const tradeDate=held&&cleanCell(held[di]);
+    const [ordersHead=[],...orders]=entry.orders,oi=columns(ordersHead,qtyCols),orderDateCol=columns(ordersHead,["거래일(NY)","날짜","거래일"]);
+    const liveOrders=oi<0?[]:orders.filter(r=>num(r[oi])!=null&&num(r[oi])!==0);
+    const dates=[...new Set(liveOrders.map(r=>orderDateCol>=0?cleanCell(r[orderDateCol]):"").filter(Boolean))];
+    return {actual,tradeDate:tradeDate||"—",latestDate:latest&&di>=0?cleanCell(latest[di]):"",statusValue:statusValue||"별도 상태 없음",
+      warn:/대기|미확정|미확인|실패|오류/.test(statusValue||""),orders:oi<0?"미확인":liveOrders.length?("예정 "+liveOrders.length+"건"):"예정 없음",orderDates:dates.join(" · ")};
+  }
+  const coreLedger=[
+    ["거래일",dateCols],["실매수",["실매수 수량","실매수 주수","매수체결 주수"]],
+    ["실매도",["실매도 수량","실매도 주수","매도체결 주수"]],["체결 수량",["체결수량","순체결수량"]],
+    ["보유 수량",heldCols],["종가",["SOXL 종가","확정 종가","확정 정규장 종가$","SOXL종가","BTC 신호종가 (KRW)"]],
+    ["장부 현금",["장부 현금 (USD)","IBS 잔여현금$","종가후 현금","현금잔액"]],
+    ["상태",statusCols]
+  ];
+  const extraLedger=[
+    ["거래일",dateCols],["모드",["모드","장세"]],["신규 티어",["신규 티어"]],
+    ["1T 신호가",["1T 신호가"]],["1T 목표가",["1T 목표가"]],["만기",["1T 만기","강제 청산 예정일"]],
+    ["최초 매수일",["최초 매수일"]],["체결 단가",["체결단가"]],["고정 시드",["고정 시드 (USD)","고정 시드 (주문 계획, USD)","거래일 확정 시드 ($)","원시드"]],
+    ["계획 매수 수량",["계획 매수 수량","매수예정 주수","주문수량","주문수량 (신호일)"]],
+    ["계획 매수가",["계획 매수가 (USD)","매수 LOC$"]],["계획 매도가",["매도 LOC$"]],
+    ["수수료",["장부 수수료율","수수료"]],["입출금",["입출금","순입출금"]],
+    ["평가액",["총평가액","IBS 총평가액$"]],["누적 수익률",["TWR 누적수익률","누적수익률"]]
+  ];
+  const orderCols=[
+    ["종목",["종목"]],["방향",["구분","방향"]],["방식",["거래 방법","방식"]],
+    ["가격",["주문가($)","BTC종가 (KRW)"]],["수량",qtyCols],["금액",["매매예정금액"]],["거래일",["거래일(NY)","날짜","거래일"]]
+  ];
+  function selectVisible(rows,spec){
+    const [head=[],...body]=rows;
+    const active=spec.map(([label,alias])=>[label,columns(head,alias)]).filter(([,i])=>i>=0);
+    if(!active.length)return [];
+    const content=body.map(r=>active.map(([,i])=>cleanCell(r[i]))).filter(r=>r.some(Boolean));
+    return [active.map(([label])=>label),...content];
+  }
+  function section(parent,name,index,caption){
+    const paper=el("section",null,parent);paper.className="bui-paper";
+    const head=el("div",null,paper);head.className="bui-head";
+    const h=el("h3",null,head);el("span",index,h).className="bui-index";h.append(document.createTextNode(name));
+    if(caption)el("span",caption,head).className="bui-hint";
+    return {paper,head};
+  }
+  let openDetail=null,lastFocusGroup=null;
   function paint(){
     content.replaceChildren();
     const page=routePage()||"operations";
@@ -105,40 +175,73 @@
       link.href=routeURL(p).href;
       if(page===p)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
     }
+    heroTitle.textContent=page==="monitoring"?"전략 성과 모니터링":"전략 현황";
     if(page==="monitoring"){
-      el("h2","전략 성과 모니터링",content);
-      el("p","만능스위치 · 확정 종가 기준 백테스트. 실계좌 손익은 운영 현황에서 확인하세요.",content);
-      if(perfError)el("p",perfRows?"성과 갱신 실패 · 직전 조회값":"성과 시트를 읽지 못했어요.",content);
-      else if(!perfRows)el("p","연결 후 성과 데이터를 불러와요.",content);
-      if(perfRows)table(content,perfRows);
+      const {paper}=section(content,"전략 성과 모니터링","01","만능스위치 · 확정 종가 기준 백테스트");
+      el("p","실계좌 손익은 운영 현황에서 확인하세요.",paper).className="bui-hint";
+      if(perfRows)table(paper,perfRows,{label:"전략별 백테스트 성과"});
+      else el("p","성과 데이터를 기다리는 중이에요.",paper);
       return;
     }
-    if(!current)return;
-    const h=el("h3","명의별 통합 실현손익",content);
-    table(content,[["명의","이번 달 원화","이번 달 달러","올해 원화","올해 달러"],
-      ...current.pnl.map(x=>[x.owner,x.monthKrw,x.monthUsd,x.yearKrw,x.yearUsd])]);
-    el("h3","원장 · 주문표",content);
-    const tabs=el("nav",null,content);tabs.setAttribute("aria-label","전략 명의");
-    const columns=[["a",current.labels.a],["b",current.labels.b],["btc","BTC"]];
-    for(const [key,label] of columns){const b=el("button",label,tabs);
-      b.setAttribute("aria-pressed",String(group===key));
-      b.onclick=()=>{group=key;paint();content.querySelector('[aria-pressed=true]')?.focus();};}
+    if(!current){el("p","갱신된 전략 데이터를 불러오는 중이에요.",content);return;}
+    const a=section(content,"명의별 통합 실현손익","01","전략별 통합 실현손익 기준 · BTC 위대리 제외");
+    const pnl=el("div",null,a.paper);pnl.className="bui-pnl";
+    for(const item of current.pnl){
+      const card=el("article",null,pnl);card.className="bui-money";el("h4",item.owner,card);
+      table(card,[["기간","원화 합계","달러 합계"],["이번 달",item.monthKrw,item.monthUsd],["올해",item.yearKrw,item.yearUsd]],{label:item.owner+" 기간별 실현손익",rowHeader:true});
+    }
+    const b=section(content,"원장 · 주문표","02");
+    const modes=el("div",null,b.head);modes.className="bui-filter";modes.setAttribute("aria-label","전략 명의");
+    for(const [k,name] of [["a",current.labels.a],["b",current.labels.b],["btc","BTC"]]){
+      const item=el("button",name,modes);item.type="button";item.className="bui-switch";item.setAttribute("aria-pressed",String(group===k));
+      item.onclick=()=>{group=k;openDetail=null;paint();content.querySelector(".bui-switch[aria-pressed=true]")?.focus();};
+    }
     const entries=current.strategies.filter(x=>x.group===group);
-    if(!entries.length)el("p","이 구분에서 조회된 전략이 없어요.",content);
-    for(const entry of entries){
-      const item=el("article",null,content), line=el("div",null,item);line.className="board-line";
-      el("b",entry.name,line);
-      const actions=el("div",null,line);actions.className="board-actions";
-      const details=el("div",null,item);details.hidden=true;
-      const buttons=[["ledger","원장"],["orders","주문표"]].map(([k,label])=>({k,b:el("button",label,actions)}));
-      details.id="board-strategy-detail-"+content.querySelectorAll("article").length;
-      for(const {k,b} of buttons){
-        b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls",details.id);
-        b.onclick=()=>{const open=b.getAttribute("aria-expanded")==="false";
-          buttons.forEach(x=>x.b.setAttribute("aria-expanded",String(open&&x.b===b)));
-          details.hidden=!open;details.replaceChildren();if(open)table(details,entry[k]);};
+    if(!entries.length){el("p","이 구분에서 조회된 전략이 없어요.",b.paper);return;}
+    const wrap=el("div",null,b.paper);wrap.className="bui-overflow";
+    const frame=el("table",null,wrap);frame.className="bui-frame";frame.setAttribute("aria-label","전략별 보유 및 주문 요약");
+    const labels=["종목 · 전략","보유 수량","보유 기준일","최근 기록 상태","예정 주문","펼치기"];
+    const heading=el("tr",null,el("thead",null,frame));for(const x of labels)el("th",x,heading).scope="col";
+    const tbody=el("tbody",null,frame), controls=[];
+    for(const [n,entry] of entries.entries()){
+      const sum=ledgerSummary(entry);
+      const row=el("tr",null,tbody);row.className="bui-summary";
+      const cell=(value,i)=>{const node=el("td",value,row);node.dataset.label=labels[i];return node;};
+      el("strong",entry.name,cell(null,0));el("strong",sum.actual,cell(null,1));cell(sum.tradeDate,2);
+      const signal=cell(null,3),tag=el("span",sum.statusValue,signal);tag.className="bui-pill"+(sum.warn?" bui-warning":"");
+      if(sum.latestDate)tag.title="원장 최근 기록: "+sum.latestDate;
+      const order=cell(sum.orders,4);if(sum.orderDates)order.title="주문표 기준일: "+sum.orderDates;
+      const buttons=cell(null,5);buttons.className="bui-controls";
+      const next=el("tr",null,tbody);next.className="bui-detail";next.hidden=true;next.id="board-strategy-detail-"+n;
+      const panel=el("td",null,next);panel.colSpan=labels.length;
+      const record={next,panel,entry,buttons:[]};controls.push(record);
+      for(const [k,label] of [["ledger","원장"],["orders","주문표"]]){
+        const action=el("button",label+" ⌄",buttons);action.className="bui-reveal";action.type="button";
+        action.setAttribute("aria-controls",next.id);action.setAttribute("aria-expanded","false");action.setAttribute("aria-label",entry.name+" "+label);
+        record.buttons.push(action);
+        const draw=()=>{
+          for(const prior of controls){prior.next.hidden=true;prior.buttons.forEach(x=>x.setAttribute("aria-expanded","false"));}
+          if(openDetail?.name===entry.name&&openDetail?.kind===k&&!next.dataset.restoring){openDetail=null;return;}
+          openDetail={name:entry.name,kind:k};next.hidden=false;action.setAttribute("aria-expanded","true");panel.replaceChildren();
+          const inside=el("div",null,panel);inside.className="bui-detail-card";
+          el("h4",entry.name+" · "+label,inside);
+          if(k==="ledger"){
+            el("p","거래일·체결·보유를 먼저 보여줘요.",inside).className="bui-hint";
+            table(inside,selectVisible(entry.ledger,coreLedger),{label:entry.name+" 원장"});
+            const more=selectVisible(entry.ledger,extraLedger);
+            if(more[0]?.length>1&&more.length>1){const detail=el("details",null,inside);detail.className="bui-detail-more";el("summary","시드 · 계획가 · 수수료 등 참고값",detail);table(detail,more,{label:entry.name+" 장부 참고값"});}
+          }else{
+            el("p","예정 주문표입니다. 증권사 접수·체결과는 달라요.",inside).className="bui-hint";
+            table(inside,selectVisible(entry.orders,orderCols),{label:entry.name+" 주문표",empty:"표시할 예정 주문이 없습니다."});
+          }
+        };
+        action.addEventListener("click",draw);
+        action.dataset.detailKind=k;
       }
     }
+    const restore=controls.find(x=>x.entry.name===openDetail?.name);
+    if(restore){const button=restore.buttons.find(x=>x.dataset.detailKind===openDetail.kind);if(button){restore.next.dataset.restoring="1";button.click();delete restore.next.dataset.restoring;}}
+    el("p","보유 수량은 원장에 기록된 값이에요. 예정 주문과 증권사 접수·체결은 서로 다릅니다.",b.paper).className="bui-hint";
   }
   function decodePerformance(rows){
     const offset=rows?.[0]?.indexOf("성과 지표")??-1;
@@ -174,17 +277,65 @@
   mount.appendChild(view);
   function mountTab(){
     const nav=document.getElementById("views"); if(!nav)return;
-    if(tab.parentNode!==nav)nav.appendChild(tab);
+    const primary=document.getElementById("board-primary");
+    if(tab.parentNode!==(primary||nav))(primary||nav).appendChild(tab);
+    const all=nav.querySelector('button[data-view="all"]'), weekly=nav.querySelector('button[data-view="sj"]');
+    if(all&&all.textContent!=="총자산 · 비용지출")all.textContent="총자산 · 비용지출";
+    if(weekly&&weekly.textContent!=="투자 · 주간기록")weekly.textContent="투자 · 주간기록";
     for(const link of nav.querySelectorAll("a")){
       if(/(?:^|\/)log\/?(?:[?#]|$)/.test(link.getAttribute("href")||""))link.hidden=true;
     }
     const title=document.querySelector("header.top .ttl");
     if(title&&!title.querySelector(".board-home")){
       const heading=title.querySelector("h1")||title; const txt=Array.from(heading.childNodes).find(n=>n.nodeType===3&&n.textContent.trim().includes("대시보드"));
-      if(txt){const a=el("a","대시보드");a.className="board-home";a.href="#home";a.addEventListener("click",()=>{hideView();const home=document.querySelector('#views button[data-view="all"]');if(location.hash==="#home"&&home)home.click();});txt.replaceWith(a);}
+      if(txt){const a=el("a","대시보드");a.className="board-home";a.href="#home";a.addEventListener("click",()=>hideView());txt.replaceWith(a);}
     }
   }
+
+  function mountLayout(){
+    const header=document.querySelector("header.top"),brand=header?.querySelector(".ttl"),live=header?.querySelector("#live"),theme=header?.querySelector("#themeBtn");
+    if(!header||!brand||!live||!theme||header.classList.contains("board-commonbar"))return;
+    const parent=header.parentElement;
+    let src=Array.from(brand.children).find(x=>x.textContent.trim().startsWith("소스"));
+    if(src){src.classList.add("source-version");src.textContent="소스 12-17";src.title="HTML 업데이트 날짜: 2026-12-17";}
+    const icon=el("span","◈");icon.className="board-brand-square";icon.setAttribute("aria-hidden","true");brand.prepend(icon);
+    const primary=el("nav",null,header);primary.id="board-primary";primary.setAttribute("aria-label","대시보드 주요 메뉴");
+    const all=el("button","총자산 · 비용지출",primary),weekly=el("button","투자 · 주간기록",primary);
+    [all,weekly].forEach(x=>x.type="button");
+    const legacy=document.getElementById("views");
+    const secondary=el("div",null);secondary.className="board-secondary";header.after(secondary);
+    if(legacy){legacy.setAttribute("aria-label","현재 페이지의 세부 메뉴");secondary.append(legacy);}
+    primary.append(tab);
+    function go(route){
+      hideView();const existing=legacy?.querySelector('button[data-view="'+route+'"]');
+      if(existing)existing.click();else if(location.hash!=="#"+route)location.hash=route;
+    }
+    all.onclick=()=>go("all");weekly.onclick=()=>go("sj");
+    function updatePrimary(){
+      const path=location.hash.replace(/^#\/?/,""),strategy=!view.hidden,asset=/^(?:all|mon)$/.test(path);
+      all.setAttribute("aria-pressed",String(!strategy&&asset));
+      weekly.setAttribute("aria-pressed",String(!strategy&&!asset&&path!==""&&path!=="home"));
+      secondary.hidden=strategy||!legacy?.querySelector('button[data-view="home"]');
+    }
+    if(legacy)new MutationObserver(updatePrimary).observe(legacy,{childList:true,subtree:true});
+    new MutationObserver(updatePrimary).observe(view,{attributes:true,attributeFilter:["hidden"]});
+    window.addEventListener("hashchange",updatePrimary);
+    updatePrimary();
+    const right=el("div",null,header);right.className="board-top-actions";right.append(live,theme);
+    const refresh=header.querySelector(".refresh-data-control");
+    if(refresh&&parent){const admin=el("details",null);admin.className="board-admin-actions";el("summary","관리자 동기화",admin);admin.append(refresh);parent.append(admin);}
+    function labelTheme(){
+      const all=[["light","라이트"],["dark","다크"],["work","업무용"]];
+      const now=Math.max(0,all.findIndex(a=>a[0]===document.documentElement.dataset.theme));
+      const current=all[now][1]+" 모드";if(theme.textContent!==current)theme.textContent=current;
+      theme.setAttribute("aria-label",current+". 클릭하면 "+all[(now+1)%all.length][1]+" 모드로 전환");
+    }
+    new MutationObserver(labelTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+    labelTheme();
+    header.classList.add("board-commonbar");document.documentElement.dataset.boardLayout="approved";
+  }
   mountTab();
+  mountLayout();
   const top=document.querySelector("header.top");
   if(top)new MutationObserver(mountTab).observe(top,{childList:true,subtree:true});
   tab.onclick=(event)=>{event.stopPropagation();if(!routePage())history.pushState(history.state,"",routeURL("operations"));openView();}; back.onclick=()=>hideView();
