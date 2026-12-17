@@ -277,7 +277,8 @@
   mount.appendChild(view);
   function mountTab(){
     const nav=document.getElementById("views"); if(!nav)return;
-    if(tab.parentNode!==nav)nav.appendChild(tab);
+    const primary=document.getElementById("board-primary");
+    if(tab.parentNode!==(primary||nav))(primary||nav).appendChild(tab);
     const all=nav.querySelector('button[data-view="all"]'), weekly=nav.querySelector('button[data-view="sj"]');
     if(all&&all.textContent!=="총자산 · 비용지출")all.textContent="총자산 · 비용지출";
     if(weekly&&weekly.textContent!=="투자 · 주간기록")weekly.textContent="투자 · 주간기록";
@@ -287,7 +288,7 @@
     const title=document.querySelector("header.top .ttl");
     if(title&&!title.querySelector(".board-home")){
       const heading=title.querySelector("h1")||title; const txt=Array.from(heading.childNodes).find(n=>n.nodeType===3&&n.textContent.trim().includes("대시보드"));
-      if(txt){const a=el("a","대시보드");a.className="board-home";a.href="#home";a.addEventListener("click",()=>{hideView();const home=document.querySelector('#views button[data-view="all"]');if(location.hash==="#home"&&home)home.click();});txt.replaceWith(a);}
+      if(txt){const a=el("a","대시보드");a.className="board-home";a.href="#home";a.addEventListener("click",()=>hideView());txt.replaceWith(a);}
     }
   }
 
@@ -298,6 +299,28 @@
     let src=Array.from(brand.children).find(x=>x.textContent.trim().startsWith("소스"));
     if(src){src.classList.add("source-version");src.textContent="소스 12-17";src.title="HTML 업데이트 날짜: 2026-12-17";}
     const icon=el("span","◈");icon.className="board-brand-square";icon.setAttribute("aria-hidden","true");brand.prepend(icon);
+    const primary=el("nav",null,header);primary.id="board-primary";primary.setAttribute("aria-label","대시보드 주요 메뉴");
+    const all=el("button","총자산 · 비용지출",primary),weekly=el("button","투자 · 주간기록",primary);
+    [all,weekly].forEach(x=>x.type="button");
+    const legacy=document.getElementById("views");
+    const secondary=el("div",null);secondary.className="board-secondary";header.after(secondary);
+    if(legacy){legacy.setAttribute("aria-label","현재 페이지의 세부 메뉴");secondary.append(legacy);}
+    primary.append(tab);
+    function go(route){
+      hideView();const existing=legacy?.querySelector('button[data-view="'+route+'"]');
+      if(existing)existing.click();else if(location.hash!=="#"+route)location.hash=route;
+    }
+    all.onclick=()=>go("all");weekly.onclick=()=>go("sj");
+    function updatePrimary(){
+      const path=location.hash.replace(/^#\/?/,""),strategy=!view.hidden,asset=/^(?:all|mon)$/.test(path);
+      all.setAttribute("aria-pressed",String(!strategy&&asset));
+      weekly.setAttribute("aria-pressed",String(!strategy&&!asset&&path!==""&&path!=="home"));
+      secondary.hidden=strategy||!legacy?.querySelector('button[data-view="home"]');
+    }
+    if(legacy)new MutationObserver(updatePrimary).observe(legacy,{childList:true,subtree:true});
+    new MutationObserver(updatePrimary).observe(view,{attributes:true,attributeFilter:["hidden"]});
+    window.addEventListener("hashchange",updatePrimary);
+    updatePrimary();
     const right=el("div",null,header);right.className="board-top-actions";right.append(live,theme);
     const refresh=header.querySelector(".refresh-data-control");
     if(refresh&&parent){const admin=el("details",null);admin.className="board-admin-actions";el("summary","관리자 동기화",admin);admin.append(refresh);parent.append(admin);}
