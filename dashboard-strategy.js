@@ -16,12 +16,10 @@
   const asof=el("aside",null,hero);asof.className="bui-asof";
   el("span","읽기 전용",asof).className="bui-pill";
   const status=el("p",null,asof);status.setAttribute("role","status");
-  const toolbar=el("div",null,view);toolbar.className="bui-toolbar";
-  const subnav=el("nav",null,toolbar);subnav.setAttribute("aria-label","전략 하위 메뉴");
-  const bar=el("div",null,toolbar);bar.className="board-actions";
-  const back=el("button","기존 대시보드",bar);
-  const grant=el("button","전략 데이터 조회",bar);
+  const subnav=el("nav",null,view);subnav.className="views board-strategy-secondary";subnav.hidden=true;subnav.setAttribute("aria-label","전략 하위 메뉴");
+  const back=el("a","← 홈",subnav);back.href="#home";
   const opsLink=el("a","운영 현황",subnav),monitorLink=el("a","모니터링",subnav);
+  const grant=el("button","전략 데이터 조회",subnav);grant.type="button";grant.className="board-strategy-reload";
   const content=el("div",null,view);content.id="board-strategy-subpage";
   const key="strategyView";
   function routePage(){const p=new URL(location.href).searchParams.get(key);return p==="operations"||p==="monitoring"?p:null;}
@@ -305,6 +303,7 @@
     const legacy=document.getElementById("views");
     const secondary=el("div",null);secondary.className="board-secondary";header.after(secondary);
     if(legacy){legacy.setAttribute("aria-label","현재 페이지의 세부 메뉴");secondary.append(legacy);}
+    secondary.append(subnav);
     primary.append(tab);
     function go(route){
       hideView();const existing=legacy?.querySelector('button[data-view="'+route+'"]');
@@ -315,7 +314,10 @@
       const path=location.hash.replace(/^#\/?/,""),strategy=!view.hidden,asset=/^(?:all|mon)$/.test(path);
       all.setAttribute("aria-pressed",String(!strategy&&asset));
       weekly.setAttribute("aria-pressed",String(!strategy&&!asset&&path!==""&&path!=="home"));
-      secondary.hidden=strategy||!legacy?.querySelector('button[data-view="home"]');
+      const showLegacy=!strategy&&!!legacy?.querySelector('button[data-view="home"]');
+      if(legacy)legacy.hidden=!showLegacy;
+      subnav.hidden=!strategy;
+      secondary.hidden=!strategy&&!showLegacy;
     }
     if(legacy)new MutationObserver(updatePrimary).observe(legacy,{childList:true,subtree:true});
     new MutationObserver(updatePrimary).observe(view,{attributes:true,attributeFilter:["hidden"]});
@@ -338,7 +340,7 @@
   mountLayout();
   const top=document.querySelector("header.top");
   if(top)new MutationObserver(mountTab).observe(top,{childList:true,subtree:true});
-  tab.onclick=(event)=>{event.stopPropagation();if(!routePage())history.pushState(history.state,"",routeURL("operations"));openView();}; back.onclick=()=>hideView();
+  tab.onclick=(event)=>{event.stopPropagation();if(!routePage())history.pushState(history.state,"",routeURL("operations"));openView();}; back.onclick=(event)=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();hideView();if(location.hash!=="#home")location.hash="home";};
   picker.addEventListener("click",e=>{if(!view.hidden&&e.target!==tab&&e.target.closest("button,a"))hideView();},true);
   window.addEventListener("hashchange",()=>hideView());
   window.addEventListener("popstate",()=>{if(routePage()){openView();paint();}else hideView(false);});
