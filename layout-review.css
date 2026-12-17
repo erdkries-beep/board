@@ -7,7 +7,7 @@ html[data-board-layout] body{background:var(--paper-bg);color:var(--paper-ink)}
 html[data-board-layout] body>.wrap{box-sizing:border-box;width:100%;max-width:none;margin-inline:auto;padding:0 clamp(5px,.75vw,12px) 18px}
 html[data-board-layout] header.top.board-commonbar{position:sticky;top:0;z-index:20;width:auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px 8px;padding:5px 0 6px;margin:0;border-bottom:1px solid var(--paper-line);background:var(--paper-bg);box-shadow:none;backdrop-filter:none}
 header.top.board-commonbar>.hrow{display:contents}
-header.top.board-commonbar .ttl{grid-column:1;grid-row:1;display:flex;gap:6px;align-items:center;min-width:0;white-space:nowrap;margin:0}
+header.top.board-commonbar .ttl{grid-column:1;grid-row:1;display:flex;gap:6px;align-items:center;flex-direction:row;flex-wrap:nowrap;min-width:0;white-space:nowrap;margin:0}
 header.top.board-commonbar .ttl h1{margin:0;color:var(--paper-ink);font-size:16px;line-height:1.1;font-weight:800;letter-spacing:-.025em}
 header.top.board-commonbar .ttl .source-version{font-size:11px;white-space:nowrap;color:var(--paper-sub);font-weight:500}
 .board-brand-square{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:7px;background:#244b3e;color:white;font-size:14px}
