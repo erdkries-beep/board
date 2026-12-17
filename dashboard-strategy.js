@@ -278,6 +278,9 @@
   function mountTab(){
     const nav=document.getElementById("views"); if(!nav)return;
     if(tab.parentNode!==nav)nav.appendChild(tab);
+    const all=nav.querySelector('button[data-view="all"]'), weekly=nav.querySelector('button[data-view="sj"]');
+    if(all&&all.textContent!=="총자산 · 비용지출")all.textContent="총자산 · 비용지출";
+    if(weekly&&weekly.textContent!=="투자 · 주간기록")weekly.textContent="투자 · 주간기록";
     for(const link of nav.querySelectorAll("a")){
       if(/(?:^|\/)log\/?(?:[?#]|$)/.test(link.getAttribute("href")||""))link.hidden=true;
     }
