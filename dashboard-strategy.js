@@ -16,7 +16,17 @@
   const back=el("button","기존 대시보드",bar);
   const grant=el("button","Google 시트 연결",bar);
   const status=el("p",null,view);status.setAttribute("role","status");
-  const content=el("div",null,view);
+  const subnav=el("nav",null,view);subnav.setAttribute("aria-label","전략 하위 메뉴");
+  const opsLink=el("a","운영 현황",subnav),monitorLink=el("a","모니터링",subnav);
+  const content=el("div",null,view);content.id="board-strategy-subpage";
+  const key="strategyView";
+  function routePage(){const p=new URL(location.href).searchParams.get(key);return p==="operations"||p==="monitoring"?p:null;}
+  function routeURL(p){const u=new URL(location.href);if(p)u.searchParams.set(key,p);else u.searchParams.delete(key);return u;}
+  for(const [link,p] of [[opsLink,"operations"],[monitorLink,"monitoring"]]){
+    link.href=routeURL(p).href;link.setAttribute("aria-controls",content.id);
+    link.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(routePage()!==p)history.pushState(history.state,"",routeURL(p));paint();});
+  }
+  style.textContent+="#board-strategies nav[aria-label='전략 하위 메뉴'] a{display:inline-flex;align-items:center;min-height:26px;padding:2px 8px;color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:7px;font-size:.85em}#board-strategies nav a[aria-current=page]{font-weight:800;border-width:2px}";
   const settings=el("details",null,view);
   el("summary","비공개 피드 연결 설정",settings);
   const form=el("form",null,settings);
@@ -70,6 +80,20 @@
   }
   function paint(){
     content.replaceChildren();
+    const page=routePage()||"operations";
+    for(const [link,p] of [[opsLink,"operations"],[monitorLink,"monitoring"]]){
+      link.href=routeURL(p).href;
+      if(page===p)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+    }
+    if(page==="monitoring"){
+      el("h2","전략 성과 모니터링",content);
+      el("p","만능스위치 · 확정 종가 기준 백테스트. 실계좌 손익은 운영 현황에서 확인하세요.",content);
+      if(!cfg.perfId)el("p","연결 설정에서 전략 성과 시트를 선택하면 표시돼요.",content);
+      else if(perfError)el("p",perfRows?"성과 갱신 실패 · 직전 조회값":"성과 시트를 읽지 못했어요.",content);
+      else if(!perfRows)el("p","연결 후 성과 데이터를 불러와요.",content);
+      if(perfRows)table(content,perfRows);
+      return;
+    }
     if(!current)return;
     const h=el("h3","명의별 통합 실현손익",content);
     table(content,[["명의","이번 달 원화","이번 달 달러","올해 원화","올해 달러"],
@@ -95,12 +119,6 @@
           buttons.forEach(x=>x.b.setAttribute("aria-expanded",String(open&&x.b===b)));
           details.hidden=!open;details.replaceChildren();if(open)table(details,entry[k]);};
       }
-    }
-    if(cfg.perfId){
-      el("h3","전략 성과 모니터링",content);
-      el("p","확정 종가 기준 백테스트 · 실계좌 손익과 별도",content);
-      if(perfError)el("p",perfRows?"성과 갱신 실패 · 직전 조회값":"성과 시트를 읽지 못했어요.",content);
-      if(perfRows)table(content,perfRows);
     }
   }
   function decodePerformance(rows){
@@ -143,19 +161,22 @@
       .finally(()=>{pending=null;});
     return pending;
   }
-  function hideView(){
+  function hideView(clearRoute=true){
+    if(clearRoute&&routePage())history.replaceState(history.state,"",routeURL(null));
     view.hidden=true;tab.setAttribute("aria-expanded","false");if(original){original.hidden=false;original=null;}
   }
   function openView(){
     if(!view.hidden)return;
     const target=[...document.querySelectorAll("main,#grid,.grid")].find(n=>!n.contains(picker)&&!n.contains(view)&&!n.hidden);
     if(!target){status.textContent="기존 화면 구조에 연결할 수 없어요.";return;}
-    original=target;original.hidden=true;target.after(view);view.hidden=false;tab.setAttribute("aria-expanded","true");prepareGoogle();refresh();
+    original=target;original.hidden=true;target.after(view);view.hidden=false;tab.setAttribute("aria-expanded","true");paint();prepareGoogle();refresh();
   }
   mount.appendChild(view);
   if(scan)scan.before(tab);else picker.appendChild(tab);
-  tab.onclick=openView; back.onclick=hideView;
+  tab.onclick=()=>{if(!routePage())history.pushState(history.state,"",routeURL("operations"));openView();}; back.onclick=()=>hideView();
   picker.addEventListener("click",e=>{if(!view.hidden&&e.target!==tab&&e.target.closest("button,a"))hideView();},true);
-  window.addEventListener("hashchange",hideView);
+  window.addEventListener("hashchange",()=>hideView());
+  window.addEventListener("popstate",()=>{if(routePage()){openView();paint();}else hideView(false);});
+  if(routePage())openView();
   document.addEventListener("click",e=>{if(!view.hidden&&e.target.closest?.("#live"))refresh();},true);
 })();
