@@ -23,18 +23,20 @@
   function input(label){const l=el("label",label,form);const n=el("input",null,l);n.type="text";n.required=true;n.autocomplete="off";return n;}
   const clientId=input("Google OAuth 웹 클라이언트 ID");
   const bookId=input("비공개 피드 스프레드시트 ID");
+  const perfId=input("전략 성과 스프레드시트 ID (선택)");perfId.required=false;
   el("button","설정 저장",form).type="submit";
+  let perfRows=null,perfError=false;
   let cfg={}, token=null, expires=0, pending=null, reader=null, current=null, group="a", original=null, gis=null;
   const configKey="board.private-strategy-feed.v1";
   try{cfg=JSON.parse(localStorage.getItem(configKey)||"{}");}catch(_){}
-  clientId.value=cfg.clientId||"";bookId.value=cfg.bookId||"";
+  clientId.value=cfg.clientId||"";bookId.value=cfg.bookId||"";perfId.value=cfg.perfId||"";
   function configure(e){
     e.preventDefault();
-    const c=clientId.value.trim(), b=bookId.value.trim();
-    if(!/^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(c)||!/^[A-Za-z0-9_-]{24,150}$/.test(b)){
+    const c=clientId.value.trim(), b=bookId.value.trim(), k=perfId.value.trim();
+    if(!/^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(c)||!/^[A-Za-z0-9_-]{24,150}$/.test(b)||(k&&!/^[A-Za-z0-9_-]{24,150}$/.test(k))){
       status.textContent="클라이언트 ID와 비공개 시트 ID를 확인해 주세요.";return;
     }
-    cfg={clientId:c,bookId:b};token=null;expires=0;current=null;reader=null;content.replaceChildren();
+    cfg={clientId:c,bookId:b,perfId:k};perfRows=null;perfError=false;token=null;expires=0;current=null;reader=null;content.replaceChildren();
     try{localStorage.setItem(configKey,JSON.stringify(cfg));}catch(_){}
     settings.open=false;status.textContent="설정을 저장했어요. Google 시트 연결을 누르세요.";prepareGoogle();
   }
@@ -94,6 +96,21 @@
           details.hidden=!open;details.replaceChildren();if(open)table(details,entry[k]);};
       }
     }
+    if(cfg.perfId){
+      el("h3","전략 성과 모니터링",content);
+      el("p","확정 종가 기준 백테스트 · 실계좌 손익과 별도",content);
+      if(perfError)el("p",perfRows?"성과 갱신 실패 · 직전 조회값":"성과 시트를 읽지 못했어요.",content);
+      if(perfRows)table(content,perfRows);
+    }
+  }
+  function decodePerformance(rows){
+    const offset=rows?.[0]?.indexOf("성과 지표")??-1;
+    if(offset<0)throw Error("Performance columns");
+    const names=rows[0].map((label,index)=>({label,index})).filter(x=>x.index>offset&&x.label);
+    const map=new Map(rows.slice(1).map(row=>[row[offset],row]));
+    const wanted=["최근 종가 확정일","누적 수익률","CAGR","MDD (전체기간)","현재 낙폭","이번 달 수익률","올해 수익률","갱신 상태"];
+    if(!names.length||wanted.some(k=>!map.has(k)))throw Error("Performance rows");
+    return [["전략",...wanted],...names.map(x=>[x.label,...wanted.map(k=>map.get(k)[x.index]||"미확인")])];
   }
   function decode(rows){
     if(!Array.isArray(rows)||rows[0]?.[0]!=="STRATEGY_V1")throw Error("schema");
@@ -114,7 +131,13 @@
     status.textContent="비공개 피드 조회 중…";
     pending=fetch(url,{headers:{Authorization:"Bearer "+token},cache:"no-store",credentials:"omit",redirect:"error"})
       .then(async r=>{if(r.status===401||r.status===403){token=null;expires=0;}if(!r.ok)throw Error("read");
-        current=decode((await r.json()).values);paint();
+        current=decode((await r.json()).values);
+        if(cfg.perfId){try{const sheetUrl="https://sheets.googleapis.com/v4/spreadsheets/"+encodeURIComponent(cfg.perfId)+"/values/"+encodeURIComponent("성과 대시보드!A6:AZ18")+"?valueRenderOption=FORMATTED_VALUE";
+          const sr=await fetch(sheetUrl,{headers:{Authorization:"Bearer "+token},cache:"no-store",credentials:"omit",redirect:"error"});
+          if(!sr.ok)throw Error("performance read");
+          perfRows=decodePerformance((await sr.json()).values);perfError=false;
+        }catch(_){perfError=true;}}
+        paint();
         status.textContent="slow sync 기준 "+new Intl.DateTimeFormat("ko-KR",{timeZone:"Asia/Seoul",dateStyle:"short",timeStyle:"short"}).format(new Date(current.asOf));})
       .catch(()=>{status.textContent=current?"갱신 실패 · 마지막 조회값을 표시 중이에요.":"비공개 피드를 읽지 못했어요. Google 권한과 시트 설정을 확인해 주세요.";})
       .finally(()=>{pending=null;});
