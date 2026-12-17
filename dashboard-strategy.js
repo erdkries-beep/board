@@ -102,6 +102,7 @@
       for(let i=0;i<rows[0].length;i++){
         const d=el(opts.rowHeader&&i===0?"th":"td",row[i]==null||row[i]===""?"—":row[i],tr);
         if(opts.rowHeader&&i===0)d.scope="row";
+        if(opts.metricColor&&i>0){const tone=monitorTone(row[0],row[i]);if(tone)d.classList.add("bui-tone",tone); }
       }
     }
   }
@@ -206,7 +207,7 @@
     if(page==="monitoring"){
       const {paper}=section(content,"전략 성과 모니터링","01","만능스위치 · 확정 종가 기준 백테스트");
       el("p","실계좌 손익은 운영 현황에서 확인하세요.",paper).className="bui-hint";
-      if(perfRows){el("p","가로로 넘겨 전략을 비교할 수 있어요. 왼쪽 지표 열은 고정돼요.",paper).className="bui-hint";table(paper,perfRows,{label:"전략별 백테스트 성과",rowHeader:true,compare:true});}
+      if(perfRows)paintMonitorGroups(paper,perfRows);
       else el("p","성과 데이터를 기다리는 중이에요.",paper);
       return;
     }
@@ -295,6 +296,50 @@
       table(card,grid,{label:p.owner+" 최종 포트폴리오",rowHeader:true});
     }
     el("p","조정 필요액은 원본 시트 기준이며 주문이 아니에요.",b.paper).className="bui-hint";
+  }
+  function monitorTone(metric,value){
+    const m=String(value??"").trim().replace(/[−–﹣]/g,"-").match(/^([+-]?\d+(?:\.\d+)?)\s*%/);
+    if(!m)return "";
+    const n=Number(m[1]);
+    if(metric==="MDD (전체기간)"||metric==="현재 낙폭"){
+      const magnitude=Math.abs(n);
+      return magnitude===0?"":magnitude>=40?"bui-dd-high":magnitude>=20?"bui-dd-mid":"bui-dd-low";
+    }
+    if(metric==="CAGR"||metric.endsWith("수익률"))return n>0?"bui-return-up":n<0?"bui-return-down":"";
+    return "";
+  }
+  function groupMonitorRows(rows){
+    const buckets=new Map([["TQQQ",[]],["SOXL",[]],["기타",[]]]);
+    rows[0].slice(1).forEach((name,i)=>{
+      const ticker=String(name).match(/^(TQQQ|SOXL)(?=\s|$)/i)?.[1].toUpperCase();
+      buckets.get(ticker||"기타").push(i+1);
+    });
+    return [...buckets].filter(([,idx])=>idx.length).map(([ticker,idx])=>({
+      ticker,count:idx.length,
+      rows:rows.map((r,j)=>[r[0],...idx.map(i=>j===0&&ticker!=="기타"?(r[i].slice(ticker.length).trim()||r[i]):r[i])])
+    }));
+  }
+  function paintMonitorGroups(paper,rows){
+    const groups=groupMonitorRows(rows);
+    const bar=el("div",null,paper);bar.className="bui-monitor-toolbar";
+    const nav=el("nav",null,bar);nav.setAttribute("aria-label","비교 표 바로가기");
+    groups.forEach(({ticker,count},i)=>{
+      const a=el("a",ticker+" · "+count,nav);a.href="#board-monitor-group-"+i;
+      a.addEventListener("click",e=>{e.preventDefault();const target=document.getElementById("board-monitor-group-"+i);target?.scrollIntoView({block:"start"});target?.focus({preventScroll:true});});
+    });
+    const legend=el("p",null,bar);legend.className="bui-monitor-legend bui-hint";
+    el("span","수익률 +",legend).className="bui-return-up";
+    el("span","수익률 −",legend).className="bui-return-down";
+    el("span","MDD·낙폭: 클수록 진하게",legend).className="bui-dd-mid";
+    for(const [{ticker,count,rows:tableRows},i] of groups.map((entry,i)=>[entry,i])){
+      const card=el("section",null,paper);card.id="board-monitor-group-"+i;card.tabIndex=-1;card.className="bui-monitor-card";
+      const head=el("div",null,card);head.className="bui-monitor-heading";
+      const name=el("h4",ticker,head);name.id=card.id+"-title";
+      card.setAttribute("aria-labelledby",name.id);
+      el("span",count+"개 전략",head).className="bui-pill";
+      table(card,tableRows,{label:ticker+" 전략 성과 비교",rowHeader:true,compare:true,metricColor:true});
+    }
+    el("p","가로로 넘겨 비교할 수 있어요. 지표 열은 움직이지 않아요.",paper).className="bui-hint";
   }
   function decodePerformance(rows){
     const offset=rows?.[0]?.indexOf("성과 지표")??-1;

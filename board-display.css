@@ -163,3 +163,24 @@ html[data-board-layout] .board-secondary .board-strategy-secondary :is(a,button)
 #board-strategies .bui-compare thead th:first-child{z-index:2}
 #board-strategies .bui-portfolio .bui-overflow>table{table-layout:auto;min-inline-size:max-content}
 #board-strategies .bui-portfolio .bui-overflow :is(td,th){white-space:nowrap}
+
+/* Grouped benchmark comparisons and low-glare metric tints. */
+#board-strategies{--m-up-bg:#fbeae7;--m-up-ink:#9b3c38;--m-down-bg:#e8effb;--m-down-ink:#2a538d;--m-dd-low:#fbf6e9;--m-dd-mid:#f8eac7;--m-dd-high:#f3d9a0;--m-dd-ink:#674a20}
+html[data-theme=dark] #board-strategies{--m-up-bg:#4a2c2a;--m-up-ink:#ffd0c8;--m-down-bg:#243a53;--m-down-ink:#c8ddff;--m-dd-low:#393423;--m-dd-mid:#524126;--m-dd-high:#674a25;--m-dd-ink:#ffe1a8}
+html[data-theme=work] #board-strategies{--m-up-bg:#edeae3;--m-up-ink:#4e4b43;--m-down-bg:#e4e2dd;--m-down-ink:#4e4b43;--m-dd-low:#f2efe9;--m-dd-mid:#e9e5dd;--m-dd-high:#ded9cf;--m-dd-ink:#4e4b43}
+#board-strategies .bui-monitor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:5px 12px;flex-wrap:wrap;margin:6px 0}
+#board-strategies .bui-monitor-toolbar nav,#board-strategies .bui-monitor-legend{display:flex;gap:5px;flex-wrap:wrap;margin:0}
+#board-strategies .bui-monitor-toolbar nav a{font-size:12px;color:var(--paper-accent);background:var(--paper-tint);font-weight:750;border-radius:999px;padding:4px 9px;text-decoration:none}
+#board-strategies .bui-monitor-legend span{border-radius:4px;padding:2px 6px}
+#board-strategies .bui-monitor-card{border:1px solid var(--paper-line);border-radius:11px;overflow:hidden;margin-top:8px;scroll-margin-top:6rem}
+#board-strategies .bui-monitor-heading{display:flex;align-items:center;gap:7px;padding:6px 9px;background:var(--paper-tint);color:var(--paper-accent);border-bottom:1px solid var(--paper-line)}
+#board-strategies .bui-monitor-heading h4{margin:0;font-size:14px;letter-spacing:.04em}
+#board-strategies .bui-monitor-card table{margin:0}
+#board-strategies .bui-monitor-card thead th:not(:first-child){white-space:normal;max-inline-size:10rem;line-height:1.25;vertical-align:middle}
+#board-strategies .bui-monitor-card td{font-variant-numeric:tabular-nums}
+#board-strategies .bui-return-up{background:var(--m-up-bg);color:var(--m-up-ink)}
+#board-strategies .bui-return-down{background:var(--m-down-bg);color:var(--m-down-ink)}
+#board-strategies .bui-dd-low{background:var(--m-dd-low);color:var(--m-dd-ink)}
+#board-strategies .bui-dd-mid{background:var(--m-dd-mid);color:var(--m-dd-ink)}
+#board-strategies .bui-dd-high{background:var(--m-dd-high);color:var(--m-dd-ink)}
+#board-strategies .bui-tone{font-weight:650}
