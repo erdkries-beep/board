@@ -40,19 +40,22 @@
   const clientId=input("Google OAuth 웹 클라이언트 ID");
   const bookId=input("비공개 피드 스프레드시트 ID");
   const perfId=input("전략 성과 스프레드시트 ID (선택)");perfId.required=false;
+  const quantId=input("퀀트투자 원본 스프레드시트 ID (선택)");quantId.required=false;
+  const assetId=input("월결산 원본 스프레드시트 ID (선택)");assetId.required=false;
+  const statsId=input("투자통계 원본 스프레드시트 ID (선택)");statsId.required=false;
   el("button","설정 저장",form).type="submit";
   let perfRows=null,perfError=false;
   let cfg={}, token=null, expires=0, pending=null, reader=null, current=null, group="a", original=null, gis=null;
   const configKey="board.private-strategy-feed.v1";
   try{cfg=JSON.parse(localStorage.getItem(configKey)||"{}");}catch(_){}
-  clientId.value=cfg.clientId||"359142834721-cjqqpmehjtang8negik93qar8okfpftv.apps.googleusercontent.com";bookId.value=cfg.bookId||"";perfId.value=cfg.perfId||"";
+  clientId.value=cfg.clientId||"359142834721-cjqqpmehjtang8negik93qar8okfpftv.apps.googleusercontent.com";bookId.value=cfg.bookId||"";perfId.value=cfg.perfId||"";quantId.value=cfg.quantId||"";assetId.value=cfg.assetId||"";statsId.value=cfg.statsId||"";
   function configure(e){
     e.preventDefault();
-    const c=clientId.value.trim(), b=bookId.value.trim(), k=perfId.value.trim();
-    if(!/^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(c)||!/^[A-Za-z0-9_-]{24,150}$/.test(b)||(k&&!/^[A-Za-z0-9_-]{24,150}$/.test(k))){
+    const c=clientId.value.trim(), b=bookId.value.trim(), k=perfId.value.trim(), q=quantId.value.trim(), a=assetId.value.trim(), t=statsId.value.trim();
+    if(!/^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(c)||!/^[A-Za-z0-9_-]{24,150}$/.test(b)||([k,q,a,t].some(id=>id&&!/^[A-Za-z0-9_-]{24,150}$/.test(id)))){
       status.textContent="클라이언트 ID와 비공개 시트 ID를 확인해 주세요.";return;
     }
-    cfg={clientId:c,bookId:b,perfId:k};perfRows=null;perfError=false;token=null;expires=0;current=null;reader=null;content.replaceChildren();
+    cfg={clientId:c,bookId:b,perfId:k,quantId:q,assetId:a,statsId:t};gildEpoch++;gildPending=null;overlayInFlight=null;gildStatus("fallback");perfRows=null;perfError=false;token=null;expires=0;current=null;reader=null;content.replaceChildren();
     try{localStorage.setItem(configKey,JSON.stringify(cfg));}catch(_){}
     settings.open=false;status.textContent="설정을 저장했어요. Google 시트 연결을 누르세요.";prepareGoogle();
   }
@@ -72,12 +75,129 @@
     const scope="https://www.googleapis.com/auth/spreadsheets.readonly";
     reader=window.google.accounts.oauth2.initTokenClient({client_id:cfg.clientId,scope,include_granted_scopes:false,
       callback(r){reader=null;if(r.error||!r.access_token||!window.google.accounts.oauth2.hasGrantedAllScopes(r,scope)){status.textContent="읽기 권한이 확인되지 않았어요.";return;}
-        token=r.access_token;expires=Date.now()+Math.max(0,Number(r.expires_in||0)-30)*1000;refresh();},
+        token=r.access_token;expires=Date.now()+Math.max(0,Number(r.expires_in||0)-30)*1000;refresh();if(onGild())refreshGild();if(cfg.quantId||cfg.assetId&&cfg.statsId)document.getElementById("live")?.click();},
       error_callback(){reader=null;status.textContent="Google 연결 창이 닫혔어요.";}
     });
     reader.requestAccessToken({prompt:""});
   }
   grant.addEventListener("click",connect);
+
+  let gildEpoch=0,gildPending=null;
+  const onGild=()=>location.hash.replace(/^#\/?/,"")==="gild";
+  const gildStatus=(kind,qty=null)=>document.dispatchEvent(new CustomEvent("board-gild-source",{detail:{kind,qty}}));
+  function readGild(payload){
+    const rows=payload?.values;
+    if(!Array.isArray(rows)||rows.length!==1||rows[0]?.length!==2)throw Error("range");
+    const [label,qty]=rows[0];
+    if(String(label).normalize("NFKC").replace(/\s+/g,"")!=="오늘매도"||!Number.isSafeInteger(qty)||qty<0)throw Error("schema");
+    return qty;
+  }
+  function refreshGild(){
+    if(!onGild())return;
+    if(!cfg.quantId){gildStatus("fallback");return;}
+    if(!token||Date.now()>=expires){gildStatus("connect");return;}
+    if(gildPending)return gildPending;
+    const epoch=gildEpoch;
+    const url="https://sheets.googleapis.com/v4/spreadsheets/"+encodeURIComponent(cfg.quantId)+"/values/"+encodeURIComponent("GILD!A7:B7")+"?valueRenderOption=UNFORMATTED_VALUE";
+    gildStatus("loading");
+    const task=fetch(url,{headers:{Authorization:"Bearer "+token},cache:"no-store",credentials:"omit",redirect:"error"})
+      .then(async r=>{if(epoch!==gildEpoch)return;if(r.status===401){token=null;expires=0;gildStatus("connect");return;}if(!r.ok)throw Error("read");
+        const value=readGild(await r.json());if(epoch===gildEpoch)gildStatus("source",value);})
+      .catch(()=>{if(epoch===gildEpoch)gildStatus("fallback");})
+      .finally(()=>{if(gildPending===task)gildPending=null;});
+    gildPending=task;return task;
+  }
+  document.addEventListener("board-gild-check-source",refreshGild);
+  document.addEventListener("board-gild-connect",()=>{if(onGild()&&cfg.quantId)connect();});
+  window.addEventListener("hashchange",refreshGild);
+
+  const weeklyRanges=["'신정장투기록'!A1:Z400","'신정장투기록'!AA1:AZ400","'동규장투기록'!A1:BZ500"];
+  const normalizeWeekly=v=>String(v??"").normalize("NFKC").trim().replace(/\s+/g," ");
+  function mergeWeeklyRanges(legacy,source){
+    if(!Array.isArray(legacy)||!Array.isArray(source)||source.length!==3||source.some(a=>!Array.isArray(a)||a.length<2))return null;
+    const marker=name=>{const matches=legacy.flatMap((r,i)=>normalizeWeekly(r[0])===name?[i]:[]);return matches.length===1?matches[0]:-1;};
+    const block2=marker("BLOCK2"),prices=marker("PRICES"),dong=marker("DGLOG"),assets=marker("AST_W");
+    if(block2<=0||prices<=block2+1||dong<=prices||assets<=dong+1)return null;
+    const limits=[[0,block2,26],[block2+1,prices,26],[dong+1,assets,78]];
+    if(source[0].length!==source[1].length||source[0][0]?.[0]!=="신정"||source[2][0]?.[0]!=="동규")return null;
+    const canonicalDate=value=>{
+      const m=normalizeWeekly(value).match(/^(\d{2}|\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*(?:일|\.)?$/);
+      if(!m)return null;let y=Number(m[1]);if(m[1].length===2)y+=2000;
+      const month=Number(m[2]),day=Number(m[3]),t=new Date(Date.UTC(y,month-1,day));
+      if(y<2000||y>2100||t.getUTCFullYear()!==y||t.getUTCMonth()+1!==month||t.getUTCDate()!==day)return null;
+      return [y,String(month).padStart(2,"0"),String(day).padStart(2,"0")].join("-");
+    };
+    const dates=rows=>rows.slice(1).map(r=>canonicalDate(r[0])).filter(Boolean);
+    for(let i=0;i<3;i++){
+      const [start,end,width]=limits[i],raw=source[i];
+      if(raw.length>end-start||raw.some(r=>!Array.isArray(r)||r.length>width||r.some(x=>typeof x==="string"&&/^#(?:REF!|ERROR!|VALUE!|N\/A|NAME\?|DIV\/0!|NUM!|NULL!)$/.test(x))))return null;
+      const first=legacy[start];
+      if(!first||[0,1,2].some(j=>!normalizeWeekly(first[j])||normalizeWeekly(first[j])!==normalizeWeekly(raw[0][j])))return null;
+      if(i!==1){
+        const oldDates=dates(legacy.slice(start,end)), newDates=dates(raw);
+        // Never shrink recent history; require a nonempty date series and overlap with the previous feed.
+        if(!oldDates.length||!newDates.length||!oldDates.every(x=>newDates.includes(x)))return null;
+      }
+    }
+    const rows=legacy.map(r=>r.slice());
+    for(let i=0;i<3;i++){
+      const [start,end,width]=limits[i],raw=source[i];
+      for(let j=start;j<end;j++)rows[j]=Array.from({length:width},(_,k)=>{const v=raw[j-start]?.[k]??"";return i!==1&&j>start&&k===0?(canonicalDate(v)??v):v;}).concat(rows[j].slice(width));
+    }
+    return rows;
+  }
+  const encodeWeeklyCsv=rows=>rows.map(r=>r.map(v=>{const cell=String(v??"");return /[,"\r\n]/.test(cell)?'"'+cell.replace(/"/g,'""')+'"':cell;}).join(",")).join("\n");
+
+
+ const monthlyGroups=[{key:"assetId",ranges:["'working'!B25:AB170","'롯데캐슬시세'!A3:K12"]},{key:"statsId",ranges:["'전체투자통계'!A3:AC140","'시현-M'!A3:S140","'투자통계'!A2:CM140"]}];
+ function mergeMonthlyRanges(legacy,asset,stats){
+   if(!Array.isArray(asset)||asset.length!==2||!Array.isArray(stats)||stats.length!==3)return null;
+   const names=["AST_W","AST_T","AST_S","AST_P","AST_RE","TELEBOT"],source=[asset[0],...stats,asset[1]],widths=[27,29,19,91,11];
+   const p=names.map(n=>{const m=legacy.flatMap((r,i)=>normalizeWeekly(r[0])===n?[i]:[]);return m.length===1?m[0]:-1;});
+   if(p.some((n,i)=>n<0||i>0&&n<=p[i-1]+1))return null;
+   const key=(v,daily)=>{
+     const m=normalizeWeekly(v).match(/^(\d{2}|\d{4})\s*[-./년]\s*(\d{1,2})(?:\s*[-./월]\s*(\d{1,2}))?\s*(?:월|일|\.)?$/);
+     if(!m)return null;
+     const y=Number(m[1])+(m[1].length===2?2000:0),month=Number(m[2]),day=m[3]?Number(m[3]):1;
+     if(y<2000||y>2100||month<1||month>12||day<1||day>31)return null;return daily?[y,month,day].join("-"):[y,month].join("-");
+   };
+   const bad=x=>typeof x==="string"&&/^#(?:REF!|ERROR!|VALUE!|N\/A|NAME\?|DIV\/0!|NUM!|NULL!)$/.test(x);
+   const result=legacy.map(r=>r.slice());
+   for(let i=0;i<source.length;i++){
+     const lo=p[i]+1,hi=p[i+1],w=widths[i],block=source[i];
+     if(!Array.isArray(block)||block.length<2||block.length>hi-lo||block.some(r=>!Array.isArray(r)||r.length>w||r.some(bad)))return null;
+     if((i===0||i===3)&&[0,1,2].some(k=>!normalizeWeekly(legacy[lo]?.[k])||normalizeWeekly(legacy[lo][k])!==normalizeWeekly(block[0]?.[k])))return null;
+     const old=legacy.slice(lo,hi).map(r=>key(r[0],i===4)).filter(Boolean),now=block.map(r=>key(r[0],i===4)).filter(Boolean),next=new Set(now);
+     if(!old.length||now.length<old.length||!old.every(d=>next.has(d)))return null;
+     for(let n=lo;n<hi;n++)result[n]=Array.from({length:w},(_,k)=>block[n-lo]?.[k]??"").concat(result[n].slice(w));
+   }
+   return result;
+ }
+
+ let overlayInFlight=null;
+ function readBlocks(id,ranges,epoch){
+   if(!id)return Promise.resolve(null);
+   const query=new URLSearchParams({valueRenderOption:"FORMATTED_VALUE"});
+   for(const range of ranges)query.append("ranges",range);
+   const url="https://sheets.googleapis.com/v4/spreadsheets/"+encodeURIComponent(id)+"/values:batchGet?"+query.toString();
+   return fetch(url,{headers:{Authorization:"Bearer "+token},cache:"no-store",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(4500)})
+     .then(async r=>{if(!r.ok||epoch!==gildEpoch)return null;const p=await r.json();return epoch===gildEpoch&&p?.spreadsheetId===id&&p?.valueRanges?.length===ranges.length?p.valueRanges.map(x=>x.values):null;}).catch(()=>null);
+ }
+ window.boardApplyVerifiedSources=async function(text,parser){
+   if(!token||Date.now()>=expires||(!cfg.quantId&&!(cfg.assetId&&cfg.statsId)))return null;
+   const epoch=gildEpoch;
+   if(!overlayInFlight){
+     const monthly=!!(cfg.assetId&&cfg.statsId);
+     const task=Promise.all([readBlocks(cfg.quantId,weeklyRanges,epoch),...monthlyGroups.map(g=>monthly?readBlocks(cfg[g.key],g.ranges,epoch):null)]).finally(()=>{if(overlayInFlight===task)overlayInFlight=null;});
+     overlayInFlight=task;
+   }
+   const [weekly,asset,stats]=await overlayInFlight;
+   if(epoch!==gildEpoch||!(weekly||asset&&stats))return null;
+   try{
+     const legacy=parser(text),w=weekly?mergeWeeklyRanges(legacy,weekly):null,m=asset&&stats?mergeMonthlyRanges(w||legacy,asset,stats):null;
+     return w||m?{text:encodeWeeklyCsv(m||w),weekly:!!w,monthly:!!m}:null;
+   }catch(_){return null;}
+ };
   function table(parent,rows){
     if(!Array.isArray(rows)||rows.length===0){el("p","조회된 데이터 없음",parent);return;}
     const w=el("div",null,parent);w.className="board-scroll";const t=el("table",null,w);
@@ -198,5 +318,6 @@
   window.addEventListener("hashchange",()=>hideView());
   window.addEventListener("popstate",()=>{if(routePage()){openView();paint();}else hideView(false);});
   if(routePage())openView();
+  if(onGild())refreshGild();
   document.addEventListener("click",e=>{if(!view.hidden&&e.target.closest?.("#live"))refresh();},true);
 })();
