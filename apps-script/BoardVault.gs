@@ -103,13 +103,11 @@ function boardVaultPublishAfter_(lane) {
 
 
 function boardVaultOpenSetup() {
-  const h=HtmlService.createHtmlOutputFromFile("BoardVaultSetup").setWidth(420).setHeight(250);
-  SpreadsheetApp.getUi().showModalDialog(h,"대시보드 암호화 최초 설정");
-}
-function boardVaultMenu_(){
-  SpreadsheetApp.getUi().createMenu("대시보드 암호화").addItem("최초 설정","boardVaultOpenSetup").addToUi();
+  refreshRequireOwner_();
+  return HtmlService.createHtmlOutputFromFile("BoardVaultSetup").setTitle("대시보드 암호화 최초 설정");
 }
 function boardVaultEnroll(bundle) {
+  refreshRequireOwner_();
   boardVaultValidateBundle_(bundle);
   const lock=LockService.getScriptLock();
   boardVaultAssert_(lock.tryLock(4000),"동기화 중입니다. 다시 시도해 주세요.");
