@@ -131,22 +131,50 @@
     return {actual,tradeDate:tradeDate||"—",latestDate:latest&&di>=0?cleanCell(latest[di]):"",statusValue:statusValue||"별도 상태 없음",
       warn:/대기|미확정|미확인|실패|오류/.test(statusValue||""),orders:oi<0?"미확인":liveOrders.length?("예정 "+liveOrders.length+"건"):"예정 없음",orderDates:dates.join(" · ")};
   }
-  const coreLedger=[
-    ["거래일",dateCols],["실매수",["실매수 수량","실매수 주수","매수체결 주수"]],
-    ["실매도",["실매도 수량","실매도 주수","매도체결 주수"]],["체결 수량",["체결수량","순체결수량"]],
-    ["보유 수량",heldCols],["종가",["SOXL 종가","확정 종가","확정 정규장 종가$","SOXL종가","BTC 신호종가 (KRW)"]],
-    ["장부 현금",["장부 현금 (USD)","IBS 잔여현금$","종가후 현금","현금잔액"]],
-    ["상태",statusCols]
-  ];
-  const extraLedger=[
-    ["거래일",dateCols],["모드",["모드","장세"]],["신규 티어",["신규 티어"]],
-    ["1T 신호가",["1T 신호가"]],["1T 목표가",["1T 목표가"]],["만기",["1T 만기","강제 청산 예정일"]],
-    ["최초 매수일",["최초 매수일"]],["체결 단가",["체결단가"]],["고정 시드",["고정 시드 (USD)","고정 시드 (주문 계획, USD)","거래일 확정 시드 ($)","원시드"]],
-    ["계획 매수 수량",["계획 매수 수량","매수예정 주수","주문수량","주문수량 (신호일)"]],
-    ["계획 매수가",["계획 매수가 (USD)","매수 LOC$"]],["계획 매도가",["매도 LOC$"]],
-    ["수수료",["장부 수수료율","수수료"]],["입출금",["입출금","순입출금"]],
-    ["평가액",["총평가액","IBS 총평가액$"]],["누적 수익률",["TWR 누적수익률","누적수익률"]]
-  ];
+  const tierCols=["현재 위치","진입 티어","보유 수량","매수일 (NY)","장부 매입 단가","장부 매입금액","매도 목표가","손절·강제청산일 (NY)","기록 구분"];
+  const usd=x=>"$"+x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const marks=x=>String(x??"").split(/\n/).map(cleanCell);
+  function tierHoldings(holdings){
+    const result={rows:[tierCols],sum:0,cost:0,known:true};
+    if(holdings?.state!=="ready"||!Array.isArray(holdings.rows)||holdings.rows.length===0)return null;
+    for(const r of holdings.rows){
+      if(!Array.isArray(r)||r.length!==9)return null;
+      const qty=marks(r[3]).map(num), prices=marks(r[5]).map(x=>num(x.replace(/^\$/,"")));
+      if(!qty.length||qty.some(n=>n===null||!Number.isInteger(n)||n<0))return null;
+      const size=qty.reduce((a,b)=>a+b,0);
+      if(!size)continue;
+      const cost=prices.length===qty.length&&prices.every(n=>n!==null&&n>0)?qty.reduce((s,n,i)=>s+n*prices[i],0):null;
+      result.sum+=size;
+      if(cost===null)result.known=false;else result.cost+=cost;
+      result.rows.push([cleanCell(r[0]),marks(r[1]).join(" / "),marks(r[3]).join(" / "),marks(r[4]).join(" / "),
+        cost===null?marks(r[5]).join(" / "):usd(cost/size),cost===null?"—":usd(cost),
+        marks(r[6]).join(" / "),marks(r[7]).join(" / "),marks(r[8]).join(" / ")]);
+    }
+    return result;
+  }
+  function paintHoldings(inside,entry){
+    if(entry.name.endsWith(" 위대리")){
+      const [head=[],...rows]=entry.ledger, di=columns(head,dateCols), hi=columns(head,heldCols);
+      const row=di<0||hi<0?null:rows.find(r=>isDate(r[di])&&num(r[hi])!==null);
+      el("p","위대리는 티어제가 아니어서 합산 보유 현황을 보여줘요.",inside).className="bui-hint";
+      if(!row){el("p","현재 보유 현황을 확인하지 못했어요.",inside);return;}
+      const cols=[["기준일",dateCols],["보유 수량",heldCols],["보유 평가금",["SOXL평가금","BTC평가금"]],["현금",["현금잔액"]],["총평가액",["총평가액"]],["자산 비중",["SOXL비중","BTC비중"]]];
+      table(inside,selectVisible([head,row],cols),{label:entry.name+" 현재 보유"});
+      return;
+    }
+    const holdings=tierHoldings(entry.holdings);
+    if(!holdings){el("p","티어별 보유 원장 데이터를 기다리는 중이에요.",inside);return;}
+    const [head=[],...body]=entry.ledger, hi=columns(head,heldCols),di=columns(head,dateCols);
+    const latest=body.find(row=>hi>=0&&di>=0&&isDate(row[di])&&num(row[hi])!==null);
+    if(!latest||num(latest[hi])!==holdings.sum){
+      el("p","티어 원장과 일별 기록의 보유 수량을 아직 맞춰 확인하지 못했어요. 아래는 티어 원장에 표시된 값이에요.",inside).className="bui-hint";
+    }
+    if(holdings.sum===0){el("p","티어 원장에 보유 중인 티어가 없어요.",inside);return;}
+    const summary="티어 원장 합계 "+holdings.sum+"주"+(holdings.known?" · 장부 평단 "+usd(holdings.cost/holdings.sum)+" · 매입금액 "+usd(holdings.cost):"");
+    el("p",summary,inside).className="bui-hint";
+    table(inside,holdings.rows,{label:entry.name+" 티어별 보유 원장"});
+    el("p","장부 단가에는 전략이 기록한 이관가나 종가가 포함될 수 있어요. 손절·강제청산일은 원장에 기록된 예정일이에요.",inside).className="bui-hint";
+  }
   const orderCols=[
     ["종목",["종목"]],["방향",["구분","방향"]],["방식",["거래 방법","방식"]],
     ["가격",["주문가($)","BTC종가 (KRW)"]],["수량",qtyCols],["금액",["매매예정금액"]],["거래일",["거래일(NY)","날짜","거래일"]]
@@ -224,10 +252,7 @@
           const inside=el("div",null,panel);inside.className="bui-detail-card";
           el("h4",entry.name+" · "+label,inside);
           if(k==="ledger"){
-            el("p","거래일·체결·보유를 먼저 보여줘요.",inside).className="bui-hint";
-            table(inside,selectVisible(entry.ledger,coreLedger),{label:entry.name+" 원장"});
-            const more=selectVisible(entry.ledger,extraLedger);
-            if(more[0]?.length>1&&more.length>1){const detail=el("details",null,inside);detail.className="bui-detail-more";el("summary","시드 · 계획가 · 수수료 등 참고값",detail);table(detail,more,{label:entry.name+" 장부 참고값"});}
+            paintHoldings(inside,entry);
           }else{
             el("p","예정 주문표입니다. 증권사 접수·체결과는 달라요.",inside).className="bui-hint";
             table(inside,selectVisible(entry.orders,orderCols),{label:entry.name+" 주문표",empty:"표시할 예정 주문이 없습니다."});
