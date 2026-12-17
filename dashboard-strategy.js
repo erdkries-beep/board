@@ -103,6 +103,7 @@
         const d=el(opts.rowHeader&&i===0?"th":"td",row[i]==null||row[i]===""?"—":row[i],tr);
         if(opts.rowHeader&&i===0)d.scope="row";
         if(opts.metricColor&&i>0){const tone=monitorTone(row[0],row[i]);if(tone)d.classList.add("bui-tone",tone); }
+        if(opts.rebalance){const tone=rebalanceTone(rows[0][i],row[i]);if(tone){d.replaceChildren();el("span",row[i],d).className="bui-state "+tone;}}
       }
     }
   }
@@ -274,15 +275,26 @@
        grid.some(r=>!Array.isArray(r)||r.length!==width||r.some(v=>typeof v!=="string")))return null;
     return grid.map(r=>r.map(cleanCell));
   }
+  function rebalanceTone(column,value){
+    if(typeof value!=="string"||!value.trim())return "";
+    const v=value.trim();
+    if(column==="방향")return v==="증액"?"bui-return-up":v==="감액"?"bui-return-down":"";
+    if(column==="처리 상태")return v==="확정"?"bui-rb-ok":"";
+    if(column!=="배정 판단")return "";
+    if(/대기|미확정|오류|검증 필요|보류/.test(v))return "bui-dd-mid";
+    if(/^정상/.test(v))return "bui-rb-ok";
+    if(/^별도 관리/.test(v))return "bui-rb-separate";
+    return "";
+  }
   function paintOperations(data){
     const a=section(content,"리밸런싱","03","중앙 리밸런싱 관리 · USD");
     const active=data?.version===1&&operationsRows(data.rebalance,8);
-    if(active?.length>1)table(a.paper,active,{label:"전략별 리밸런싱 현황"});
+    if(active?.length>1)table(a.paper,active,{label:"전략별 리밸런싱 현황",rebalance:true});
     else el("p","리밸런싱 현황을 아직 확인하지 못했어요.",a.paper).className="bui-hint";
     const hist=data?.version===1&&operationsRows(data.history,6);
     if(hist){
       el("h4","최근 확정 이력",a.paper);
-      table(a.paper,hist,{label:"최근 확정 리밸런싱 이력",empty:"확정된 이력이 없어요."});
+      table(a.paper,hist,{label:"최근 확정 리밸런싱 이력",empty:"확정된 이력이 없어요.",rebalance:true});
     }
     const b=section(content,"최종 포트폴리오","04","해외 포트폴리오 · USD");
     const port=data?.version===1&&Array.isArray(data.portfolio)&&data.portfolio.length===2?data.portfolio:[];
