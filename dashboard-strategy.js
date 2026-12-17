@@ -104,6 +104,7 @@
         if(opts.rowHeader&&i===0)d.scope="row";
         if(opts.metricColor&&i>0){const tone=monitorTone(row[0],row[i]);if(tone)d.classList.add("bui-tone",tone); }
         if(opts.rebalance){const tone=rebalanceTone(rows[0][i],row[i]);if(tone){d.replaceChildren();el("span",row[i],d).className="bui-state "+tone;}}
+        if(opts.amountColor){const tone=amountTone(rows[0],row,i);if(tone)d.classList.add("bui-tone",tone);}
       }
     }
   }
@@ -275,6 +276,17 @@
        grid.some(r=>!Array.isArray(r)||r.length!==width||r.some(v=>typeof v!=="string")))return null;
     return grid.map(r=>r.map(cleanCell));
   }
+  function amountTone(head,row,i){
+    const col=head[i];
+    if(col!=="조정 필요액"&&col!=="시드 변경액 ($)"&&!/\(\$\)$/.test(col))return "";
+    const raw=String(row[i]??"").trim().replace(/[−–﹣]/g,"-").replace(/[\s$,]/g,"");
+    const parsed=raw.match(/^([+-]?)(\d+(?:\.\d+)?)$/)||raw.match(/^(\()(\d+(?:\.\d+)?)\)$/);
+    if(!parsed||!Number.isFinite(Number(parsed[2]))||Number(parsed[2])===0)return "";
+    const sign=parsed[1];
+    const direction=col==="시드 변경액 ($)"?row[head.indexOf("방향")]:"";
+    return sign==="+"? "bui-return-up" : sign==="-"||sign==="(" ? "bui-return-down" :
+      direction==="증액"?"bui-return-up":direction==="감액"?"bui-return-down":"";
+  }
   function rebalanceTone(column,value){
     if(typeof value!=="string"||!value.trim())return "";
     const v=value.trim();
@@ -289,12 +301,12 @@
   function paintOperations(data){
     const a=section(content,"리밸런싱","03","중앙 리밸런싱 관리 · USD");
     const active=data?.version===1&&operationsRows(data.rebalance,8);
-    if(active?.length>1)table(a.paper,active,{label:"전략별 리밸런싱 현황",rebalance:true});
+    if(active?.length>1)table(a.paper,active,{label:"전략별 리밸런싱 현황",rebalance:true,amountColor:true});
     else el("p","리밸런싱 현황을 아직 확인하지 못했어요.",a.paper).className="bui-hint";
     const hist=data?.version===1&&operationsRows(data.history,6);
     if(hist){
       el("h4","최근 확정 이력",a.paper);
-      table(a.paper,hist,{label:"최근 확정 리밸런싱 이력",empty:"확정된 이력이 없어요.",rebalance:true});
+      table(a.paper,hist,{label:"최근 확정 리밸런싱 이력",empty:"확정된 이력이 없어요.",rebalance:true,amountColor:true});
     }
     const b=section(content,"최종 포트폴리오","04","해외 포트폴리오 · USD");
     const port=data?.version===1&&Array.isArray(data.portfolio)&&data.portfolio.length===2?data.portfolio:[];
@@ -305,7 +317,7 @@
       if(!grid||![current.labels.a,current.labels.b].includes(p.owner))continue;
       const card=el("article",null,cards);card.className="bui-money";
       el("h4",p.owner+" · 총평가액 "+(cleanCell(p.total)||"미확인"),card);
-      table(card,grid,{label:p.owner+" 최종 포트폴리오",rowHeader:true});
+      table(card,grid,{label:p.owner+" 최종 포트폴리오",rowHeader:true,amountColor:true});
     }
     el("p","조정 필요액은 원본 시트 기준이며 주문이 아니에요.",b.paper).className="bui-hint";
   }
