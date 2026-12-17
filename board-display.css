@@ -113,3 +113,30 @@ html[data-board-layout] header.top.board-commonbar #board-primary button[aria-pr
 html[data-board-layout] .board-secondary #views{display:flex;align-items:center;max-width:100%;overflow:auto;flex-wrap:nowrap;justify-content:flex-start;gap:4px;margin:3px 0 4px;padding:2px 0;scrollbar-width:thin}
 html[data-board-layout] .board-secondary #views button{font-size:11px;min-height:24px;padding:2px 7px;line-height:1.12;white-space:nowrap;width:auto;flex:none;border-radius:9px}
 html[data-board-layout] .board-secondary #views a[hidden],html[data-board-layout] .board-secondary[hidden]{display:none!important}
+
+/* Responsive table balance: distribute content, not just the surrounding cards. */
+html[data-board-layout] .board-commonbar .board-home:link,
+html[data-board-layout] .board-commonbar .board-home:visited{color:var(--paper-ink);text-decoration:none}
+html[data-board-layout] .board-commonbar .board-home:hover{text-decoration:underline}
+#board-strategies :is(.bui-paper,.bui-money,.bui-overflow){min-inline-size:0}
+#board-strategies .bui-money .bui-overflow>table{inline-size:100%;table-layout:fixed}
+#board-strategies .bui-money :is(th,td):first-child{inline-size:26%;text-align:left}
+#board-strategies .bui-money :is(th,td):nth-child(n+2){inline-size:37%;text-align:right}
+#board-strategies .bui-money :is(td,th){white-space:normal;overflow-wrap:anywhere}
+#board-strategies .bui-detail-card .bui-overflow>table{inline-size:max-content;min-inline-size:100%}
+@media(min-width:731px){
+  #board-strategies .bui-frame{inline-size:100%;table-layout:fixed}
+  #board-strategies .bui-frame>thead th:nth-child(1){inline-size:17%}
+  #board-strategies .bui-frame>thead th:nth-child(2){inline-size:12%}
+  #board-strategies .bui-frame>thead th:nth-child(3){inline-size:15%}
+  #board-strategies .bui-frame>thead th:nth-child(4){inline-size:24%}
+  #board-strategies .bui-frame>thead th:nth-child(5){inline-size:13%}
+  #board-strategies .bui-frame>thead th:nth-child(6){inline-size:19%;text-align:right}
+  #board-strategies .bui-frame .bui-summary>td:is(:first-child,:nth-child(4)){white-space:normal;overflow-wrap:anywhere}
+  #board-strategies .bui-frame .bui-pill{white-space:normal;line-height:1.4}
+}
+@media(min-width:1450px){
+  #board-strategies .bui-paper{padding:10px clamp(12px,1.2vw,24px)}
+  #board-strategies .bui-frame>thead th,#board-strategies .bui-summary>td{padding:7px clamp(10px,1.25vw,24px)}
+  #board-strategies .bui-frame,#board-strategies .bui-money table{font-size:14px}
+}
