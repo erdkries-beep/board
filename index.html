@@ -240,7 +240,7 @@ function patchDashboardHtml(source) {
   // Load the approved visual skin without replacing any of the authenticated views.
   html = html.replace(/<\/head\s*>/i, () => '<link rel="stylesheet" href="board-display.css?v=20261217-sticky1"></head>');
   // Connect the strategy panel only after successful dashboard unlock.
-  html = html.replace(/<\/body\s*>/i, () => "<scr" + "ipt src=\"dashboard-strategy.js?v=20261217-sticky1\" defer></scr" + "ipt></body>");
+  html = html.replace(/<\/body\s*>/i, () => "<scr" + "ipt src=\"dashboard-strategy.js?v=20261217-amount1\" defer></scr" + "ipt></body>");
   return html;
 }
 
