@@ -40,19 +40,20 @@
   const clientId=input("Google OAuth 웹 클라이언트 ID");
   const bookId=input("비공개 피드 스프레드시트 ID");
   const perfId=input("전략 성과 스프레드시트 ID (선택)");perfId.required=false;
+  const quantId=input("퀀트투자 원본 스프레드시트 ID (선택)");quantId.required=false;
   el("button","설정 저장",form).type="submit";
   let perfRows=null,perfError=false;
   let cfg={}, token=null, expires=0, pending=null, reader=null, current=null, group="a", original=null, gis=null;
   const configKey="board.private-strategy-feed.v1";
   try{cfg=JSON.parse(localStorage.getItem(configKey)||"{}");}catch(_){}
-  clientId.value=cfg.clientId||"359142834721-cjqqpmehjtang8negik93qar8okfpftv.apps.googleusercontent.com";bookId.value=cfg.bookId||"";perfId.value=cfg.perfId||"";
+  clientId.value=cfg.clientId||"359142834721-cjqqpmehjtang8negik93qar8okfpftv.apps.googleusercontent.com";bookId.value=cfg.bookId||"";perfId.value=cfg.perfId||"";quantId.value=cfg.quantId||"";
   function configure(e){
     e.preventDefault();
-    const c=clientId.value.trim(), b=bookId.value.trim(), k=perfId.value.trim();
-    if(!/^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(c)||!/^[A-Za-z0-9_-]{24,150}$/.test(b)||(k&&!/^[A-Za-z0-9_-]{24,150}$/.test(k))){
+    const c=clientId.value.trim(), b=bookId.value.trim(), k=perfId.value.trim(), q=quantId.value.trim();
+    if(!/^[A-Za-z0-9_-]+\.apps\.googleusercontent\.com$/.test(c)||!/^[A-Za-z0-9_-]{24,150}$/.test(b)||([k,q].some(id=>id&&!/^[A-Za-z0-9_-]{24,150}$/.test(id)))){
       status.textContent="클라이언트 ID와 비공개 시트 ID를 확인해 주세요.";return;
     }
-    cfg={clientId:c,bookId:b,perfId:k};perfRows=null;perfError=false;token=null;expires=0;current=null;reader=null;content.replaceChildren();
+    cfg={clientId:c,bookId:b,perfId:k,quantId:q};gildEpoch++;gildPending=null;gildStatus("fallback");perfRows=null;perfError=false;token=null;expires=0;current=null;reader=null;content.replaceChildren();
     try{localStorage.setItem(configKey,JSON.stringify(cfg));}catch(_){}
     settings.open=false;status.textContent="설정을 저장했어요. Google 시트 연결을 누르세요.";prepareGoogle();
   }
@@ -72,12 +73,41 @@
     const scope="https://www.googleapis.com/auth/spreadsheets.readonly";
     reader=window.google.accounts.oauth2.initTokenClient({client_id:cfg.clientId,scope,include_granted_scopes:false,
       callback(r){reader=null;if(r.error||!r.access_token||!window.google.accounts.oauth2.hasGrantedAllScopes(r,scope)){status.textContent="읽기 권한이 확인되지 않았어요.";return;}
-        token=r.access_token;expires=Date.now()+Math.max(0,Number(r.expires_in||0)-30)*1000;refresh();},
+        token=r.access_token;expires=Date.now()+Math.max(0,Number(r.expires_in||0)-30)*1000;refresh();if(onGild())refreshGild();},
       error_callback(){reader=null;status.textContent="Google 연결 창이 닫혔어요.";}
     });
     reader.requestAccessToken({prompt:""});
   }
   grant.addEventListener("click",connect);
+
+  let gildEpoch=0,gildPending=null;
+  const onGild=()=>location.hash.replace(/^#\/?/,"")==="gild";
+  const gildStatus=(kind,qty=null)=>document.dispatchEvent(new CustomEvent("board-gild-source",{detail:{kind,qty}}));
+  function readGild(payload){
+    const rows=payload?.values;
+    if(!Array.isArray(rows)||rows.length!==1||rows[0]?.length!==2)throw Error("range");
+    const [label,qty]=rows[0];
+    if(String(label).normalize("NFKC").replace(/\s+/g,"")!=="오늘매도"||!Number.isSafeInteger(qty)||qty<0)throw Error("schema");
+    return qty;
+  }
+  function refreshGild(){
+    if(!onGild())return;
+    if(!cfg.quantId){gildStatus("fallback");return;}
+    if(!token||Date.now()>=expires){gildStatus("connect");return;}
+    if(gildPending)return gildPending;
+    const epoch=gildEpoch;
+    const url="https://sheets.googleapis.com/v4/spreadsheets/"+encodeURIComponent(cfg.quantId)+"/values/"+encodeURIComponent("GILD!A7:B7")+"?valueRenderOption=UNFORMATTED_VALUE";
+    gildStatus("loading");
+    const task=fetch(url,{headers:{Authorization:"Bearer "+token},cache:"no-store",credentials:"omit",redirect:"error"})
+      .then(async r=>{if(epoch!==gildEpoch)return;if(r.status===401){token=null;expires=0;gildStatus("connect");return;}if(!r.ok)throw Error("read");
+        const value=readGild(await r.json());if(epoch===gildEpoch)gildStatus("source",value);})
+      .catch(()=>{if(epoch===gildEpoch)gildStatus("fallback");})
+      .finally(()=>{if(gildPending===task)gildPending=null;});
+    gildPending=task;return task;
+  }
+  document.addEventListener("board-gild-check-source",refreshGild);
+  document.addEventListener("board-gild-connect",()=>{if(onGild()&&cfg.quantId)connect();});
+  window.addEventListener("hashchange",refreshGild);
   function table(parent,rows){
     if(!Array.isArray(rows)||rows.length===0){el("p","조회된 데이터 없음",parent);return;}
     const w=el("div",null,parent);w.className="board-scroll";const t=el("table",null,w);
