@@ -1,0 +1,5 @@
+# Password-only dashboard feed
+
+Set up only in the owner's bound dailyroll project. Set the destination and source IDs privately, not in GitHub. Existing wrappers call boardVaultPublishAfter_("fast") and boardVaultPublishAfter_("slow") only after the original work succeeds. Use the setup dialog once to validate the existing dashboard password locally and enroll a distinct random key. Never enter the password in chat or source. The public transport receives only authenticated ciphertext. No Google login is needed by viewers of this candidate. Do not remove the previous path until both lanes pass real password-only readback.
+
+Cryptography: the package is vendored from @noble/ciphers 1.3.0 under the MIT license, with a persisted unique nonce sequence for each fresh random key. Dashboard password derives a separate key-encryption key in Web Crypto. If sequence state is lost, rotate rather than reusing the key. Set up a new key id to rotate; initial enrollment deliberately refuses overwrites.

@@ -1,0 +1,37 @@
+<!doctype html><html lang="ko"><head><base target="_top"><meta charset="utf-8">
+<style>body{font:14px system-ui;padding:10px}input,button{font:inherit;padding:7px}p{line-height:1.5}</style></head>
+<body><p>기존 대시보드 비밀번호를 이 창에 한 번만 입력하세요. 비밀번호는 브라우저에서만 확인하고 서버로 보내지 않습니다.</p>
+<form id="enroll"><input id="secret" type="password" required autocomplete="off" aria-label="기존 대시보드 비밀번호"><button id="go">암호화 연결</button></form><p id="msg" role="status"></p>
+<script>
+const elem=id=>document.getElementById(id);
+const txt=x=>new TextEncoder().encode(x);
+const un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+const hex=a=>Array.from(a,b=>b.toString(16).padStart(2,"0")).join("");
+const kdf=(root,s,i)=>crypto.subtle.deriveKey({name:"PBKDF2",salt:s,iterations:i,hash:"SHA-256"},root,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+elem("enroll").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=elem("go"),input=elem("secret"),msg=elem("msg");button.disabled=true;msg.textContent="기존 비밀번호 확인 중…";
+  try{
+    const r=await fetch("https://erdkries-beep.github.io/board/",{cache:"no-store",credentials:"omit"});
+    if(!r.ok)throw Error("root");
+    const m=(await r.text()).match(/const ENC\s*=\s*(\{[^\r\n]*\})/);
+    if(!m)throw Error("manifest");
+    const existing=JSON.parse(m[1]);if(!Number.isInteger(existing.iter)||existing.iter<310000||existing.iter>1000000)throw Error("parameters");
+    const root=await crypto.subtle.importKey("raw",txt(input.value),"PBKDF2",false,["deriveKey"]);
+    input.value="";
+    const oldKey=await kdf(root,un(existing.salt),existing.iter);
+    const verified=await crypto.subtle.decrypt({name:"AES-GCM",iv:un(existing.iv)},oldKey,un(existing.ct));
+    new Uint8Array(verified).fill(0);
+    const kid=hex(crypto.getRandomValues(new Uint8Array(16)));
+    const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+    const raw=crypto.getRandomValues(new Uint8Array(32));
+    const wk=await kdf(root,salt,310000);
+    const sealed=await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:txt("board-vault-wrap-v1|"+kid)},wk,raw);
+    const bundle={v:1,kid,raw:b64(raw),wrap:{i:310000,s:b64(salt),n:b64(iv),c:b64(sealed)}};raw.fill(0);
+    google.script.run.withSuccessHandler(()=>{msg.textContent="암호화 연결 설정 완료. 이 창을 닫아도 됩니다.";})
+      .withFailureHandler(()=>{msg.textContent="암호화 설정을 저장하지 못했어요. 관리자에게 알려 주세요.";button.disabled=false;})
+      .boardVaultEnroll(bundle);
+  }catch(e){input.value="";msg.textContent="기존 비밀번호 확인에 실패했어요. 다시 확인해 주세요.";button.disabled=false;}
+});
+</script></body></html>
