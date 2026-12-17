@@ -127,13 +127,33 @@
     const held=valid.find(r=>hi>=0&&num(r[hi])!=null);
     const latest=valid[0], qty=held&&cleanCell(held[hi]),units=entry.group==="btc"?" BTC":"주";
     const actual=qty==null||qty===""?"미확인":qty.replace(/\s*(?:주|BTC)$/i,"")+units;
-    const statusValue=latest&&si>=0?cleanCell(latest[si]):"";
     const tradeDate=held&&cleanCell(held[di]);
+    const verifyCol=columns(head,["검증"]),closeCol=columns(head,["확정 종가","확정 정규장 종가$","SOXL 종가","BTC 신호종가 (KRW)"]);
+    const fillCol=columns(head,["체결수량","순체결수량"]), totalCol=columns(head,["총평가액"]);
+    const hasClose=r=>closeCol>=0&&(num(cleanCell(r[closeCol]).replace(/^\$/,""))??0)>0;
+    const classify=r=>{
+      const status=si>=0?cleanCell(r[si]):"", verify=verifyCol>=0?cleanCell(r[verifyCol]):"";
+      if(/오류|실패|불일치|거부|차단/.test(status+" "+verify))return {label:status||verify,warn:true};
+      if(!/대기|미확정|미확인/.test(status)&&(/정산\s*완료|정산\s*확정|종가\s*검증\s*완료|체결\s*장부\s*반영\s*완료/.test(status)||(verify==="확정"&&hasClose(r))))return {label:"정산 완료",done:true};
+      // 위대리에는 별도 상태 열이 없다. 체결 0도 유효한 값이지만 빈 수식은 아니다.
+      if(si<0&&fillCol>=0&&hi>=0&&totalCol>=0&&hasClose(r)&&num(r[fillCol])!=null&&num(r[hi])!=null&&num(r[totalCol])!=null)return {label:"정산 완료",done:true};
+      return {label:status||verify,warn:/대기|미확정|미확인/.test(status+" "+verify)};
+    };
+    const latestState=latest?classify(latest):{label:""};
+    // Show the prior session next to the new preparation row, never relabel a pending row as settled.
+    const prior=latest&&valid.find(r=>cleanCell(r[di])!==cleanCell(latest[di]));
+    const priorState=prior?classify(prior):null;
+    const settlement=latestState.done?latest:priorState?.done?prior:null;
+    const showRow=settlement||(!latestState.label&&priorState?.label?prior:latest);
+    const showState=settlement?{label:"정산 완료",warn:false}:showRow===prior&&priorState?priorState:latestState;
+    const pendingDetail=prior&&showRow===prior&&latest
+      ? cleanCell(latest[di])+" · "+(latestState.label||"다음 거래일 준비")
+      : "";
     const [ordersHead=[],...orders]=entry.orders,oi=columns(ordersHead,qtyCols),orderDateCol=columns(ordersHead,["거래일(NY)","날짜","거래일"]);
     const liveOrders=oi<0?[]:orders.filter(r=>num(r[oi])!=null&&num(r[oi])!==0);
     const dates=[...new Set(liveOrders.map(r=>orderDateCol>=0?cleanCell(r[orderDateCol]):"").filter(Boolean))];
-    return {actual,tradeDate:tradeDate||"—",latestDate:latest&&di>=0?cleanCell(latest[di]):"",statusValue:statusValue||"별도 상태 없음",
-      warn:/대기|미확정|미확인|실패|오류/.test(statusValue||""),orders:oi<0?"미확인":liveOrders.length?("예정 "+liveOrders.length+"건"):"예정 없음",orderDates:dates.join(" · ")};
+    return {actual,tradeDate:tradeDate||"—",latestDate:showRow&&di>=0?cleanCell(showRow[di]):"",statusValue:showState.label||"별도 상태 없음",pendingDetail,
+      warn:!!showState.warn,orders:oi<0?"미확인":liveOrders.length?("예정 "+liveOrders.length+"건"):"예정 없음",orderDates:dates.join(" · ")};
   }
   const tierCols=["현재 위치","진입 티어","보유 수량","매수일 (NY)","장부 매입 단가","장부 매입금액","매도 목표가","손절·강제청산일 (NY)","기록 구분"];
   const usd=x=>"$"+x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -230,7 +250,7 @@
       if(!entries.length){el("p","이 구분에서 조회된 전략이 없어요.",section);continue;}
       const wrap=el("div",null,section);wrap.className="bui-overflow";
       const frame=el("table",null,wrap);frame.className="bui-frame";frame.setAttribute("aria-label",name+" 전략별 보유 및 주문 요약");
-      const labels=["종목 · 전략","보유 수량","보유 기준일","최근 기록 상태","예정 주문","펼치기"];
+      const labels=["종목 · 전략","보유 수량","보유 기준일","정산 상태","예정 주문","펼치기"];
       const heading=el("tr",null,el("thead",null,frame));for(const x of labels)el("th",x,heading).scope="col";
       const tbody=el("tbody",null,frame);
       for(const [n,entry] of entries.entries()){
@@ -239,7 +259,8 @@
         const cell=(value,i)=>{const node=el("td",value,row);node.dataset.label=labels[i];return node;};
         el("strong",entry.name,cell(null,0));el("strong",sum.actual,cell(null,1));cell(sum.tradeDate,2);
         const signal=cell(null,3),tag=el("span",sum.statusValue,signal);tag.className="bui-pill"+(sum.warn?" bui-warning":"");
-        if(sum.latestDate)tag.title="원장 최근 기록: "+sum.latestDate;
+        if(sum.latestDate){tag.title="상태 기준일: "+sum.latestDate;el("small",sum.latestDate,signal).style.display="block";}
+        if(sum.pendingDetail){const nextStatus=el("small",sum.pendingDetail,signal);nextStatus.style.display="block";}
         const order=cell(sum.orders,4);if(sum.orderDates)order.title="주문표 기준일: "+sum.orderDates;
         const buttons=cell(null,5);buttons.className="bui-controls";
         const next=el("tr",null,tbody);next.className="bui-detail";next.hidden=true;next.id="board-strategy-detail-"+k+"-"+n;
