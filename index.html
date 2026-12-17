@@ -53,6 +53,16 @@ async function derive(pw) {
    It does not change the encrypted payload, credentials, or trading data. */
 function patchDashboardHtml(source) {
   let html = source;
+  // Replace the shared display-only solver after the normal unlock.
+  const safeRate = "function xirr(cfs, guess) {\n  if (!Array.isArray(cfs) || cfs.length < 2 ||\n      cfs.some(cf => !cf || !Number.isFinite(cf.d) || !Number.isFinite(cf.v))) return null;\n  const net = new Map();\n  for (const { d, v } of cfs) net.set(d, (net.get(d) || 0) + v);\n  const points = [...net].filter(([,v]) => v !== 0).sort((a,b) => a[0]-b[0]);\n  if (points.length < 2 || points.some(([,v]) => !Number.isFinite(v)) ||\n      !points.some(([,v]) => v < 0) || !points.some(([,v]) => v > 0)) return null;\n  const first = points[0][0];\n  const scale = points.reduce((m,[,v]) => Math.max(m, Math.abs(v)), 0);\n  const terms = points.map(([d,v]) => [(d-first) / (86400000*365), v/scale]);\n  const horizon = terms[terms.length-1][0];\n  // Search log(1 + r) without ever evaluating r <= -100%. Normalize by\n  // discounted gross flows: a finite value alone does not prove a zero.\n  const score = z => {\n    const shift = Math.max(0,-z*horizon);\n    let discounted = 0, gross = 0;\n    for (const [t,v] of terms) {\n      const w = v * Math.exp(-t*z-shift);\n      discounted += w;\n      gross += Math.abs(w);\n    }\n    return discounted / gross;\n  };\n  const roots = [];\n  const accept = z => {\n    if (Math.abs(score(z)) <= 1e-9 && !roots.some(r => Math.abs(z-r) <= 1e-7)) roots.push(z);\n  };\n  let lo = -16, flo = score(lo);\n  if (flo === 0) accept(lo);\n  for (let i=1; i<=1200; i++) {\n    const hi = -16 + i/40;\n    const fhi = score(hi);\n    if (!Number.isFinite(fhi)) return null;\n    if (fhi === 0) accept(hi);\n    if (flo * fhi < 0) {\n      let a = lo, b = hi, fa = flo;\n      for (let j=0; j<64; j++) {\n        const mid = (a+b)/2, fm = score(mid);\n        if (fm === 0) { a = b = mid; break; }\n        if (fa*fm < 0) b=mid;\n        else { a=mid; fa=fm; }\n      }\n      accept((a+b)/2);\n    }\n    if (roots.length > 1) return null;\n    lo=hi; flo=fhi;\n  }\n  return roots.length === 1 ? Math.expm1(roots[0]) : null;\n}";
+  const oldRate = /^function xirr\(cfs, guess\) \{[\s\S]*?^\}/m;
+  if (oldRate.test(html)) {
+    html = html.replace(oldRate, () => safeRate);
+    html = html.replace(/pl\(([a-zA-Z]+Xirr), "%"\)/g,
+      (_,name) => `(${name} == null ? txt("계산 불가") : pl(${name}, "%"))`);
+    html = html.replace(/(\["연환산수익률\(XIRR\)", (\w+) != null \? fmtPctSigned\(\2\) : )null/g,
+      '$1"계산 불가"');
+  }
   // Map target weight to the leftmost target column, not to the current-weight column.
   // DG feed: A=비율, I=현재비중. SJ feed: A=현재비중 and I=현재비중.
   const weightPattern = /(\bw\s*:\s*at\s*\()([^)]*)(\))/g;
