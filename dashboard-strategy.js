@@ -182,12 +182,12 @@
     const nav=document.getElementById("views"); if(!nav)return;
     if(tab.parentNode!==nav)nav.appendChild(tab);
     for(const link of nav.querySelectorAll("a")){
-      if(/\/log\/?(?:[?#]|$)/.test(link.getAttribute("href")||""))link.hidden=true;
+      if(/(?:^|\/)log\/?(?:[?#]|$)/.test(link.getAttribute("href")||""))link.hidden=true;
     }
     const title=document.querySelector("header.top .ttl");
     if(title&&!title.querySelector(".board-home")){
-      const txt=Array.from(title.childNodes).find(n=>n.nodeType===3&&n.textContent.trim().includes("대시보드"));
-      if(txt){const a=el("a","대시보드");a.className="board-home";a.href="#home";a.addEventListener("click",()=>hideView());txt.replaceWith(a);}
+      const heading=title.querySelector("h1")||title; const txt=Array.from(heading.childNodes).find(n=>n.nodeType===3&&n.textContent.trim().includes("대시보드"));
+      if(txt){const a=el("a","대시보드");a.className="board-home";a.href="#home";a.addEventListener("click",()=>{hideView();const home=document.querySelector('#views button[data-view="all"]');if(location.hash==="#home"&&home)home.click();});txt.replaceWith(a);}
     }
   }
   mountTab();
