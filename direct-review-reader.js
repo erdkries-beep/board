@@ -228,5 +228,6 @@
   window.addEventListener("hashchange",()=>hideView());
   window.addEventListener("popstate",()=>{if(routePage()){openView();paint();}else hideView(false);});
   if(routePage())openView();
+  if(onGild())refreshGild();
   document.addEventListener("click",e=>{if(!view.hidden&&e.target.closest?.("#live"))refresh();},true);
 })();
