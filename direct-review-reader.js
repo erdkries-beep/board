@@ -73,7 +73,7 @@
     const scope="https://www.googleapis.com/auth/spreadsheets.readonly";
     reader=window.google.accounts.oauth2.initTokenClient({client_id:cfg.clientId,scope,include_granted_scopes:false,
       callback(r){reader=null;if(r.error||!r.access_token||!window.google.accounts.oauth2.hasGrantedAllScopes(r,scope)){status.textContent="읽기 권한이 확인되지 않았어요.";return;}
-        token=r.access_token;expires=Date.now()+Math.max(0,Number(r.expires_in||0)-30)*1000;refresh();if(onGild())refreshGild();},
+        token=r.access_token;expires=Date.now()+Math.max(0,Number(r.expires_in||0)-30)*1000;refresh();if(onGild())refreshGild();if(cfg.quantId)document.getElementById("live")?.click();},
       error_callback(){reader=null;status.textContent="Google 연결 창이 닫혔어요.";}
     });
     reader.requestAccessToken({prompt:""});
@@ -108,6 +108,61 @@
   document.addEventListener("board-gild-check-source",refreshGild);
   document.addEventListener("board-gild-connect",()=>{if(onGild()&&cfg.quantId)connect();});
   window.addEventListener("hashchange",refreshGild);
+
+  const weeklyRanges=["'신정장투기록'!A1:Z400","'신정장투기록'!AA1:AZ400","'동규장투기록'!A1:BZ500"];
+  const normalizeWeekly=v=>String(v??"").normalize("NFKC").trim().replace(/\s+/g," ");
+  function mergeWeeklyRanges(legacy,source){
+    if(!Array.isArray(legacy)||!Array.isArray(source)||source.length!==3||source.some(a=>!Array.isArray(a)||a.length<2))return null;
+    const marker=name=>{const matches=legacy.flatMap((r,i)=>normalizeWeekly(r[0])===name?[i]:[]);return matches.length===1?matches[0]:-1;};
+    const block2=marker("BLOCK2"),prices=marker("PRICES"),dong=marker("DGLOG"),assets=marker("AST_W");
+    if(block2<=0||prices<=block2+1||dong<=prices||assets<=dong+1)return null;
+    const limits=[[0,block2,26],[block2+1,prices,26],[dong+1,assets,78]];
+    if(source[0].length!==source[1].length||source[0][0]?.[0]!=="신정"||source[2][0]?.[0]!=="동규")return null;
+    const canonicalDate=value=>{
+      const m=normalizeWeekly(value).match(/^(\d{2}|\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*(?:일|\.)?$/);
+      if(!m)return null;let y=Number(m[1]);if(m[1].length===2)y+=2000;
+      const month=Number(m[2]),day=Number(m[3]),t=new Date(Date.UTC(y,month-1,day));
+      if(y<2000||y>2100||t.getUTCFullYear()!==y||t.getUTCMonth()+1!==month||t.getUTCDate()!==day)return null;
+      return [y,String(month).padStart(2,"0"),String(day).padStart(2,"0")].join("-");
+    };
+    const dates=rows=>rows.slice(1).map(r=>canonicalDate(r[0])).filter(Boolean);
+    for(let i=0;i<3;i++){
+      const [start,end,width]=limits[i],raw=source[i];
+      if(raw.length>end-start||raw.some(r=>!Array.isArray(r)||r.length>width||r.some(x=>typeof x==="string"&&/^#(?:REF!|ERROR!|VALUE!|N\/A|NAME\?|DIV\/0!|NUM!|NULL!)$/.test(x))))return null;
+      const first=legacy[start];
+      if(!first||[0,1,2].some(j=>!normalizeWeekly(first[j])||normalizeWeekly(first[j])!==normalizeWeekly(raw[0][j])))return null;
+      if(i!==1){
+        const oldDates=dates(legacy.slice(start,end)), newDates=dates(raw);
+        // Never shrink recent history; require a nonempty date series and overlap with the previous feed.
+        if(!oldDates.length||!newDates.length||!oldDates.every(x=>newDates.includes(x)))return null;
+      }
+    }
+    const rows=legacy.map(r=>r.slice());
+    for(let i=0;i<3;i++){
+      const [start,end,width]=limits[i],raw=source[i];
+      for(let j=start;j<end;j++)rows[j]=Array.from({length:width},(_,k)=>{const v=raw[j-start]?.[k]??"";return i!==1&&j>start&&k===0?(canonicalDate(v)??v):v;}).concat(rows[j].slice(width));
+    }
+    return rows;
+  }
+  const encodeWeeklyCsv=rows=>rows.map(r=>r.map(v=>{const cell=String(v??"");return /[,"\r\n]/.test(cell)?'"'+cell.replace(/"/g,'""')+'"':cell;}).join(",")).join("\n");
+
+  let weeklyInFlight=null;
+  window.boardApplyVerifiedWeekly=async function(text,parser){
+    if(!cfg.quantId||!token||Date.now()>=expires)return null;
+    if(!weeklyInFlight){
+      const epoch=gildEpoch;
+      const query=new URLSearchParams({valueRenderOption:"FORMATTED_VALUE"});
+      for(const range of weeklyRanges)query.append("ranges",range);
+      const url="https://sheets.googleapis.com/v4/spreadsheets/"+encodeURIComponent(cfg.quantId)+"/values:batchGet?"+query.toString();
+      const task=fetch(url,{headers:{Authorization:"Bearer "+token},cache:"no-store",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(4500)})
+        .then(async r=>{if(!r.ok||epoch!==gildEpoch)return null;const p=await r.json();return epoch===gildEpoch&&p?.spreadsheetId===cfg.quantId&&p?.valueRanges?.length===3?p.valueRanges.map(x=>x.values):null;})
+        .catch(()=>null).finally(()=>{if(weeklyInFlight===task)weeklyInFlight=null;});
+      weeklyInFlight=task;
+    }
+    const r=await weeklyInFlight;
+    if(!r)return null;
+    try{const rows=mergeWeeklyRanges(parser(text),r);return rows?encodeWeeklyCsv(rows):null;}catch(_){return null;}
+  };
   function table(parent,rows){
     if(!Array.isArray(rows)||rows.length===0){el("p","조회된 데이터 없음",parent);return;}
     const w=el("div",null,parent);w.className="board-scroll";const t=el("table",null,w);
