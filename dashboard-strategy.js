@@ -30,7 +30,7 @@
   }
 
 
-  let perfRows=null,perfError=false,pending=null,current=null,group="a",original=null;
+  let perfRows=null,perfError=false,pending=null,current=null,original=null;
   const cursor={fast:{seq:0},slow:{seq:0}};let cachedKey=null;
   const encText=x=>new TextEncoder().encode(x);
   function vaultBytes(s,len){
@@ -221,52 +221,53 @@
       table(card,[["기간","원화 합계","달러 합계"],["이번 달",item.monthKrw,item.monthUsd],["올해",item.yearKrw,item.yearUsd]],{label:item.owner+" 기간별 실현손익",rowHeader:true});
     }
     const b=section(content,"원장 · 주문표","02");
-    const modes=el("div",null,b.head);modes.className="bui-filter";modes.setAttribute("aria-label","전략 명의");
+    const controls=[];
     for(const [k,name] of [["a",current.labels.a],["b",current.labels.b],["btc","BTC"]]){
-      const item=el("button",name,modes);item.type="button";item.className="bui-switch";item.setAttribute("aria-pressed",String(group===k));
-      item.onclick=()=>{group=k;openDetail=null;paint();content.querySelector(".bui-switch[aria-pressed=true]")?.focus();};
-    }
-    const entries=current.strategies.filter(x=>x.group===group);
-    if(!entries.length)el("p","이 구분에서 조회된 전략이 없어요.",b.paper);
-    const wrap=el("div",null,b.paper);wrap.className="bui-overflow";
-    const frame=el("table",null,wrap);frame.className="bui-frame";frame.setAttribute("aria-label","전략별 보유 및 주문 요약");
-    const labels=["종목 · 전략","보유 수량","보유 기준일","최근 기록 상태","예정 주문","펼치기"];
-    const heading=el("tr",null,el("thead",null,frame));for(const x of labels)el("th",x,heading).scope="col";
-    const tbody=el("tbody",null,frame), controls=[];
-    for(const [n,entry] of entries.entries()){
-      const sum=ledgerSummary(entry);
-      const row=el("tr",null,tbody);row.className="bui-summary";
-      const cell=(value,i)=>{const node=el("td",value,row);node.dataset.label=labels[i];return node;};
-      el("strong",entry.name,cell(null,0));el("strong",sum.actual,cell(null,1));cell(sum.tradeDate,2);
-      const signal=cell(null,3),tag=el("span",sum.statusValue,signal);tag.className="bui-pill"+(sum.warn?" bui-warning":"");
-      if(sum.latestDate)tag.title="원장 최근 기록: "+sum.latestDate;
-      const order=cell(sum.orders,4);if(sum.orderDates)order.title="주문표 기준일: "+sum.orderDates;
-      const buttons=cell(null,5);buttons.className="bui-controls";
-      const next=el("tr",null,tbody);next.className="bui-detail";next.hidden=true;next.id="board-strategy-detail-"+n;
-      const panel=el("td",null,next);panel.colSpan=labels.length;
-      const record={next,panel,entry,buttons:[]};controls.push(record);
-      for(const [k,label] of [["ledger","원장"],["orders","주문표"]]){
-        const action=el("button",label+" ⌄",buttons);action.className="bui-reveal";action.type="button";
-        action.setAttribute("aria-controls",next.id);action.setAttribute("aria-expanded","false");action.setAttribute("aria-label",entry.name+" "+label);
-        record.buttons.push(action);
-        const draw=()=>{
-          for(const prior of controls){prior.next.hidden=true;prior.buttons.forEach(x=>x.setAttribute("aria-expanded","false"));}
-          if(openDetail?.name===entry.name&&openDetail?.kind===k&&!next.dataset.restoring){openDetail=null;return;}
-          openDetail={name:entry.name,kind:k};next.hidden=false;action.setAttribute("aria-expanded","true");panel.replaceChildren();
-          const inside=el("div",null,panel);inside.className="bui-detail-card";
-          el("h4",entry.name+" · "+label,inside);
-          if(k==="ledger"){
-            paintHoldings(inside,entry);
-          }else{
-            el("p","예정 주문표입니다. 증권사 접수·체결과는 달라요.",inside).className="bui-hint";
-            table(inside,selectVisible(entry.orders,orderCols),{label:entry.name+" 주문표",empty:"표시할 예정 주문이 없습니다."});
-          }
-        };
-        action.addEventListener("click",draw);
-        action.dataset.detailKind=k;
+      const section=el("section",null,b.paper);
+      const title=el("h4",name,section);title.id="board-strategy-group-"+k;
+      section.setAttribute("aria-labelledby",title.id);
+      const entries=current.strategies.filter(x=>x.group===k);
+      if(!entries.length){el("p","이 구분에서 조회된 전략이 없어요.",section);continue;}
+      const wrap=el("div",null,section);wrap.className="bui-overflow";
+      const frame=el("table",null,wrap);frame.className="bui-frame";frame.setAttribute("aria-label",name+" 전략별 보유 및 주문 요약");
+      const labels=["종목 · 전략","보유 수량","보유 기준일","최근 기록 상태","예정 주문","펼치기"];
+      const heading=el("tr",null,el("thead",null,frame));for(const x of labels)el("th",x,heading).scope="col";
+      const tbody=el("tbody",null,frame);
+      for(const [n,entry] of entries.entries()){
+        const sum=ledgerSummary(entry);
+        const row=el("tr",null,tbody);row.className="bui-summary";
+        const cell=(value,i)=>{const node=el("td",value,row);node.dataset.label=labels[i];return node;};
+        el("strong",entry.name,cell(null,0));el("strong",sum.actual,cell(null,1));cell(sum.tradeDate,2);
+        const signal=cell(null,3),tag=el("span",sum.statusValue,signal);tag.className="bui-pill"+(sum.warn?" bui-warning":"");
+        if(sum.latestDate)tag.title="원장 최근 기록: "+sum.latestDate;
+        const order=cell(sum.orders,4);if(sum.orderDates)order.title="주문표 기준일: "+sum.orderDates;
+        const buttons=cell(null,5);buttons.className="bui-controls";
+        const next=el("tr",null,tbody);next.className="bui-detail";next.hidden=true;next.id="board-strategy-detail-"+k+"-"+n;
+        const panel=el("td",null,next);panel.colSpan=labels.length;
+        const record={next,panel,entry,buttons:[]};controls.push(record);
+        for(const [k,label] of [["ledger","원장"],["orders","주문표"]]){
+          const action=el("button",label+" ⌄",buttons);action.className="bui-reveal";action.type="button";
+          action.setAttribute("aria-controls",next.id);action.setAttribute("aria-expanded","false");action.setAttribute("aria-label",entry.name+" "+label);
+          record.buttons.push(action);
+          const draw=()=>{
+            for(const prior of controls){prior.next.hidden=true;prior.buttons.forEach(x=>x.setAttribute("aria-expanded","false"));}
+            if(openDetail?.group===entry.group&&openDetail.name===entry.name&&openDetail.kind===k&&!next.dataset.restoring){openDetail=null;return;}
+            openDetail={group:entry.group,name:entry.name,kind:k};next.hidden=false;action.setAttribute("aria-expanded","true");panel.replaceChildren();
+            const inside=el("div",null,panel);inside.className="bui-detail-card";
+            el("h4",entry.name+" · "+label,inside);
+            if(k==="ledger"){
+              paintHoldings(inside,entry);
+            }else{
+              el("p","예정 주문표입니다. 증권사 접수·체결과는 달라요.",inside).className="bui-hint";
+              table(inside,selectVisible(entry.orders,orderCols),{label:entry.name+" 주문표",empty:"표시할 예정 주문이 없습니다."});
+            }
+          };
+          action.addEventListener("click",draw);
+          action.dataset.detailKind=k;
+        }
       }
     }
-    const restore=controls.find(x=>x.entry.name===openDetail?.name);
+    const restore=controls.find(x=>x.entry.group===openDetail?.group&&x.entry.name===openDetail.name);
     if(restore){const button=restore.buttons.find(x=>x.dataset.detailKind===openDetail.kind);if(button){restore.next.dataset.restoring="1";button.click();delete restore.next.dataset.restoring;}}
     el("p","보유 수량은 원장에 기록된 값이에요. 예정 주문과 증권사 접수·체결은 서로 다릅니다.",b.paper).className="bui-hint";
     paintOperations(current.operations);
