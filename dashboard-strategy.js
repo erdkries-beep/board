@@ -9,7 +9,7 @@
   tab.setAttribute("aria-expanded","false");
   const style=document.createElement("style");
   style.textContent="#board-strategies[hidden],#grid[hidden]{display:none!important}#board-strategies{max-width:none;padding:7px;color:inherit}#board-strategies nav,#board-strategies .board-actions{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}#board-strategies button{min-height:26px;width:auto;padding:2px 7px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:7px;font:inherit;font-size:.85em}#board-strategies button:focus-visible{outline:2px solid currentColor;outline-offset:2px}#board-strategies button[aria-pressed=true],#board-strategies button[aria-expanded=true]{font-weight:800}#board-strategies article{border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent);margin:2px 0;padding:4px 2px}#board-strategies .board-line{display:flex;justify-content:space-between;align-items:center;gap:5px}#board-strategies .board-line b{overflow-wrap:anywhere;min-width:0}#board-strategies .board-line .board-actions{flex-shrink:0;justify-content:flex-end}#board-strategies .board-scroll{overflow:auto}#board-strategies table{border-collapse:collapse;width:100%;text-align:left;font-size:.87em}#board-strategies td,#board-strategies th{padding:3px 6px;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}#board-strategies form{display:grid;gap:5px;max-width:28rem}#board-strategies label{display:grid}#board-strategies input{color:inherit;background:transparent}#board-strategies h2,#board-strategies h3,#board-strategies p{margin:.35em 0}";
-  style.textContent+="header.top #views {justify-content:center; flex-wrap:wrap; gap:5px} header.top #views .vbtn {width:auto; flex:0 0 auto; padding:3px 8px; min-height:26px} header.top .hrow {gap:6px} @media(max-width:550px){header.top .hrow2 {flex-wrap:wrap; justify-content:center} header.top .hrow2 #views {width:100%} header.top .hrow2 .spacer {display:none}}";
+  style.textContent+="header.top #views a[hidden] {display:none!important} header.top .board-home {color:inherit;text-decoration:none} header.top #views {justify-content:center; flex-wrap:wrap; gap:5px} header.top #views .vbtn {width:auto; flex:0 0 auto; padding:3px 8px; min-height:26px} header.top .hrow {gap:6px} @media(max-width:550px){header.top .hrow2 {flex-wrap:wrap; justify-content:center} header.top .hrow2 #views {width:100%} header.top .hrow2 .spacer {display:none}}";
   document.head.appendChild(style);
   const sourceStamp=document.querySelector("header.top .ttl");
   if(sourceStamp){
@@ -178,8 +178,22 @@
     original=target;original.hidden=true;target.after(view);view.hidden=false;tab.setAttribute("aria-expanded","true");paint();prepareGoogle();refresh();
   }
   mount.appendChild(view);
-  picker.appendChild(tab);
-  tab.onclick=()=>{if(!routePage())history.pushState(history.state,"",routeURL("operations"));openView();}; back.onclick=()=>hideView();
+  function mountTab(){
+    const nav=document.getElementById("views"); if(!nav)return;
+    if(tab.parentNode!==nav)nav.appendChild(tab);
+    for(const link of nav.querySelectorAll("a")){
+      if(/\/log\/?(?:[?#]|$)/.test(link.getAttribute("href")||""))link.hidden=true;
+    }
+    const title=document.querySelector("header.top .ttl");
+    if(title&&!title.querySelector(".board-home")){
+      const txt=Array.from(title.childNodes).find(n=>n.nodeType===3&&n.textContent.trim().includes("대시보드"));
+      if(txt){const a=el("a","대시보드");a.className="board-home";a.href="#home";a.addEventListener("click",()=>hideView());txt.replaceWith(a);}
+    }
+  }
+  mountTab();
+  const top=document.querySelector("header.top");
+  if(top)new MutationObserver(mountTab).observe(top,{childList:true,subtree:true});
+  tab.onclick=(event)=>{event.stopPropagation();if(!routePage())history.pushState(history.state,"",routeURL("operations"));openView();}; back.onclick=()=>hideView();
   picker.addEventListener("click",e=>{if(!view.hidden&&e.target!==tab&&e.target.closest("button,a"))hideView();},true);
   window.addEventListener("hashchange",()=>hideView());
   window.addEventListener("popstate",()=>{if(routePage()){openView();paint();}else hideView(false);});
