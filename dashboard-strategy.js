@@ -92,6 +92,7 @@
   function table(parent,rows,opts={}){
     if(!Array.isArray(rows)||rows.length<2){el("p",opts.empty||"표시할 기록이 없습니다.",parent);return;}
     const wrap=el("div",null,parent);wrap.className="bui-overflow";
+    if(opts.compare){wrap.classList.add("bui-compare");wrap.tabIndex=0;wrap.setAttribute("role","region");wrap.setAttribute("aria-label",opts.label+" 가로 스크롤");}
     const t=el("table",null,wrap);if(opts.label)t.setAttribute("aria-label",opts.label);
     const th=el("tr",null,el("thead",null,t));
     for(const h of rows[0])el("th",h,th).scope="col";
@@ -205,7 +206,7 @@
     if(page==="monitoring"){
       const {paper}=section(content,"전략 성과 모니터링","01","만능스위치 · 확정 종가 기준 백테스트");
       el("p","실계좌 손익은 운영 현황에서 확인하세요.",paper).className="bui-hint";
-      if(perfRows)table(paper,perfRows,{label:"전략별 백테스트 성과"});
+      if(perfRows){el("p","가로로 넘겨 전략을 비교할 수 있어요. 왼쪽 지표 열은 고정돼요.",paper).className="bui-hint";table(paper,perfRows,{label:"전략별 백테스트 성과",rowHeader:true,compare:true});}
       else el("p","성과 데이터를 기다리는 중이에요.",paper);
       return;
     }
@@ -223,7 +224,7 @@
       item.onclick=()=>{group=k;openDetail=null;paint();content.querySelector(".bui-switch[aria-pressed=true]")?.focus();};
     }
     const entries=current.strategies.filter(x=>x.group===group);
-    if(!entries.length){el("p","이 구분에서 조회된 전략이 없어요.",b.paper);return;}
+    if(!entries.length)el("p","이 구분에서 조회된 전략이 없어요.",b.paper);
     const wrap=el("div",null,b.paper);wrap.className="bui-overflow";
     const frame=el("table",null,wrap);frame.className="bui-frame";frame.setAttribute("aria-label","전략별 보유 및 주문 요약");
     const labels=["종목 · 전략","보유 수량","보유 기준일","최근 기록 상태","예정 주문","펼치기"];
@@ -265,15 +266,44 @@
     const restore=controls.find(x=>x.entry.name===openDetail?.name);
     if(restore){const button=restore.buttons.find(x=>x.dataset.detailKind===openDetail.kind);if(button){restore.next.dataset.restoring="1";button.click();delete restore.next.dataset.restoring;}}
     el("p","보유 수량은 원장에 기록된 값이에요. 예정 주문과 증권사 접수·체결은 서로 다릅니다.",b.paper).className="bui-hint";
+    paintOperations(current.operations);
+  }
+  function operationsRows(grid,width){
+    if(!Array.isArray(grid)||!grid.length||grid.length>30||
+       grid.some(r=>!Array.isArray(r)||r.length!==width||r.some(v=>typeof v!=="string")))return null;
+    return grid.map(r=>r.map(cleanCell));
+  }
+  function paintOperations(data){
+    const a=section(content,"리밸런싱","03","중앙 리밸런싱 관리 · USD");
+    const active=data?.version===1&&operationsRows(data.rebalance,8);
+    if(active?.length>1)table(a.paper,active,{label:"전략별 리밸런싱 현황"});
+    else el("p","리밸런싱 현황을 아직 확인하지 못했어요.",a.paper).className="bui-hint";
+    const hist=data?.version===1&&operationsRows(data.history,6);
+    if(hist){
+      el("h4","최근 확정 이력",a.paper);
+      table(a.paper,hist,{label:"최근 확정 리밸런싱 이력",empty:"확정된 이력이 없어요."});
+    }
+    const b=section(content,"최종 포트폴리오","04","해외 포트폴리오 · USD");
+    const port=data?.version===1&&Array.isArray(data.portfolio)&&data.portfolio.length===2?data.portfolio:[];
+    if(!port.length){el("p","최종 포트폴리오를 아직 확인하지 못했어요.",b.paper).className="bui-hint";return;}
+    const cards=el("div",null,b.paper);cards.className="bui-pnl bui-portfolio";
+    for(const p of port){
+      const grid=operationsRows(p?.rows,6);
+      if(!grid||![current.labels.a,current.labels.b].includes(p.owner))continue;
+      const card=el("article",null,cards);card.className="bui-money";
+      el("h4",p.owner+" · 총평가액 "+(cleanCell(p.total)||"미확인"),card);
+      table(card,grid,{label:p.owner+" 최종 포트폴리오",rowHeader:true});
+    }
+    el("p","조정 필요액은 원본 시트 기준이며 주문이 아니에요.",b.paper).className="bui-hint";
   }
   function decodePerformance(rows){
     const offset=rows?.[0]?.indexOf("성과 지표")??-1;
     if(offset<0)throw Error("Performance columns");
     const names=rows[0].map((label,index)=>({label,index})).filter(x=>x.index>offset&&x.label);
     const map=new Map(rows.slice(1).map(row=>[row[offset],row]));
-    const wanted=["최근 종가 확정일","누적 수익률","CAGR","MDD (전체기간)","현재 낙폭","이번 달 수익률","올해 수익률","갱신 상태"];
-    if(!names.length||wanted.some(k=>!map.has(k)))throw Error("Performance rows");
-    return [["전략",...wanted],...names.map(x=>[x.label,...wanted.map(k=>map.get(k)[x.index]||"미확인")])];
+    const wanted=["최근 종가 확정일","첫 거래일","초기 원금 (USD)","총자산 (USD)","누적 수익률","CAGR","MDD (전체기간)","현재 낙폭","최근 거래일 수익률","이번 달 수익률","올해 수익률","갱신 상태"];
+    if(!names.length||!map.has("CAGR")||!map.has("MDD (전체기간)"))throw Error("Performance rows");
+    return [["성과 지표",...names.map(x=>cleanCell(x.label))],...wanted.filter(k=>map.has(k)).map(k=>[k,...names.map(x=>cleanCell(map.get(k)[x.index])||"미확인")])];
   }
   function decode(rows){
     if(!Array.isArray(rows)||rows[0]?.[0]!=="STRATEGY_V1")throw Error("schema");
