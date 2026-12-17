@@ -197,3 +197,13 @@ html[data-board-layout] .board-secondary .board-strategy-secondary :is(a,button)
 
 
 #board-strategies .bui-rb-wait{color:var(--paper-warn)}
+
+/* Both rows share the existing sticky header; the browser computes the total height. */
+html[data-board-layout] header.top.board-commonbar>.board-secondary{
+  grid-column:1 / -1;grid-row:2;min-inline-size:0;inline-size:100%;
+}
+html[data-board-layout] header.top.board-commonbar>.board-secondary :is(#views,.board-strategy-secondary){margin-block:1px 0}
+@media(max-width:830px){
+  html[data-board-layout] header.top.board-commonbar>.board-secondary{grid-row:3}
+  #board-strategies .bui-monitor-card{scroll-margin-top:7.5rem}
+}
