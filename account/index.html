@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-E5C5Qi1syRA4st4ZikMdXA3fMrHggkC5BiFKJuAZwaE='; style-src 'sha256-CrOXEsEVqIb/zdWPeGdwuF8n6ymGETrdeHcKQorUONM='"><style>:root{color-scheme:dark;font:16px system-ui;background:#10151d;color:#e9eef5}main{max-width:1150px;margin:40px auto;padding:0 16px}h1{margin-bottom:0}form,.toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:18px 0}label{display:grid;gap:5px}input,select,button{font:inherit;padding:8px;border:1px solid #506478;background:#17232f;color:inherit;border-radius:6px}input[type=url]{width:min(320px,75vw)}button:disabled{opacity:.4}.scroll{overflow:auto}table{border-collapse:collapse;width:100%}td,th{padding:9px;border-bottom:1px solid #374753;text-align:left;white-space:nowrap}th,#stamp{color:#9bdfcb}
+</style><title>투자 관리 · 계좌설정</title></head>
+<body><main><h1>계좌설정</h1><p>미국·국내 계좌를 조회해요. 저장, 키 교체, 발주는 지원하지 않아요.</p>
+<form id="connect"><label>조회 API 주소<input id="endpoint" type="url" required placeholder="https://api.example.com/v1/account-settings"></label><label>웹앱 전용 조회 키<input id="token" type="password" autocomplete="off" required></label><button>연결하고 조회</button></form>
+<div class="toolbar"><label>시장 <select id="market"><option value="">전체</option><option>미국</option><option>한국</option></select></label><button id="refresh" type="button" disabled>새로고침</button><output id="stamp">마지막 조회 없음</output><button id="disconnect" type="button" disabled>연결 끊기</button></div>
+<p id="status" role="status">미연결</p><div class="scroll"><table><thead><tr id="headers"></tr></thead><tbody id="rows"></tbody></table></div></main><script>'use strict';
+const by=id=>document.getElementById(id);
+const columns=[['alias','계좌 별칭'],['owner','소유자'],['broker','증권사'],['strategy_id','전략식별자'],['market','시장'],['income_owner','금융소득 귀속자'],['taxable','과세 계좌'],['active','매매 활성'],['intraday_extra_orders','장중 추가 주문'],['buy_allowed','매수 허용'],['buy_rank','매수 순위'],['sell_allowed','매도 허용'],['sell_rank','매도 순위'],['key_prefix','.env 접두어']];
+let current=null, accounts=[], controller=null;
+for(const [,title] of columns){const th=document.createElement('th');th.textContent=title;by('headers').append(th);}
+function marketName(x){return ({'미국장':'미국','국장':'한국'})[x]??x;}
+function draw(){
+ by('rows').replaceChildren();
+ for(const account of accounts){
+  if(by('market').value&&marketName(account.market)!==by('market').value)continue;
+  const tr=document.createElement('tr');
+  for(const [k] of columns){const td=document.createElement('td'),v=k==='market'?marketName(account[k]):account[k];td.textContent=v==null?'미연결':typeof v==='boolean'?(v?'예':'아니오'):String(v);tr.append(td);}
+  by('rows').append(tr);
+ }
+}
+function disconnect(){
+ controller?.abort();controller=null;current=null;accounts=[];
+ by('stamp').textContent='마지막 조회 없음';by('status').textContent='미연결';
+ by('refresh').disabled=by('disconnect').disabled=true;by('token').value='';draw();
+}
+async function refresh(){
+ if(!current)return;
+ controller?.abort();const req=new AbortController();controller=req;
+ const timer=setTimeout(()=>req.abort(),15000);by('refresh').disabled=true;by('status').textContent='조회 중';
+ try{
+  const res=await fetch(current.url,{credentials:'omit',cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+current.key},signal:req.signal});
+  if(!res.ok)throw new Error(res.status===401?'조회 키를 확인해 주세요.':'조회 API가 응답하지 않아요.');
+  const p=await res.json();if(p.mode!=='read_only'||!Array.isArray(p.accounts))throw new Error('계좌설정 응답 형식이 달라요.');
+  if(controller!==req)return;
+  accounts=p.accounts;draw();
+  const time=new Date(p.observed_at);
+  by('stamp').textContent='마지막 조회 '+(Number.isFinite(time.valueOf())?new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'short',timeStyle:'short'}).format(time)+' KST':'시각 미제공');
+  by('status').textContent=accounts.length+'개 계좌 · 읽기 전용';
+ }catch(e){
+  if(controller===req)by('status').textContent=e.name==='AbortError'?'조회 시간이 초과됐어요.':e.message;
+ }finally{clearTimeout(timer);if(controller===req)by('refresh').disabled=!current;}
+}
+by('connect').addEventListener('submit',e=>{
+ e.preventDefault();
+ try{
+  const u=new URL(by('endpoint').value.trim());
+  if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash||u.pathname!=='/v1/account-settings')throw Error();
+  const key=by('token').value.trim();
+  if(!/^[A-Za-z0-9_-]{32,128}$/.test(key)){by('status').textContent='웹앱 전용 조회 키 형식을 확인해 주세요.';return;}
+  accounts=[];draw();by('stamp').textContent='마지막 조회 없음';
+  current={url:u.href,key};by('token').value='';by('disconnect').disabled=false;refresh();
+ }catch{by('status').textContent='HTTPS 계좌설정 API 주소를 입력해 주세요.';}
+});
+by('refresh').addEventListener('click',refresh);
+by('disconnect').addEventListener('click',disconnect);
+by('market').addEventListener('change',draw);
+</script></body></html>
