@@ -1,26 +1,34 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-/eEHx3qahTakDwJCyCBVOI5Q7R72jwq14dO6MuOB/EE='; style-src 'sha256-+FxHMZlWFQzgQ4NEBe5Q2SQqEOpn481M3mssdpNO+AE='"><style>:root{color-scheme:dark;font:16px system-ui;background:#10151d;color:#e9eef5}main{max-width:1150px;margin:40px auto;padding:0 16px}h1{margin-bottom:0}form,.toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:18px 0}label{display:grid;gap:5px}input,select,button{font:inherit;padding:8px;border:1px solid #506478;background:#17232f;color:inherit;border-radius:6px}input[inputmode=url]{width:min(320px,75vw)}button:disabled{opacity:.4}.scroll{overflow:auto}table{border-collapse:collapse;width:100%}td,th{padding:9px;border-bottom:1px solid #374753;text-align:left;white-space:nowrap}th,#stamp{color:#9bdfcb}
-form[hidden]{display:none}.login-options{display:grid;gap:6px;align-self:center}.login-options label{display:flex;align-items:center;gap:6px;font-size:.9rem}#loginNote{color:#aab9c8;font-size:.85rem}:root{--bg:#10151d;--panel:#151e29;--text:#e9eef5;--accent:#9bdfcb;--muted:#aebdcd;--line:#374753}
-:root[data-theme="1"]{color-scheme:light;--bg:#f3f6f9;--panel:#fff;--text:#172537;--accent:#176b58;--muted:#486177;--line:#b7c8d7}
-:root[data-theme="2"]{color-scheme:light;--bg:#eeefeb;--panel:#f8f8f6;--text:#29302b;--accent:#426556;--muted:#535f57;--line:#bfc8be}
-body{margin:0;background:var(--bg);color:var(--text)}main{margin:24px auto 40px}input,select,button{background:var(--panel);color:var(--text);border-color:var(--line)}th,td{border-color:var(--line)}th,#stamp,#loginNote{color:var(--muted)}
-.floating{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 12px #0002;padding:8px 16px}.top,#nav{max-width:1150px;margin:auto;display:flex;gap:8px;align-items:center}.top{margin-bottom:7px}.top strong{font-size:1.1rem}.top #theme{margin-left:auto}#connectionBadge{color:var(--accent);font-size:.8rem}
-nav{display:flex;gap:6px;overflow:auto}nav button{white-space:nowrap}nav button[aria-pressed=true]{font-weight:700;color:var(--accent);border-color:var(--accent)}nav[hidden],[hidden]{display:none!important}
-.panel{min-width:0;background:var(--panel);padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin:14px 0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.panel h2{margin:0 0 5px;font-size:1.1rem}.panel h3{font-size:.95rem}.panel svg{display:block;width:100%;max-width:720px;margin:10px 0;color:var(--accent)}
-.badge{border:1px solid var(--line);border-radius:5px;padding:4px 8px;display:inline-block;font-size:.82rem;white-space:nowrap;color:var(--accent)}.pending,.hint{color:var(--muted)}.source-link{display:inline-block;margin:4px 16px 6px 0;color:var(--accent)}#viewFilters select{min-width:110px}
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-bkqAEywTTBwEzBbn61sDjPWGnpymK4lI+NdCcdbpC1E='; style-src 'sha256-TFU+7g7Jbd/V+0WyJIgzlNbW99IzTRSviAtJfV6Q2AM='"><style>:root{font-family:system-ui,"Malgun Gothic",sans-serif;color:#e9eef5;background:#0b0f15;--bg:#0b0f15;--panel:#131922;--line:#273140;--muted:#aab7c7;--mint:#82e8ca;--blue:#91b8ff;--warn:#f3cb87}*{box-sizing:border-box}body{margin:0}header{background:#10151d;border-bottom:1px solid var(--line)}.head,nav,main,footer{max-width:1150px;margin:auto;padding-inline:24px}.head{height:75px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand i{background:#214237;color:var(--mint);border-radius:12px;padding:7px 11px;font-style:normal;font-size:21px}.brand strong{display:block;font-size:18px}.brand small,small,.muted{color:var(--muted);font-size:14px}nav{display:flex;gap:4px;overflow:auto;scrollbar-width:thin}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);white-space:nowrap;padding:12px 14px}nav button.active{border-bottom-color:var(--mint);color:var(--mint)}main{padding-top:30px;min-height:70vh}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:-.055em;margin:6px 0 8px}h2{font-size:1.15rem}h3{font-size:1rem}.eyebrow{font-size:14px;color:var(--mint);font-weight:700;letter-spacing:.035em}.intro{color:var(--muted);line-height:1.6;margin-bottom:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stack{display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.notice{background:#211c16;border-color:#50402b}.notice p{margin-top:7px}.sub{color:var(--muted);line-height:1.55;font-size:14px}.tag{display:inline-flex;align-items:center;border-radius:7px;border:1px solid #3b4b58;background:#192431;color:#bed2ee;padding:4px 9px;font-size:13px;white-space:nowrap}.demo{color:var(--warn);border-color:#4c3b25;background:#282015}.good{color:var(--mint)}.warn{color:var(--warn)}.metric{display:block;font-size:clamp(1.55rem,3vw,2.2rem);font-weight:720;letter-spacing:-.045em;margin:8px 0}.num,td,input{font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{border:1px solid #3a4858;border-radius:9px;padding:9px 12px;background:#1b2735;color:#ecf1f8;cursor:pointer;font-weight:650;min-height:42px}button:hover{filter:brightness(1.2)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.primary{background:var(--mint);border-color:var(--mint);color:#0a251e}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 8px;white-space:nowrap;font-size:14px}th{color:var(--muted);font-weight:600}td input{width:82px}.bar{height:6px;background:#253243;border-radius:10px;margin:11px 0}.bar span{display:block;height:100%;border-radius:10px;background:var(--mint)}.facts{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}.tag.off{color:#aab7c7;background:none}.rule{border-top:1px solid var(--line);margin:12px 0;padding-top:12px}.field{display:grid;gap:6px;color:#c8d3e0;font-size:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}input:not([type=checkbox]),select{border:1px solid #42516a;background:#0e141c;color:#f0f4f9;border-radius:8px;padding:9px;min-height:40px;max-width:100%;min-width:0}input[type=checkbox]{accent-color:#70d9bb;width:17px;height:17px}.checks{display:flex;flex-wrap:wrap;gap:9px 15px;margin:12px 0}.checks label{display:flex;align-items:center;gap:5px;font-size:14px}fieldset{border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0}legend{color:var(--muted);padding:0 6px}footer{color:var(--muted);font-size:13px;padding-block:24px}dialog{background:var(--panel);color:#e9eef5;border:1px solid #47576b;border-radius:16px;width:min(620px,calc(100% - 24px));max-height:88vh;padding:19px;overflow:auto}dialog::backdrop{background:#03080dcc}.error{color:#ffadab;min-height:18px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#toast:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#183e31;color:#cffbe9;border:1px solid #38745f;border-radius:12px;padding:11px 13px;max-width:90vw;width:max-content;z-index:4}.flow{display:grid;gap:7px;margin:8px 0;color:var(--muted)}.chart{display:flex;gap:8px;height:78px;align-items:end;margin-top:10px}.chart i{width:14%;background:#43736f;border-radius:4px 4px 0 0}.chart i:last-child{background:var(--mint)}@media(max-width:600px){.head,nav,main,footer{padding-inline:14px}.head{height:66px}.brand small{display:none}nav button{padding-inline:11px}main{padding-top:20px}.panel{padding:13px}.formgrid{gap:8px}.tag{font-size:12px}th,td{padding:8px 6px}.strategy-table .wide{display:none}.strategy-table input{width:65px}}
+.weight-pair{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px}.weight-current,.weight-target,.weight-input{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.weight-current{color:var(--muted)}.weight-current strong{color:#dbe4f2}.weight-target{color:#e9eef5}.strategy-table .weight-input input{width:72px}.alloc{display:grid;grid-template-columns:190px minmax(150px,310px);gap:36px;align-items:center;justify-content:start;margin:18px 0}.donut{width:177px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}.donut>div{width:72%;aspect-ratio:1;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:14px}.donut strong{color:#e9eef5;font-size:26px}.alloc-legend{display:grid;gap:8px;color:var(--muted);font-size:14px}.alloc-legend div{display:flex;justify-content:space-between;gap:12px}.alloc-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}.alloc-legend b{color:#e9eef5}.spark{width:100%;height:114px;margin:14px 0 6px}.period-pick[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}@media(max-width:480px){.weight-pair{flex-direction:column;align-items:flex-start;gap:4px}.strategy-table .weight-input input{width:62px}.alloc{grid-template-columns:115px 1fr;gap:15px}.donut{width:110px}.donut strong{font-size:20px}.alloc-legend{font-size:13px;gap:5px}}
+.currency-bar{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 24px 11px;color:var(--blue);font-size:14px}.currency-bar button,.strategy-nav button{min-height:34px;padding:6px 10px;font-size:14px}.strategy-nav{padding-bottom:18px}.strategy-nav .seg{background:#111923;border:1px solid var(--line);border-radius:11px;padding:8px}.op-row{display:grid;grid-template-columns:minmax(82px,1fr) minmax(76px,1fr) 1.7fr;gap:10px;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}.op-row time,.op-row span{color:var(--muted)}.op-next{background:#18302d;border-radius:8px}.op-next strong{color:var(--mint)}.status-line{padding:14px 0 3px;color:var(--warn)}.account-table select,.account-table .acct-text{width:118px}.account-table .rank-field{width:65px}.account-table td:last-child{position:sticky;right:0;background:var(--panel)}.account-table input[type=checkbox]{vertical-align:middle}.donut-widget{position:relative;width:177px;aspect-ratio:1}.donut-svg{width:100%;height:100%;transform:rotate(-90deg)}.donut-slice{cursor:pointer}.donut-slice:hover,.donut-slice:focus{stroke-width:29;outline:none}.donut-label{position:absolute;inset:25%;display:grid;place-content:center;justify-items:center;pointer-events:none;color:var(--muted);font-size:14px}.donut-label strong{font-size:26px;color:#f0f5fb}.donut-tip{position:absolute;z-index:2;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:7px;padding:6px 8px;background:#293746;font-size:13px;font-weight:650;pointer-events:none}.f-value{color:var(--blue)}@media(max-width:600px){.currency-bar{padding-inline:14px}.currency-bar small{font-size:12px}}@media(max-width:480px){.donut-widget{width:110px}.donut-label strong{font-size:18px}.donut-label span{font-size:11px}.donut-tip{font-size:11px}.op-row{font-size:13px;gap:6px}.currency-bar{flex-wrap:wrap}}
+.rank-arrows{display:inline-flex;align-items:center;gap:5px}.rank-arrows b{min-width:1.4em;text-align:center}.rank-arrows button{padding:5px 8px;min-height:36px;min-width:33px}.rank-arrows button:disabled{opacity:.35;cursor:default;filter:none}.review-month-controls,.review-month-controls form{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.review-month-controls input{width:10em}.review-month-controls+.error:empty{display:none}.alloc{grid-template-columns:190px minmax(225px,390px)}.alloc-legend .table-wrap{width:100%;display:block}.alloc-table th:not(:first-child),.alloc-table td:not(:first-child){text-align:right}.alloc-table th,.alloc-table td{padding-block:7px}.order-table .price-match td{background:#18302d}.order-table .price-match td:first-child{box-shadow:inset 3px 0 #82e8ca;padding-left:12px}.migration-steps{color:var(--muted);line-height:1.7;padding-left:1.5em}.migration-steps strong{color:#e9eef5}@media(max-width:520px){.alloc{grid-template-columns:1fr;gap:10px}.donut-widget{justify-self:center}.alloc-legend .alloc-table td,.alloc-legend .alloc-table th{font-size:13px}.donut-tip{max-width:90vw}.review-month-controls{align-items:start}}
+.account-table td:last-child{position:static}.account-table .rank-arrows{min-width:95px}
+body > header{position:sticky;top:0;z-index:3;box-shadow:0 2px 12px rgba(0,0,0,.22)}@media (max-width:600px){body > header .head{height:auto;min-height:55px;padding-block:6px}}
+
+[hidden]{display:none!important}header.floating{position:sticky;top:0;z-index:5}.floating nav button[aria-pressed=true]{border-bottom-color:var(--mint);color:var(--mint)}
+main>#subnav{padding-inline:0;padding-bottom:10px;margin-bottom:8px}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}#viewFilters{justify-content:flex-start}#ownerFilter button{min-width:64px}#loginNote{margin:8px 0 15px}#connect{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}#endpoint{width:min(310px,73vw)}.login-options{display:grid;gap:6px}.login-options label{display:flex;align-items:center;gap:6px}
+.badge{display:inline-flex;border-radius:7px;padding:4px 8px;border:1px solid var(--line);font-size:.82rem;white-space:nowrap;color:var(--mint)}.badge.pending{color:var(--muted)}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.hint{color:var(--muted);margin:7px 0}.scroll{overflow-x:auto}.source-link{display:inline-block;margin:4px 16px 6px 0;color:var(--mint)}.panel>svg{width:100%;max-width:720px;color:var(--mint)}#livePanels .panel svg.donut-svg{height:100%;max-width:none}.alloc-legend>div{display:block}
+:root[data-theme="1"]{color-scheme:light;--bg:#f3f6f9;--panel:#fff;--line:#b7c8d7;--muted:#486177;--mint:#176b58;--blue:#254f94;background:var(--bg);color:#172537}
+:root[data-theme="2"]{color-scheme:light;--bg:#eeefeb;--panel:#f8f8f6;--line:#bfc8be;--muted:#535f57;--mint:#426556;--blue:#405e76;background:var(--bg);color:#29302b}
+[data-theme="1"] header,[data-theme="2"] header,[data-theme="1"] button:not(.primary),[data-theme="2"] button:not(.primary),[data-theme="1"] input:not([type=checkbox]),[data-theme="2"] input:not([type=checkbox]),[data-theme="1"] select,[data-theme="2"] select{background:var(--panel);color:inherit;border-color:var(--line)}
+[data-theme="1"] .donut-label strong,[data-theme="2"] .donut-label strong{color:var(--mint)}
+@media(max-width:520px){.alloc{grid-template-columns:1fr}.donut-widget{justify-self:center}.currency-bar{padding-block:2px 7px}}
 </style><title>투자 관리 · 계좌설정</title></head>
-<body><header class="floating"><div class="top"><strong>투자 관리</strong><span id="connectionBadge">연결 전</span><button id="theme" type="button" aria-label="컬러 모드 전환">어둡게</button></div><nav aria-label="주 메뉴" id="nav"></nav></header>
-<main><h1 id="heading">최종 포트폴리오</h1><p id="intro">실사용 조회 화면이에요. 저장, 키 교체, 발주는 지원하지 않아요.</p>
+<body><header class="floating"><div class="head"><div class="brand"><i aria-hidden="true">▦</i><div><strong>투자 관리</strong><small>포트폴리오 운영</small></div></div><span id="connectionBadge" class="tag">연결 전</span></div>
+<div class="currency-bar"><span><strong id="headerUnit">표시 통화 · 원본 USD</strong> <small>· 실시간 환율 미연결</small></span><div class="seg"><button id="autoStatus" type="button" aria-pressed="false" disabled>자동 로그인 꺼짐</button><button id="theme" type="button" aria-label="컬러 모드 전환">어둡게</button></div></div>
+<nav aria-label="주 메뉴" id="nav"></nav></header>
+<main><nav id="subnav" class="strategy-nav seg" aria-label="전략 하위 메뉴" hidden></nav><div id="eyebrow" class="eyebrow">운영 개요</div><h1 id="heading">최종 포트폴리오</h1><p id="intro" class="intro">실사용 조회 화면이에요. 저장, 키 교체, 발주는 지원하지 않아요.</p>
 <form id="connect" method="post" autocomplete="on">
 <label>ID · 조회 API 주소<input id="endpoint" name="username" type="text" inputmode="url" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="https://api.example.com/v1/account-settings"></label>
 <label>PW · 웹앱 전용 조회 키<input id="token" name="password" type="password" autocomplete="current-password" required></label>
 <div class="login-options"><label><input type="checkbox" id="remember" checked> 브라우저에 로그인 저장</label><label><input type="checkbox" id="auto"> 이 기기에서 자동 로그인</label></div>
-<button id="loginSubmit">연결하고 조회</button></form>
-<p id="loginNote">브라우저 저장은 신뢰하는 기기에서만 사용하세요. 증권사 비밀번호나 앱키를 입력하지 마세요.</p>
+<button id="loginSubmit" class="primary">연결하고 조회</button><button id="useSaved" type="button">저장된 정보로 로그인</button></form>
+<p id="loginNote" class="sub">브라우저 저장은 신뢰하는 기기에서만 사용하세요. 증권사 비밀번호나 앱키를 입력하지 마세요.</p>
 <div class="toolbar"><button id="refresh" type="button" disabled>새로고침</button><output id="stamp">마지막 조회 없음</output><button id="disconnect" type="button" disabled>연결 끊기</button></div>
-<nav id="subnav" class="subnav" aria-label="전략 하위 메뉴" hidden></nav>
-<div class="toolbar" id="viewFilters"><label id="marketFilter">시장 <select id="market"><option value="">전체</option><option>미국</option><option>한국</option></select></label><label id="ownerFilter">명의 <select id="owner"><option>신정</option><option>동규</option></select></label></div>
-<p id="status" role="status">미연결</p><section id="accountPanel" class="panel" hidden><div class="badge api">API 조회</div><div class="scroll"><table><thead><tr id="headers"></tr></thead><tbody id="rows"></tbody></table></div></section><div id="livePanels"></div></main><script>'use strict';
+
+<div class="toolbar" id="viewFilters"><label id="marketFilter">시장 <select id="market"><option value="">전체</option><option>미국</option><option>한국</option></select></label><div id="ownerFilter" class="seg" role="group" aria-label="명의"></div></div>
+<p id="status" role="status">미연결</p><section id="accountPanel" class="panel" hidden><div class="badge api">API 조회</div><div class="scroll"><table><thead><tr id="headers"></tr></thead><tbody id="rows"></tbody></table></div></section><div id="livePanels" class="stack"></div></main><script>'use strict';
 const by=id=>document.getElementById(id);
 const columns=[['alias','계좌 별칭'],['owner','소유자'],['broker','증권사'],['strategy_id','전략식별자'],['market','시장'],['income_owner','금융소득 귀속자'],['taxable','과세 계좌'],['active','매매 활성'],['intraday_extra_orders','장중 추가 주문'],['buy_allowed','매수 허용'],['buy_rank','매수 순위'],['sell_allowed','매도 허용'],['sell_rank','매도 순위'],['key_prefix','.env 접두어']];
 let current=null, accounts=[], controller=null, manualStarted=false, passwordEdited=false, accountSeen=false, accountStamp='', sheetView=null, viewController=null, autoTimer=null;
@@ -33,6 +41,7 @@ function endpointUrl(text){
   return u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==='/v1/account-settings'?u.href:null;
  }catch{return null;}
 }
+function drawAuto(){const on=!!getPrefs()?.auto, b=by('autoStatus');b.textContent='자동 로그인 '+(on?'켜짐':'꺼짐');b.setAttribute('aria-pressed',String(on));b.disabled=!accountSeen&&!getPrefs();}
 function getPrefs(){
  try{
   const p=JSON.parse(localStorage.getItem(prefKey)||'null');
@@ -43,6 +52,7 @@ function getPrefs(){
 function setPrefs(p){
  try{if(p)localStorage.setItem(prefKey,JSON.stringify({url:p.url,auto:p.auto===true}));else localStorage.removeItem(prefKey);}
  catch{}
+ drawAuto();
 }
 function autofilled(){
  const el=by('token');
@@ -69,7 +79,7 @@ function disconnect(){
  const p=getPrefs();if(p)setPrefs({...p,auto:false});
  by('auto').checked=false;by('connect').hidden=false;
  Promise.resolve(navigator.credentials?.preventSilentAccess?.()).catch(()=>{});
- by('stamp').textContent='마지막 조회 없음';by('status').textContent='미연결';accountSeen=false;accountStamp='';sheetView=null;viewController?.abort();renderView();
+ by('stamp').textContent='마지막 조회 없음';by('status').textContent='미연결';accountSeen=false;accountStamp='';verifiedSheets=false;sheetView=null;viewController?.abort();renderView();
  by('refresh').disabled=by('disconnect').disabled=true;by('token').value='';draw();
 }
 async function refresh(){
@@ -100,8 +110,7 @@ async function connect(url,key,{remember=false,auto=false,silent=false}={}){
   current=null;by('refresh').disabled=by('disconnect').disabled=true;
   by('token').value='';
   if(silent){
-   setPrefs({url,auto:false});by('auto').checked=false;
-   by('status').textContent='자동 로그인에 실패했어요. 저장된 정보를 확인하고 다시 연결해 주세요.';
+   by('status').textContent='저장된 정보로 자동 연결하지 못했어요. 저장된 정보로 로그인 버튼을 눌러 다시 시도할 수 있어요.';
   }
   return;
  }
@@ -122,32 +131,64 @@ by('connect').addEventListener('submit',e=>{
  if(!validKey(key)){by('status').textContent='웹앱 전용 조회 키 형식을 확인해 주세요.';return;}
  connect(url,key,{remember:by('remember').checked,auto:by('auto').checked});
 });
+function savedIdentity(cred,prefs){
+ return cred?.id===prefs?.url&&validKey(cred.password);
+}
+let attempted=false;
 async function restore(){
- const prefs=getPrefs();if(!prefs)return;
+ const prefs=getPrefs();drawAuto();
+ if(!prefs)return;
  by('endpoint').value=prefs.url;by('auto').checked=prefs.auto;
- if(!prefs.auto)return;
+ if(!prefs.auto){by('loginNote').textContent='이 기기의 자동 로그인이 꺼져 있어요. 자동 로그인에 체크한 뒤 한 번 연결하면 켜져요.';return;}
+ by('loginNote').textContent='브라우저가 저장된 정보를 채워주면 자동으로 연결해요.';
+ const go=(key)=>{
+   if(manualStarted||attempted||current||passwordEdited||!getPrefs()?.auto)return false;
+   if(!validKey(key))return false;
+   attempted=true;connect(prefs.url,key,{silent:true});return true;
+ };
+ let remaining=22;
+ function onFill(){
+  if(manualStarted||attempted||current||passwordEdited||!getPrefs()?.auto)return;
+  if(endpointUrl(by('endpoint').value)===prefs.url&&go(by('token').value))return;
+  if(--remaining>0){clearTimeout(autoTimer);autoTimer=setTimeout(onFill,350);}
+  else by('loginNote').textContent='브라우저가 저장된 비밀번호를 아직 자동으로 넘기지 않았어요. 저장된 정보로 로그인 버튼을 써 보세요.';
+ }
+ by('token').addEventListener('change',onFill);
+ window.addEventListener('focus',onFill);
+ document.addEventListener('pointerup',()=>setTimeout(onFill,100),{passive:true});
+ onFill();
  if('PasswordCredential' in window&&navigator.credentials?.get){
   try{
    const cred=await navigator.credentials.get({password:true,mediation:'silent'});
-   if(manualStarted||current)return;
-   if(cred?.id===prefs.url&&validKey(cred.password)){
-    await connect(prefs.url,cred.password,{silent:true});return;
-   }
+   if(savedIdentity(cred,prefs))go(cred.password);
   }catch{}
  }
- let remaining=24;
- function tryAutofill(){
-  if(manualStarted||current||passwordEdited||!getPrefs()?.auto)return;
-  const key=by('token').value;
-  if(endpointUrl(by('endpoint').value)===prefs.url&&validKey(key)){
-   connect(prefs.url,key,{silent:true});return;
-  }
-  if(--remaining>0)autoTimer=setTimeout(tryAutofill,500);
- }
- by('token').addEventListener('change',tryAutofill);
- window.addEventListener('focus',tryAutofill);
- tryAutofill();
 }
+by('useSaved').addEventListener('click',async()=>{
+ const prefs=getPrefs();
+ if(!prefs){by('loginNote').textContent='먼저 한 번 연결한 뒤 브라우저에 로그인 정보를 저장해 주세요.';return;}
+ manualStarted=true;
+ const autofill=by('token').value;
+ if(endpointUrl(by('endpoint').value)===prefs.url&&validKey(autofill)){
+  await connect(prefs.url,autofill,{remember:true,auto:by('auto').checked});return;
+ }
+ try{
+  const cred=await navigator.credentials.get({password:true,mediation:'optional'});
+  if(savedIdentity(cred,prefs)){
+   await connect(prefs.url,cred.password,{remember:true,auto:by('auto').checked});return;
+  }
+ }catch{}
+ by('loginNote').textContent='브라우저가 이 주소에 맞는 저장 정보를 넘기지 않았어요. PW 칸에서 저장된 항목을 선택해 주세요.';
+});
+by('autoStatus').addEventListener('click',()=>{
+ const prefs=getPrefs();const turnOn=!prefs?.auto;if(!current&&!prefs)return;
+ const url=current?.url??prefs.url;
+ setPrefs({url,auto:turnOn});by('auto').checked=turnOn;
+ if(turnOn&&accountSeen&&current){
+  saveWithBrowser(url,current.key);
+  by('loginNote').textContent='자동 로그인이 켜졌어요.';
+ }else if(turnOn){manualStarted=false;attempted=false;passwordEdited=false;restore();}
+});
 by('refresh').addEventListener('click',()=>page==='accounts'?refresh():loadView(true));
 by('disconnect').addEventListener('click',disconnect);
 by('market').addEventListener('change',draw);
@@ -165,6 +206,7 @@ const modes={home:['최종 포트폴리오','명의별 전략 배분과 보유�
  accounts:['계좌설정','미국·국내 계좌의 실제 등록 설정을 읽기 전용으로 봐요.',null],
  server:['서버 상태','API와 시트 조회 연결 여부를 봐요.',null]};
 const initial=window.location.hash.slice(1);
+let owner='신정';
 let page=Object.hasOwn(modes,initial)?initial:'home', strategyPage=Object.hasOwn(strategyItems,page)?page:'weights', loading=false, sheetError='', verifiedSheets=false;
 const pane=()=>by('livePanels');
 const create=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;};
@@ -201,6 +243,59 @@ function historyGraph(parent,t){
  line.setAttribute('points',values.map((x,j)=>[8+j*604/(values.length-1),116-(x-lo)*105/(hi-lo||1)].join(',')).join(' '));svg.append(line);
  parent.append(create('h3','평가액 추이 · 시트 기록'),svg);
 }
+const numeric=v=>{
+ if(v===null||v===undefined||v==='')return null;
+ if(typeof v==='number')return Number.isFinite(v)?v:null;
+ const raw=String(v).replace(/[,$%₩\s]/g,'').replace('−','-');
+ return /^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(raw)?Number(raw):null;
+};
+function homeTimeline(){
+ const p=panel('오늘 운영 타임라인','미연결','시장 일정과 운영 작업의 실시간 상태는 아직 읽기 연결 전이에요.');
+ const flow=create('div',undefined,'ops-list');
+ for(const name of ['리밸런싱','개장','LOC 주문','TQQQ 주문','폐장','종가 확정','장 마감 정산']){
+  const row=create('div',undefined,'op-row');
+  row.append(create('time','—'),create('strong',name),create('span','상태 미연결'));flow.append(row);
+ }
+ p.append(flow);
+}
+function metricCard(title,main,note,source){
+ const p=create('article',undefined,'panel');
+ p.append(create('div',title,'sub'),create('strong',main,'metric'),create('div',note,'sub'),badge(source,source==='시트 조회'?'sheet':'pending'));
+ return p;
+}
+function homeSummary(list){
+ const inventory=list.find(t=>t.columns.includes('보유 주수'));
+ const balance=inventory?.rows.map(r=>numeric(r[2]))??[];
+ const complete=balance.length>0&&balance.every(x=>x!==null);
+ const sum=complete?balance.reduce((x,y)=>x+y,0):null;
+ const grid=create('div',undefined,'grid');
+ grid.append(metricCard('보유주식 평가액',sum===null?'—':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(sum),owner+' 미국 계좌 · 시트 보유종목 합계',complete?'시트 조회':'미연결'),
+ metricCard('예수금 및 비중','—','계좌별 예수금 검증 후 표시','미연결'),
+ metricCard('확인 대기','—','운영 작업 상태 미연결','미연결'));
+ pane().append(grid);
+}
+function drawAllocation(t){
+ const i=t.columns.indexOf('현재 비중'), amt=t.columns.indexOf('현재 평가액');
+ const vals=t.rows.map(r=>[String(r[0]),numeric(r[i]),r[amt]]).filter(r=>r[1]!==null&&r[1]>0);
+ if(!vals.length)return;
+ const colors=['#80e6c8','#7fb4ff','#c0a0ff','#ffca75','#ff9ba5','#73c8e0','#9dacbe'];
+ const p=panel('리밸런싱 기준 · 실제 비중','시트 조회');
+ const alloc=create('div',undefined,'alloc'),widget=create('div',undefined,'donut-widget'),legend=create('div',undefined,'alloc-legend');
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 180 180');svg.setAttribute('class','donut-svg');
+ const total=vals.reduce((sum,r)=>sum+r[1],0),scale=Math.max(100,total);
+ let start=0;const tip=create('div',undefined,'donut-tip');tip.hidden=true;
+ vals.forEach(([n,x,v],k)=>{
+  const circle=document.createElementNS(ns,'circle'),seg=x/scale*100,label=n+' · '+fmt(x)+'% · '+(v||'평가액 없음');
+  for(const [key,value] of Object.entries({class:'donut-slice',cx:90,cy:90,r:66,fill:'none',stroke:colors[k%colors.length],'stroke-width':24,pathLength:100,'stroke-dasharray':seg+' '+(100-seg),'stroke-dashoffset':-start,tabindex:0,'aria-label':label}))circle.setAttribute(key,String(value));
+  const title=document.createElementNS(ns,'title');title.textContent=label;circle.append(title);svg.append(circle);start+=seg;
+  for(const e of ['pointerenter','focus','click'])circle.addEventListener(e,()=>{tip.textContent=label;tip.hidden=false;});
+  for(const e of ['pointerleave','blur'])circle.addEventListener(e,()=>{tip.hidden=true;});
+ });
+ const center=create('div',undefined,'donut-label');center.append(create('span','실제 비중'),create('strong',fmt(total)+'%'));
+ widget.append(svg,center,tip);
+ renderTable(legend,{columns:['전략','실제 비중','평가액'],rows:vals.map(([n,x,v])=>[n,fmt(x)+'%',v])});
+ alloc.append(widget,legend);p.append(alloc);
+}
 function missingPanels(){
  if(page==='orders'){
   panel('퉁치기 결과','미연결','검증된 결과 원본이 아직 연결되지 않았어요. 원주문표나 US-auto-trade 표시값을 실제 퉁치기 결과로 간주하지 않아요.');
@@ -212,9 +307,12 @@ function renderView(){
  const meta=modes[page],isStrategy=Object.hasOwn(strategyItems,page);
  buttons('nav',navItems,isStrategy?'strategy':page,k=>navigate(k==='strategy'?strategyPage:k));
  by('subnav').hidden=!isStrategy;if(isStrategy)buttons('subnav',strategyItems,page,k=>{strategyPage=k;navigate(k);});
+ by('eyebrow').textContent=({home:'운영 개요',history:'장기 기록',rebalance:'운영 현황',weights:'포트폴리오 설정',params:'전략 설정',review:'월초 성과 비교',ledger:'전략 운영',orders:'미국 전략 운영',accounts:'운영 설정',server:'운영 상태'})[page];
  by('heading').textContent=meta[0];by('intro').textContent=meta[1];by('accountPanel').hidden=page!=='accounts';
  by('marketFilter').hidden=page!=='accounts';by('ownerFilter').hidden=!meta[2];
  by('viewFilters').hidden=!(meta[2]||page==='accounts');
+ if(meta[2])buttons('ownerFilter',{'신정':'신정','동규':'동규'},owner,k=>{owner=k;renderView();});
+ drawAuto();
  by('connect').hidden=accountSeen;by('connectionBadge').textContent=accountSeen?'계좌 API 연결됨':'연결 전';
  by('refresh').disabled=!current||loading;
  pane().replaceChildren();
@@ -227,10 +325,13 @@ function renderView(){
  }
  if(!meta[2]){panel(meta[0],'미연결',meta[1]);return;}
  if(!sheetView){
+  if(page==='home')homeTimeline();
   panel(meta[0],loading?'시트 조회 중':'미연결',sheetError||(!current?'먼저 계좌설정 API로 로그인해 주세요. 실데이터를 가져오면 여기서 보여줘요.':'시트에 읽기 연결을 시작해 주세요.'));
   missingPanels();return;
  }
- const list=sheetView.tables.filter(t=>!t.owner||t.owner===by('owner').value);
+ const list=sheetView.tables.filter(t=>!t.owner||t.owner===owner);
+ if(page==='home'){homeTimeline();homeSummary(list);}
+ if(page==='weights'){const alloc=list.find(t=>t.columns.includes('현재 비중'));if(alloc)drawAllocation(alloc);}
  list.forEach(t=>{const p=panel(t.title,'시트 조회');if(page==='history')historyGraph(p,t);renderTable(p,t);});
  if(!list.length)panel(meta[0],'미연결','선택한 명의에서 표시할 시트 자료를 확인하지 못했어요.');
  if(sheetView.references.length){
@@ -262,7 +363,7 @@ const modesTheme=['어둡게','밝게','업무용'];let theme=0;
 try{const t=Number(localStorage.getItem('board.account.theme'));if(modesTheme[t])theme=t;}catch{}
 function paintTheme(){document.documentElement.dataset.theme=String(theme);by('theme').textContent=modesTheme[theme];}
 by('theme').addEventListener('click',()=>{theme=(theme+1)%modesTheme.length;paintTheme();try{localStorage.setItem('board.account.theme',String(theme));}catch{}});
-by('owner').addEventListener('change',renderView);
+
 by('token').addEventListener('keydown',()=>{passwordEdited=true;});
 by('token').addEventListener('paste',()=>{passwordEdited=true;});
 paintTheme();renderView();restore();
