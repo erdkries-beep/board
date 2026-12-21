@@ -877,7 +877,10 @@ by('cancelAccount').addEventListener('click',()=>{resetEditor();by('editStatus')
 by('addAccount').addEventListener('click',()=>{adds.push({alias:'',owner:'신정',broker:'키움',market:'미국장',key_prefix:''});draw();});
 by('saveAccount').addEventListener('click',saveEdits);
 by('forgetWrite').addEventListener('click',()=>{void removeEditKey().catch(()=>editKeyStatus('이 기기의 편집 키를 삭제하지 못했어요.',true));});
-const reviewStrategies={'soxl-6t':'SOXL 6T 균형형','soxl-2t':'SOXL 2T 이격도·MOC 당일 매수','tqqq-ibs':'TQQQ IBS 상승 2 / 하락 3','tqqq-9t-b':'TQQQ 9T B','soxl-wtr':'SOXL 위대리'};
+const reviewStrategies={'soxl-6t':'SOXL 6T 균형형','soxl-2t':'SOXL 2T 이격도·MOC 당일 매수','tqqq-ibs':'TQQQ IBS 상승 2 / 하락 3','tqqq-9t-b':'TQQQ 9T B','soxl-wtr':'SOXL 위대리','soxl-wtr-quantlab':'SOXL 위대리 · 퀀트랩'};
+const wtrQuantLabKey='soxl-wtr-quantlab';
+const showReviewStrategy=id=>id!==wtrQuantLabKey||Boolean(reviewResults.get(id)?.data);
+
 const minReviewMonth='2000-01', reviewMonthPattern=/^20\d\d-(0[1-9]|1[0-2])$/;
 function reviewMonthOffset(ym,delta){
  if(!reviewMonthPattern.test(ym))return '';
@@ -949,7 +952,7 @@ function renderPercentilePlot(){
  function draw(){
   body.replaceChildren();for(const [id,b] of buttons)b.setAttribute('aria-pressed',String(id===percentileMetric));
   if(reviewLoading){body.append(create('p','원장을 조회하고 있어요.','sub'));return;}
-  const rows=Object.entries(reviewStrategies).map(([id,name])=>{const d=reviewResults.get(id)?.data;return {name,d,r:d?.percentiles?.[percentileMetric]};});
+  const rows=Object.entries(reviewStrategies).filter(([id])=>showReviewStrategy(id)).map(([id,name])=>{const d=reviewResults.get(id)?.data;return {name,d,r:d?.percentiles?.[percentileMetric]};});
   const visible=x=>Number.isFinite(x)&&x>=0&&x<=100;
   if(!rows.some(x=>visible(x.r?.lower))){body.append(create('p','이 기준 월은 비교할 백분위가 없어요.','sub'));return;}
   const S=(tag,attrs)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e;};
@@ -989,7 +992,7 @@ function renderReview(){
  range.append(arrow('reviewPrevMonth','←','이전 달',-1),month,arrow('reviewNextMonth','→','다음 달',1));if(reviewMonth===currentReviewMonth())range.append(badge('미마감 · 잠정','pending'));p.append(range);
  renderPercentilePlot();
  const grid=create('div',undefined,'review-cards');grid.setAttribute('aria-label','전략별 성과 카드');grid.setAttribute('aria-busy',String(reviewLoading));pane().append(grid);
- for(const [id,name] of Object.entries(reviewStrategies))renderStrategyReviewCard(grid,id,name);
+ for(const [id,name] of Object.entries(reviewStrategies))if(showReviewStrategy(id))renderStrategyReviewCard(grid,id,name);
 }
 function renderStrategyReviewCard(grid,id,name){
  const result=reviewResults.get(id),data=result?.data,open=reviewMonth===currentReviewMonth();
@@ -1000,6 +1003,7 @@ function renderStrategyReviewCard(grid,id,name){
  if(!data){
   card.append(create('p',reviewLoading?'원장을 조회하고 있어요.':result?.error||'로그인하면 이 전략의 성과를 볼 수 있어요.','sub'));return;
  }
+ if(id===wtrQuantLabKey)card.append(create('p','퀀트랩 자동 갱신 · 가상 성과 · 기존 시트 원장과 별도','sub'));
  if(data.provenance)card.append(create('p',data.provenance,'sub'));
  if(data.status==='provisional'&&data.as_of)card.append(create('p','기준 '+data.as_of+' 거래일 · 낙폭은 이 날까지','sub'));
  if(data.reason)card.append(create('p',reviewReason(data.reason),'sub'));
