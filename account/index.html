@@ -59,7 +59,7 @@ th,td{font-size:13px;padding:7px 8px}.sub,.hint{font-size:12px}nav button,.curre
 
 .orders-two-column{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}.orders-two-column>.panel{min-width:0;margin:0}.orders-two-column .scroll{max-width:100%}
 @media(max-width:850px){.orders-two-column{grid-template-columns:1fr}}
-</style><title>투자 관리 · 계좌설정</title></head>
+</style><title>투자관리</title></head>
 <body><header class="floating"><div class="header-layout"><div class="head"><div class="brand"><i aria-hidden="true">▦</i><div><strong>투자 관리</strong><small>포트폴리오 운영</small></div></div><span id="connectionBadge" class="tag">연결 전</span></div>
 <div class="currency-bar"><span><strong id="headerUnit">표시 통화 · 원본 USD</strong> <small>· 실시간 환율 미연결</small></span><div class="seg"><button id="autoStatus" type="button" aria-pressed="false" disabled>자동 로그인 꺼짐</button><button id="theme" type="button" aria-label="컬러 모드 전환">어둡게</button></div></div>
 <nav aria-label="주 메뉴" id="nav"></nav><div class="toolbar header-tools"><button id="refresh" type="button" disabled>새로고침</button><output id="stamp">마지막 조회 없음</output><button id="disconnect" type="button" disabled>연결 끊기</button></div></div></header>
@@ -168,7 +168,7 @@ function disconnect(){
  manualStarted=true;controller?.abort();controller=null;current=null;accounts=[];accountMeta=null;reviewResults=new Map();reviewLoading=false;resetEditor();
  const p=getPrefs();if(p)setPrefs({...p,auto:false});
  by('auto').checked=false;by('connect').hidden=false;by('loginNote').hidden=false;by('loginNote').textContent='연결을 끊었어요.';void forgetDevice();void deviceRecord('delete',null,editDeviceSlot).catch(()=>{});
- by('stamp').textContent='마지막 조회 없음';by('status').textContent='미연결';accountSeen=false;accountStamp='';verifiedSheets=false;sheetView=null;viewController?.abort();renderView();
+ by('stamp').textContent='마지막 조회 없음';by('status').textContent='미연결';accountSeen=false;accountStamp='';verifiedSheets=false;sheetView=null;lastSync=null;viewController?.abort();viewController=null;loading=false;renderView();
  by('refresh').disabled=by('disconnect').disabled=true;by('token').value='';draw();
 }
 async function refresh(){
@@ -193,6 +193,7 @@ async function refresh(){
 }
 async function connect(url,key,{remember=false,auto=false,silent=false,device=false}={}){
  resetOrderSettings();
+ viewController?.abort();viewController=null;sheetView=null;lastSync=null;sheetError='';loading=false;verifiedSheets=false;accountSeen=false;accountMeta=null;accountStamp='';
  accounts=[];draw();by('stamp').textContent='마지막 조회 없음';
  lastLoginHttp=0;
  const request={url,key};current=request;by('disconnect').disabled=false;
@@ -266,9 +267,9 @@ by('refresh').addEventListener('click',()=>{if(page==='accounts'&&drafts){by('ed
 by('disconnect').addEventListener('click',disconnect);
 by('market').addEventListener('change',draw);
 
-const navItems={home:'홈',history:'투자 이력',strategy:'전략',settings:'전략설정',accounts:'계좌설정',server:'서버 상태'};
-const strategyItems={weights:'비중',params:'파라미터',review:'점검',ledger:'원장',orders:'매매표'};
-const settingsItems={rebalance:'리밸런싱',orderSettings:'전략별 주문설정'};
+const navItems={status:'투자현황',orders:'주문관리',settings:'전략설정',accounts:'계좌설정',server:'스케줄러'};
+const strategyItems={home:'현황',history:'투자 이력',weights:'비중'};
+const settingsItems={rebalance:'리밸런싱',orderSettings:'전략별 주문설정',params:'파라미터',review:'점검',ledger:'원장'};
 const modes={home:['최종 포트폴리오','명의별 전략 배분과 보유종목을 봐요.','home'],
  history:['투자 이력','신정·동규 장투 기록의 평가액과 수익률을 조회해요.','history'],
  rebalance:['리밸런싱','현재 배정 판단과 예수금 소진 우선순위를 관리해요.','rebalance'],
@@ -277,12 +278,13 @@ const modes={home:['최종 포트폴리오','명의별 전략 배분과 보유�
  params:['전략 파라미터','명의별 파라미터 읽기 연결을 준비 중이에요.',null],
  review:['전략 점검','실운용 전략 원장의 최근 12개월과 직전 10년을 비교해요.',null],
  ledger:['전략 원장','명의별·전략별 실제 원장 연결을 준비 중이에요.',null],
- orders:['매매표','명의별 원주문과 잔고, 발주 결과를 한 화면에서 확인해요.','orders'],
+ orders:['주문관리','명의별 원주문과 잔고, 발주 결과를 한 화면에서 확인해요.','orders'],
  accounts:['계좌설정','미국·국내 계좌설정을 한 곳에서 조회·편집해요.',null],
- server:['서버 상태','API와 시트 조회 연결 여부를 봐요.',null]};
+ server:['스케줄러','API와 시트 조회 연결 여부를 봐요.',null]};
 const initial=window.location.hash.slice(1);
 let owner='신정',historyPick='all',historyStart='',historyEnd='';
-let page=Object.hasOwn(modes,initial)?initial:'home', strategyPage=Object.hasOwn(strategyItems,page)?page:'weights', settingsPage=Object.hasOwn(settingsItems,page)?page:'rebalance', loading=false, sheetError='', verifiedSheets=false;
+let lastSync=null;
+let page=Object.hasOwn(modes,initial)?initial:'home', strategyPage=Object.hasOwn(strategyItems,page)?page:'home', settingsPage=Object.hasOwn(settingsItems,page)?page:'rebalance', loading=false, sheetError='', verifiedSheets=false;
 const pane=()=>by('livePanels');
 const create=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;};
 const badge=(text,cls)=>create('span',text,'badge '+cls);
@@ -291,7 +293,7 @@ function buttons(container,items,value,fn){
  for(const [id,title] of Object.entries(items)){const b=create('button',title);b.type='button';b.setAttribute('aria-pressed',String(id===value));b.addEventListener('click',()=>fn(id));target.append(b);}
 }
 function navigate(item){
- viewController?.abort();viewController=null;sheetView=null;sheetError='';loading=false;page=item;
+ viewController?.abort();viewController=null;sheetView=null;lastSync=null;sheetError='';loading=false;page=item;
  if(Object.hasOwn(strategyItems,item))strategyPage=item;
  if(Object.hasOwn(settingsItems,item))settingsPage=item;
  window.history.replaceState(null,'','#'+item);renderView();if(item==='review')refreshReview();else loadView();
@@ -677,8 +679,9 @@ function renderOrderSettings(){
 
 function renderView(){
  const meta=modes[page],isStrategy=Object.hasOwn(strategyItems,page),isSettings=Object.hasOwn(settingsItems,page);
- buttons('nav',navItems,isStrategy?'strategy':isSettings?'settings':page,k=>navigate(k==='strategy'?strategyPage:k==='settings'?settingsPage:k));
+ buttons('nav',navItems,isStrategy?'status':isSettings?'settings':page,k=>navigate(k==='status'?strategyPage:k==='settings'?settingsPage:k));
  by('subnav').hidden=!(isStrategy||isSettings);if(isStrategy||isSettings)buttons('subnav',isStrategy?strategyItems:settingsItems,page,k=>navigate(k));
+ if(isStrategy){const a=create('a','이전 대시보드 (저장본)','source-link');a.href='../';by('subnav').append(a);}
  by('eyebrow').textContent=({home:'운영 개요',history:'장기 기록',rebalance:'전략 설정',orderSettings:'전략 설정',weights:'포트폴리오 설정',params:'전략 설정',review:'월초 성과 비교',ledger:'전략 운영',orders:'미국 전략 운영',accounts:'운영 설정',server:'운영 상태'})[page];
  by('heading').textContent=meta[0];by('intro').textContent=meta[1];by('accountPanel').hidden=page!=='accounts';
  by('marketFilter').hidden=page!=='accounts';by('ownerFilter').hidden=!meta[2]||page==='home';
@@ -690,7 +693,9 @@ function renderView(){
  pane().replaceChildren();
  if(page==='accounts'){by('status').textContent=accountSeen?accounts.length+'개 계좌 · '+(accountMeta?.mode==='read_write'?'설정 저장 가능':'조회 전용'):'계좌설정 API에 연결해 주세요.';if(accountStamp)by('stamp').textContent=accountStamp;return;}
  by('status').textContent='';
- by('stamp').textContent=sheetView?.observed_at?('마지막 시트 조회 '+new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'short',timeStyle:'short'}).format(new Date(sheetView.observed_at))+' KST'):'마지막 시트 조회 없음';
+ const syncFormat=d=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'short',timeStyle:'short'}).format(d)+' KST';
+ const observed=new Date(sheetView?.observed_at??NaN);
+ by('stamp').textContent=lastSync?'마지막 동기화 '+syncFormat(lastSync)+(Number.isFinite(observed.valueOf())?' · 원천 '+syncFormat(observed):'')+(sheetError?' · 저장된 조회 결과':''):'마지막 동기화 없음';
  if(page==='server'){
   panel('계좌설정 API',accountSeen?'API 연결됨':'미연결',accountSeen?'인증된 읽기 요청 성공. 편집이나 발주는 하지 않아요.':'계좌설정 API에 연결해 주세요.');
   panel('시트 읽기',verifiedSheets?'시트 조회':'미연결',verifiedSheets?'인증된 시트 조회가 성공했어요.':'시트 조회 경로가 연결되면 조회 시각이 표시돼요.');renderScheduler();return;
@@ -703,6 +708,7 @@ function renderView(){
   panel(meta[0],loading?'시트 조회 중':'미연결',sheetError||(!current?'먼저 계좌설정 API로 로그인해 주세요. 실데이터를 가져오면 여기서 보여줘요.':'시트에 읽기 연결을 시작해 주세요.'));
   missingPanels();return;
  }
+ if(sheetError)panel('최신 조회 실패','이전 조회 결과',sheetError+' 마지막 성공 응답을 이 세션에서만 표시하고 있어요.');
  const list=sheetView.tables.filter(t=>!t.owner||t.owner===owner);
  if(page==='history')historyDatePanel(list);
  if(page==='home'){homeTimeline();homeSummary(sheetView.tables);homeOwnerPicker();}
@@ -723,15 +729,16 @@ async function loadView(force=false){
  if(page==='orderSettings')return loadOrderSettings(force);
  const id=modes[page][2];if(!current||!id||(!force&&sheetView))return;
  viewController?.abort();const req=new AbortController();viewController=req;sheetError='';loading=true;
- if(force)sheetView=null;renderView();
+ renderView();
  const timer=setTimeout(()=>req.abort(),15000);
  try{
   const target=new URL('/v1/sheet-views/'+id,current.url);
   const res=await fetch(target.href,{credentials:'omit',cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+current.key},signal:req.signal});
+  if(res.status===401||res.status===403){if(req===viewController){sheetView=null;lastSync=null;verifiedSheets=false;} }
   if(!res.ok)throw new Error(res.status===404?'시트 조회 경로가 서버에 아직 연결되지 않았어요.':res.status===401?'로그인한 조회 키를 확인해 주세요.':'시트 원본을 지금 조회하지 못했어요.');
   const data=await res.json();
   if(data.source!=='google_sheets'||!Array.isArray(data.tables)||!Array.isArray(data.references))throw Error('시트 응답 형식이 예상과 달라요.');
-  if(req!==viewController)return;sheetView=data;verifiedSheets=true;
+  if(req!==viewController)return;sheetView=data;lastSync=new Date();verifiedSheets=true;
  }catch(e){if(req!==viewController)return;sheetError=e.name==='AbortError'?'시트 조회 시간이 초과됐어요.':e instanceof TypeError?'시트 조회 API 연결을 확인해 주세요. 서버 설정이 아직 반영되지 않았을 수 있어요.':e.message;}
  finally{clearTimeout(timer);if(req===viewController){loading=false;viewController=null;renderView();}}
 }
