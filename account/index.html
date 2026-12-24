@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Board account release: 2026-12-24, FX and read-only ledger API -->
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-r3v4smct3t+iSuGNCb963uU/ijciOt1NR6NyDY+rCEA='; style-src 'sha256-I4N6Ec20pwXVHdlT9VDFPe2fA1fk909MplCqDY3fv5I='"><style>:root{font-family:system-ui,"Malgun Gothic",sans-serif;color:#e9eef5;background:#0b0f15;--bg:#0b0f15;--panel:#131922;--line:#273140;--muted:#aab7c7;--mint:#82e8ca;--blue:#91b8ff;--warn:#f3cb87}*{box-sizing:border-box}body{margin:0}header{background:#10151d;border-bottom:1px solid var(--line)}.head,nav,main,footer{max-width:1150px;margin:auto;padding-inline:24px}.head{height:75px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand i{background:#214237;color:var(--mint);border-radius:12px;padding:7px 11px;font-style:normal;font-size:21px}.brand strong{display:block;font-size:18px}.brand small,small,.muted{color:var(--muted);font-size:14px}nav{display:flex;gap:4px;overflow:auto;scrollbar-width:thin}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);white-space:nowrap;padding:12px 14px}nav button.active{border-bottom-color:var(--mint);color:var(--mint)}main{padding-top:30px;min-height:70vh}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:-.055em;margin:6px 0 8px}h2{font-size:1.15rem}h3{font-size:1rem}.eyebrow{font-size:14px;color:var(--mint);font-weight:700;letter-spacing:.035em}.intro{color:var(--muted);line-height:1.6;margin-bottom:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stack{display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.notice{background:#211c16;border-color:#50402b}.notice p{margin-top:7px}.sub{color:var(--muted);line-height:1.55;font-size:14px}.tag{display:inline-flex;align-items:center;border-radius:7px;border:1px solid #3b4b58;background:#192431;color:#bed2ee;padding:4px 9px;font-size:13px;white-space:nowrap}.demo{color:var(--warn);border-color:#4c3b25;background:#282015}.good{color:var(--mint)}.warn{color:var(--warn)}.metric{display:block;font-size:clamp(1.55rem,3vw,2.2rem);font-weight:720;letter-spacing:-.045em;margin:8px 0}.num,td,input{font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{border:1px solid #3a4858;border-radius:9px;padding:9px 12px;background:#1b2735;color:#ecf1f8;cursor:pointer;font-weight:650;min-height:42px}button:hover{filter:brightness(1.2)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.primary{background:var(--mint);border-color:var(--mint);color:#0a251e}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 8px;white-space:nowrap;font-size:14px}th{color:var(--muted);font-weight:600}td input{width:82px}.bar{height:6px;background:#253243;border-radius:10px;margin:11px 0}.bar span{display:block;height:100%;border-radius:10px;background:var(--mint)}.facts{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}.tag.off{color:#aab7c7;background:none}.rule{border-top:1px solid var(--line);margin:12px 0;padding-top:12px}.field{display:grid;gap:6px;color:#c8d3e0;font-size:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}input:not([type=checkbox]),select{border:1px solid #42516a;background:#0e141c;color:#f0f4f9;border-radius:8px;padding:9px;min-height:40px;max-width:100%;min-width:0}input[type=checkbox]{accent-color:#70d9bb;width:17px;height:17px}.checks{display:flex;flex-wrap:wrap;gap:9px 15px;margin:12px 0}.checks label{display:flex;align-items:center;gap:5px;font-size:14px}fieldset{border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0}legend{color:var(--muted);padding:0 6px}footer{color:var(--muted);font-size:13px;padding-block:24px}dialog{background:var(--panel);color:#e9eef5;border:1px solid #47576b;border-radius:16px;width:min(620px,calc(100% - 24px));max-height:88vh;padding:19px;overflow:auto}dialog::backdrop{background:#03080dcc}.error{color:#ffadab;min-height:18px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#toast:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#183e31;color:#cffbe9;border:1px solid #38745f;border-radius:12px;padding:11px 13px;max-width:90vw;width:max-content;z-index:4}.flow{display:grid;gap:7px;margin:8px 0;color:var(--muted)}.chart{display:flex;gap:8px;height:78px;align-items:end;margin-top:10px}.chart i{width:14%;background:#43736f;border-radius:4px 4px 0 0}.chart i:last-child{background:var(--mint)}@media(max-width:600px){.head,nav,main,footer{padding-inline:14px}.head{height:66px}.brand small{display:none}nav button{padding-inline:11px}main{padding-top:20px}.panel{padding:13px}.formgrid{gap:8px}.tag{font-size:12px}th,td{padding:8px 6px}.strategy-table .wide{display:none}.strategy-table input{width:65px}}
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-kse0gxozRYlqbTXeWhgJLIqWdmtz8/711Jp+Oht+apA='; style-src 'sha256-I4N6Ec20pwXVHdlT9VDFPe2fA1fk909MplCqDY3fv5I='"><style>:root{font-family:system-ui,"Malgun Gothic",sans-serif;color:#e9eef5;background:#0b0f15;--bg:#0b0f15;--panel:#131922;--line:#273140;--muted:#aab7c7;--mint:#82e8ca;--blue:#91b8ff;--warn:#f3cb87}*{box-sizing:border-box}body{margin:0}header{background:#10151d;border-bottom:1px solid var(--line)}.head,nav,main,footer{max-width:1150px;margin:auto;padding-inline:24px}.head{height:75px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand i{background:#214237;color:var(--mint);border-radius:12px;padding:7px 11px;font-style:normal;font-size:21px}.brand strong{display:block;font-size:18px}.brand small,small,.muted{color:var(--muted);font-size:14px}nav{display:flex;gap:4px;overflow:auto;scrollbar-width:thin}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);white-space:nowrap;padding:12px 14px}nav button.active{border-bottom-color:var(--mint);color:var(--mint)}main{padding-top:30px;min-height:70vh}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:-.055em;margin:6px 0 8px}h2{font-size:1.15rem}h3{font-size:1rem}.eyebrow{font-size:14px;color:var(--mint);font-weight:700;letter-spacing:.035em}.intro{color:var(--muted);line-height:1.6;margin-bottom:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stack{display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.notice{background:#211c16;border-color:#50402b}.notice p{margin-top:7px}.sub{color:var(--muted);line-height:1.55;font-size:14px}.tag{display:inline-flex;align-items:center;border-radius:7px;border:1px solid #3b4b58;background:#192431;color:#bed2ee;padding:4px 9px;font-size:13px;white-space:nowrap}.demo{color:var(--warn);border-color:#4c3b25;background:#282015}.good{color:var(--mint)}.warn{color:var(--warn)}.metric{display:block;font-size:clamp(1.55rem,3vw,2.2rem);font-weight:720;letter-spacing:-.045em;margin:8px 0}.num,td,input{font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{border:1px solid #3a4858;border-radius:9px;padding:9px 12px;background:#1b2735;color:#ecf1f8;cursor:pointer;font-weight:650;min-height:42px}button:hover{filter:brightness(1.2)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.primary{background:var(--mint);border-color:var(--mint);color:#0a251e}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 8px;white-space:nowrap;font-size:14px}th{color:var(--muted);font-weight:600}td input{width:82px}.bar{height:6px;background:#253243;border-radius:10px;margin:11px 0}.bar span{display:block;height:100%;border-radius:10px;background:var(--mint)}.facts{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}.tag.off{color:#aab7c7;background:none}.rule{border-top:1px solid var(--line);margin:12px 0;padding-top:12px}.field{display:grid;gap:6px;color:#c8d3e0;font-size:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}input:not([type=checkbox]),select{border:1px solid #42516a;background:#0e141c;color:#f0f4f9;border-radius:8px;padding:9px;min-height:40px;max-width:100%;min-width:0}input[type=checkbox]{accent-color:#70d9bb;width:17px;height:17px}.checks{display:flex;flex-wrap:wrap;gap:9px 15px;margin:12px 0}.checks label{display:flex;align-items:center;gap:5px;font-size:14px}fieldset{border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0}legend{color:var(--muted);padding:0 6px}footer{color:var(--muted);font-size:13px;padding-block:24px}dialog{background:var(--panel);color:#e9eef5;border:1px solid #47576b;border-radius:16px;width:min(620px,calc(100% - 24px));max-height:88vh;padding:19px;overflow:auto}dialog::backdrop{background:#03080dcc}.error{color:#ffadab;min-height:18px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#toast:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#183e31;color:#cffbe9;border:1px solid #38745f;border-radius:12px;padding:11px 13px;max-width:90vw;width:max-content;z-index:4}.flow{display:grid;gap:7px;margin:8px 0;color:var(--muted)}.chart{display:flex;gap:8px;height:78px;align-items:end;margin-top:10px}.chart i{width:14%;background:#43736f;border-radius:4px 4px 0 0}.chart i:last-child{background:var(--mint)}@media(max-width:600px){.head,nav,main,footer{padding-inline:14px}.head{height:66px}.brand small{display:none}nav button{padding-inline:11px}main{padding-top:20px}.panel{padding:13px}.formgrid{gap:8px}.tag{font-size:12px}th,td{padding:8px 6px}.strategy-table .wide{display:none}.strategy-table input{width:65px}}
 .weight-pair{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px}.weight-current,.weight-target,.weight-input{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.weight-current{color:var(--muted)}.weight-current strong{color:#dbe4f2}.weight-target{color:#e9eef5}.strategy-table .weight-input input{width:72px}.alloc{display:grid;grid-template-columns:190px minmax(150px,310px);gap:36px;align-items:center;justify-content:start;margin:18px 0}.donut{width:177px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}.donut>div{width:72%;aspect-ratio:1;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:14px}.donut strong{color:#e9eef5;font-size:26px}.alloc-legend{display:grid;gap:8px;color:var(--muted);font-size:14px}.alloc-legend div{display:flex;justify-content:space-between;gap:12px}.alloc-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}.alloc-legend b{color:#e9eef5}.spark{width:100%;height:114px;margin:14px 0 6px}.period-pick[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}@media(max-width:480px){.weight-pair{flex-direction:column;align-items:flex-start;gap:4px}.strategy-table .weight-input input{width:62px}.alloc{grid-template-columns:115px 1fr;gap:15px}.donut{width:110px}.donut strong{font-size:20px}.alloc-legend{font-size:13px;gap:5px}}
 .currency-bar{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 24px 11px;color:var(--blue);font-size:14px}.currency-bar button,.strategy-nav button{min-height:34px;padding:6px 10px;font-size:14px}.strategy-nav{padding-bottom:18px}.strategy-nav .seg{background:#111923;border:1px solid var(--line);border-radius:11px;padding:8px}.op-row{display:grid;grid-template-columns:minmax(82px,1fr) minmax(76px,1fr) 1.7fr;gap:10px;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}.op-row time,.op-row span{color:var(--muted)}.op-next{background:#18302d;border-radius:8px}.op-next strong{color:var(--mint)}.status-line{padding:14px 0 3px;color:var(--warn)}.account-table select,.account-table .acct-text{width:118px}.account-table .rank-field{width:65px}.account-table td:last-child{position:sticky;right:0;background:var(--panel)}.account-table input[type=checkbox]{vertical-align:middle}.donut-widget{position:relative;width:177px;aspect-ratio:1}.donut-svg{width:100%;height:100%;transform:rotate(-90deg)}.donut-slice{cursor:pointer}.donut-slice:hover,.donut-slice:focus{stroke-width:29;outline:none}.donut-label{position:absolute;inset:25%;display:grid;place-content:center;justify-items:center;pointer-events:none;color:var(--muted);font-size:14px}.donut-label strong{font-size:26px;color:#f0f5fb}.donut-tip{position:absolute;z-index:2;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:7px;padding:6px 8px;background:#293746;font-size:13px;font-weight:650;pointer-events:none}.f-value{color:var(--blue)}@media(max-width:600px){.currency-bar{padding-inline:14px}.currency-bar small{font-size:12px}}@media(max-width:480px){.donut-widget{width:110px}.donut-label strong{font-size:18px}.donut-label span{font-size:11px}.donut-tip{font-size:11px}.op-row{font-size:13px;gap:6px}.currency-bar{flex-wrap:wrap}}
 .rank-arrows{display:inline-flex;align-items:center;gap:5px}.rank-arrows b{min-width:1.4em;text-align:center}.rank-arrows button{padding:5px 8px;min-height:36px;min-width:33px}.rank-arrows button:disabled{opacity:.35;cursor:default;filter:none}.review-month-controls,.review-month-controls form{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.review-month-controls input{width:10em}.review-month-controls+.error:empty{display:none}.alloc{grid-template-columns:190px minmax(225px,390px)}.alloc-legend .table-wrap{width:100%;display:block}.alloc-table th:not(:first-child),.alloc-table td:not(:first-child){text-align:right}.alloc-table th,.alloc-table td{padding-block:7px}.order-table .price-match td{background:#18302d}.order-table .price-match td:first-child{box-shadow:inset 3px 0 #82e8ca;padding-left:12px}.migration-steps{color:var(--muted);line-height:1.7;padding-left:1.5em}.migration-steps strong{color:#e9eef5}@media(max-width:520px){.alloc{grid-template-columns:1fr;gap:10px}.donut-widget{justify-self:center}.alloc-legend .alloc-table td,.alloc-legend .alloc-table th{font-size:13px}.donut-tip{max-width:90vw}.review-month-controls{align-items:start}}
@@ -79,7 +79,7 @@ th,td{font-size:13px;padding:7px 8px}.sub,.hint{font-size:12px}nav button,.curre
 <p id="loginNote" class="sub">자동 로그인은 본인 기기에서만 켜세요. 웹앱 전용 조회 키만 사용하세요. 증권사 비밀번호는 입력하지 마세요. 앱키는 로그인 후 계좌설정 수정 화면에서만 입력해요.</p>
 
 
-<div class="toolbar" id="viewFilters"><label id="marketFilter">시장 <select id="market"><option value="">전체</option><option>미국</option><option>한국</option></select></label><div id="ownerFilter" class="seg" role="group" aria-label="명의"></div></div>
+<div class="toolbar" id="viewFilters"><label id="marketFilter">시장 <select id="market"><option value="">전체</option><option>미국</option><option>한국</option></select></label><label id="strategyFilter">전략 <select id="accountStrategy"><option value="">전체</option></select></label><label id="accountOwnerFilter">명의 <select id="accountOwner"><option value="">전체</option><option>신정</option><option>동규</option><option value="__unset__">미설정</option></select></label><span id="accountFilterCount" class="sub" role="status"></span><div id="ownerFilter" class="seg" role="group" aria-label="명의"></div></div>
 <p id="status" role="status">미연결</p><section id="accountPanel" class="panel" hidden><div class="badge api">API 조회</div>
 <div class="row"><div><h2>계좌 설정</h2><p class="sub" id="editIntro"></p></div><button id="editAccount" type="button" class="primary" disabled>수정</button></div>
 <div class="scope-alert" role="note"><strong>계좌설정·앱키</strong><small>허용 여부와 순위는 웹앱에만 저장돼요. 앱키·시크릿키를 입력하면 서버 설정 파일에 적용돼요.</small></div><div class="account-table-wrap"><table class="account-compact"><thead><tr id="headers"></tr></thead><tbody id="rows"></tbody></table></div>
@@ -412,6 +412,8 @@ by('autoStatus').addEventListener('click',async()=>{
 by('refresh').addEventListener('click',()=>{void refreshFxRate();if(page==='accounts'&&drafts){by('editStatus').textContent='저장하거나 취소한 뒤 새로고침해 주세요.';return;}if(page==='review')return refreshReview();return page==='accounts'?refresh():loadView(true);});
 by('disconnect').addEventListener('click',disconnect);
 by('market').addEventListener('change',draw);
+by('accountStrategy').addEventListener('change',()=>{strategyFilterValue=by('accountStrategy').value;draw();});
+by('accountOwner').addEventListener('change',draw);
 
 const navItems={status:'투자현황',orders:'주문관리',settings:'전략설정',accounts:'계좌설정',server:'스케줄러'};
 const strategyItems={home:'현황',history:'투자 이력',weights:'비중'};
@@ -846,7 +848,7 @@ function renderView(){
  if(isStrategy){const a=create('a','이전 대시보드 (저장본)','source-link');a.href='../';by('subnav').append(a);}
  by('eyebrow').textContent=({home:'운영 개요',history:'장기 기록',rebalance:'전략 설정',orderSettings:'전략 설정',weights:'포트폴리오 설정',params:'전략 설정',review:'월초 성과 비교',ledger:'전략 운영',orders:'미국 전략 운영',accounts:'운영 설정',server:'운영 상태'})[page];
  by('heading').textContent=meta[0];by('intro').textContent=meta[1];by('accountPanel').hidden=page!=='accounts';
- by('marketFilter').hidden=page!=='accounts';by('ownerFilter').hidden=!meta[2]||page==='home';
+ by('marketFilter').hidden=page!=='accounts';by('strategyFilter').hidden=page!=='accounts';by('accountOwnerFilter').hidden=page!=='accounts';by('accountFilterCount').hidden=page!=='accounts';by('ownerFilter').hidden=!meta[2]||page==='home';
  by('viewFilters').hidden=!(meta[2]||page==='accounts')||page==='home';
  if(meta[2])buttons('ownerFilter',{'신정':'신정','동규':'동규'},owner,k=>{owner=k;renderView();});
  drawAuto();
@@ -955,6 +957,40 @@ const labels=Object.fromEntries([...columns,['credential_expiry','앱키 만료�
 const booleans=new Set(['active','intraday_extra_orders','taxable','buy_allowed','sell_allowed']);
 const permitted=['alias','owner','income_owner','strategy_id',...booleans,'buy_rank','sell_rank','credential_expiry'];
 let accountMeta=null, drafts=null, adds=[], writeBusy=false, editKeyLoading=false, editKeyRestored=false;const credentialDrafts=new Map();
+// Accounts shown in edit mode, frozen from the filter when editing opens.
+// drafts always holds every account, so accounts outside the filter keep
+// their values and are never sent as changes unless something changed them.
+let editScope=null, strategyFilterValue='', strategyOptionsKey=null;
+function matchesAccountFilter(item){
+ const market=by('market').value;
+ if(market&&marketName(item.market)!==market)return false;
+ const strategy=String(item.strategy_id??'').trim(), picked=by('accountStrategy').value;
+ if(picked==='__unset__'?strategy:picked.startsWith('=')&&strategy!==picked.slice(1))return false;
+ const owner=by('accountOwner').value;
+ if(owner==='__unset__'?item.owner:owner&&item.owner!==owner)return false;
+ return true;
+}
+function refreshStrategyOptions(){
+ const values=[...new Set(accounts.map(a=>String(a.strategy_id??'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
+ const hasUnset=accounts.some(a=>!String(a.strategy_id??'').trim());
+ const key=JSON.stringify([values,hasUnset]);
+ if(key===strategyOptionsKey)return;
+ strategyOptionsKey=key;
+ const sel=by('accountStrategy');
+ sel.replaceChildren();
+ const all=create('option','전체');all.value='';sel.append(all);
+ for(const v of values){const o=create('option',v);o.value='='+v;sel.append(o);}
+ if(hasUnset){const o=create('option','미설정');o.value='__unset__';sel.append(o);}
+ if([...sel.options].some(o=>o.value===strategyFilterValue))sel.value=strategyFilterValue;
+ else{sel.value='';if(accounts.length)strategyFilterValue='';}
+}
+function hiddenChangedAccounts(){
+ if(!drafts||!editScope)return [];
+ return drafts.filter(item=>!editScope.has(item)&&item.editable&&item.id&&permitted.some(k=>{
+  const old=accounts.find(a=>a.id===item.id);
+  return old&&(old[k]??null)!==(item[k]??null);
+ }));
+}
 function serverError(code){
  return ({revision_conflict:'다른 화면이나 시트에서 값이 바뀌었어요. 새로고침 후 다시 수정해 주세요.',duplicate_alias:'같은 시장에 중복 별칭이 있어요.',duplicate_account:'같은 증권사·시장·접두어가 이미 있어요.',set_owner_and_rank:'매수·매도를 허용한 계좌는 소유자와 순위가 필요해요.',rank_without_permission:'허용하지 않은 계좌에는 순위를 둘 수 없어요.',ranks_must_be_contiguous:'같은 소유자·시장의 순위를 1번부터 빠짐없이 정해 주세요.',write_key_required:'조회 키가 아닌 계좌설정 전용 편집 키를 입력해 주세요.',text_invalid:'항목명이나 길이를 확인해 주세요.',invalid_new_account:'증권사·시장·접두어 형식을 확인해 주세요.',expiry_invalid:'정확한 만료일을 입력해 주세요.'})[code]??'서버 설정을 저장하지 못했어요.';
 }
@@ -1044,7 +1080,7 @@ function renderRoutingExceptions(){
  if(routingNote)p.append(create('p',routingNote,'hint'));
 }
 
-function resetEditor(){drafts=null;adds=[];credentialDrafts.clear();editKeyLoading=false;editKeyRestored=false;by('writeKey').value='';clearAccountErrors();}
+function resetEditor(){drafts=null;editScope=null;adds=[];credentialDrafts.clear();editKeyLoading=false;editKeyRestored=false;by('writeKey').value='';clearAccountErrors();}
 function groupRank(row,side){
  return (drafts??[]).filter(a=>a.editable&&a.owner===row.owner&&marketName(a.market)===marketName(row.market)&&a[side+'_allowed']===true).sort((a,b)=>(a[side+'_rank']??999)-(b[side+'_rank']??999));
 }
@@ -1142,10 +1178,13 @@ function appendField(container, item, k, editing){
   const rows=groupRank(item,side),j=rows.indexOf(item);spin.append(create('b',j+1));
   for(const [step,symbol,name] of [[-1,'↑','위로'],[1,'↓','아래로']]){
    const b=create('button',symbol);b.type='button';b.setAttribute('aria-label',item.alias+' '+labels[k]+' '+name);
-   b.disabled=j+step<0||j+step>=rows.length;
+   const partner=rows[j+step],partnerHidden=!!(editScope&&partner&&!editScope.has(partner));
+   b.disabled=!partner||partnerHidden;
+   if(partnerHidden)b.title='필터 밖 계좌와 순서를 바꿀 때는 필터를 풀어 주세요.';
    b.addEventListener('click',()=>{[rows[j],rows[j+step]]=[rows[j+step],rows[j]];renumber(rows,side);draw();});spin.append(b);
   }
-  line.append(spin,create('small',item.owner+' · '+marketName(item.market)+(rows.length===1?' · 대상 1개':' 내 순위'),'rank-note'));container.append(line);return;
+  const groupHidden=!!(editScope&&rows.some(r=>!editScope.has(r)));
+  line.append(spin,create('small',item.owner+' · '+marketName(item.market)+(rows.length===1?' · 대상 1개':' 내 순위'+(groupHidden?' (필터 밖 포함)':'')),'rank-note'));container.append(line);return;
  }
  let input;
  if(booleans.has(k)||k==='owner'||k==='income_owner'){
@@ -1221,16 +1260,27 @@ function appendField(container, item, k, editing){
  input.setAttribute('aria-label',item.alias+' '+labels[k]);line.append(input);container.append(line);
 }
 function draw(){
+ refreshStrategyOptions();
  by('rows').replaceChildren();
  const edit=!!drafts,src=drafts??accounts;
  by('editAccount').hidden=edit;by('editAccount').disabled=accountMeta?.mode!=='read_write';
  by('editorControls').hidden=!edit;by('editIntro').textContent=accountMeta?.mode==='read_write'?'수정값은 웹앱 서버에 저장돼요. 앱키·시크릿키를 입력하면 서버 설정 파일에 적용돼요.':'현재 조회 연결만 확인됐어요. 설정 저장 API 연결 전이에요.';
+ for(const id of ['market','accountStrategy','accountOwner'])by(id).disabled=edit;
+ let shown=0;
  for(const item of src){
-  if(by('market').value&&marketName(item.market)!==by('market').value)continue;
+  if(edit&&editScope?!editScope.has(item):!matchesAccountFilter(item))continue;
+  shown++;
   const row=create('tr');row.dataset.accountId=String(src.indexOf(item));
   for(const [group,fields] of groups){const td=create('td');td.dataset.group=group;for(const k of fields)appendField(td,item,k,edit);row.append(td);}
   by('rows').append(row);
  }
+ if(src.length&&!shown){
+  const row=create('tr'),td=create('td',edit?'필터에 맞는 계좌가 없어요. 취소하고 필터를 바꿔 주세요.':'필터에 맞는 계좌가 없어요. 필터를 바꿔 보세요.');
+  td.colSpan=groups.length;row.append(td);by('rows').append(row);
+ }
+ by('accountFilterCount').textContent=!src.length?'':edit
+  ?'수정 대상 '+shown+'개 / 전체 '+src.length+'개'+(shown<src.length?' · 필터 밖 계좌는 바뀌지 않아요':'')
+  :'표시 '+shown+'개 / 전체 '+src.length+'개';
  drawAddAndAudit();renderRoutingExceptions();
 }
 function drawAddAndAudit(){
@@ -1312,7 +1362,9 @@ function validateAccountDraft(rows,added,original){
 function focusAccountError(problem){
  const locate=()=>by('accountPanel').querySelector('[data-account-id="'+problem.key+'"] [data-field="'+problem.field+'"]');
  let target=locate();
- if(!target&&by('market').value){by('market').value='';draw();target=locate();}
+ if(!target&&drafts&&editScope&&/^\d+$/.test(problem.key)&&drafts[Number(problem.key)]){
+  editScope.add(drafts[Number(problem.key)]);draw();target=locate();
+ }
  if(!target)return;
  target.dataset.invalid='true';
  const control=target.querySelector('input:not([tabindex="-1"]),select,button:not(:disabled)')??target;
@@ -1333,7 +1385,12 @@ async function saveEdits(){
  const pending=adds.map(x=>({...x,alias:x.alias.trim(),key_prefix:x.key_prefix.trim()}));
  const issues=validateAccountDraft(drafts,pending,accounts);
  if(issues.length){showAccountErrors(issues);return;}
- for(const item of drafts)if(item.editable)item.credential_expiry=normalizeExpiry(item.credential_expiry);
+ const changedHidden=hiddenChangedAccounts();
+ if(changedHidden.length){
+  by('editStatus').textContent='필터 밖 계좌('+changedHidden.map(a=>a.alias).join(', ')+')의 값이 함께 바뀌어 저장을 멈췄어요. 취소하고 필터를 풀어 다시 수정해 주세요.';
+  return;
+ }
+ for(const item of drafts)if(item.editable&&(!editScope||editScope.has(item)))item.credential_expiry=normalizeExpiry(item.credential_expiry);
  const changes=drafts.flatMap(item=>{
   if(!item.editable||!item.id)return [];
   const old=accounts.find(a=>a.id===item.id),fields={};
@@ -1384,7 +1441,15 @@ async function saveEdits(){
  }catch(e){by('editStatus').textContent=e.message||'저장 실패. 입력은 그대로 남겨뒀어요.';}
  finally{writeBusy=false;by('saveAccount').disabled=editKeyLoading;}
 }
-by('editAccount').addEventListener('click',()=>{if(accountMeta?.mode!=='read_write')return;drafts=accounts.map(r=>({...r}));by('editStatus').textContent='수정 중';draw();void restoreEditKey();});
+by('editAccount').addEventListener('click',()=>{
+ if(accountMeta?.mode!=='read_write')return;
+ drafts=accounts.map(r=>({...r}));
+ editScope=new Set(drafts.filter(matchesAccountFilter));
+ by('editStatus').textContent=editScope.size<drafts.length
+  ?'수정 중 · 필터에 맞는 '+editScope.size+'개만 보여요. 필터 밖 계좌는 바뀌지 않아요.'
+  :'수정 중';
+ draw();void restoreEditKey();
+});
 by('cancelAccount').addEventListener('click',()=>{resetEditor();by('editStatus').textContent='';draw();});
 by('addAccount').addEventListener('click',()=>{adds.push({alias:'',owner:'신정',broker:'키움',market:'미국장',key_prefix:''});draw();});
 by('saveAccount').addEventListener('click',saveEdits);
