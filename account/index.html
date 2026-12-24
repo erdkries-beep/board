@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Board account release: 2026-12-24, FX and read-only ledger API -->
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-OjYSG9Y/CzFwOK9z4Ew6DgTcPdHpbTb80nlz+oxE1Fg='; style-src 'sha256-wuuHXeoThp9QtcNLBefmlaNNaMI+eb7fLk/NFr68NeM='"><style>:root{font-family:system-ui,"Malgun Gothic",sans-serif;color:#e9eef5;background:#0b0f15;--bg:#0b0f15;--panel:#131922;--line:#273140;--muted:#aab7c7;--mint:#82e8ca;--blue:#91b8ff;--warn:#f3cb87}*{box-sizing:border-box}body{margin:0}header{background:#10151d;border-bottom:1px solid var(--line)}.head,nav,main,footer{max-width:1150px;margin:auto;padding-inline:24px}.head{height:75px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand i{background:#214237;color:var(--mint);border-radius:12px;padding:7px 11px;font-style:normal;font-size:21px}.brand strong{display:block;font-size:18px}.brand small,small,.muted{color:var(--muted);font-size:14px}nav{display:flex;gap:4px;overflow:auto;scrollbar-width:thin}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);white-space:nowrap;padding:12px 14px}nav button.active{border-bottom-color:var(--mint);color:var(--mint)}main{padding-top:30px;min-height:70vh}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:-.055em;margin:6px 0 8px}h2{font-size:1.15rem}h3{font-size:1rem}.eyebrow{font-size:14px;color:var(--mint);font-weight:700;letter-spacing:.035em}.intro{color:var(--muted);line-height:1.6;margin-bottom:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stack{display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.notice{background:#211c16;border-color:#50402b}.notice p{margin-top:7px}.sub{color:var(--muted);line-height:1.55;font-size:14px}.tag{display:inline-flex;align-items:center;border-radius:7px;border:1px solid #3b4b58;background:#192431;color:#bed2ee;padding:4px 9px;font-size:13px;white-space:nowrap}.demo{color:var(--warn);border-color:#4c3b25;background:#282015}.good{color:var(--mint)}.warn{color:var(--warn)}.metric{display:block;font-size:clamp(1.55rem,3vw,2.2rem);font-weight:720;letter-spacing:-.045em;margin:8px 0}.num,td,input{font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{border:1px solid #3a4858;border-radius:9px;padding:9px 12px;background:#1b2735;color:#ecf1f8;cursor:pointer;font-weight:650;min-height:42px}button:hover{filter:brightness(1.2)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.primary{background:var(--mint);border-color:var(--mint);color:#0a251e}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 8px;white-space:nowrap;font-size:14px}th{color:var(--muted);font-weight:600}td input{width:82px}.bar{height:6px;background:#253243;border-radius:10px;margin:11px 0}.bar span{display:block;height:100%;border-radius:10px;background:var(--mint)}.facts{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}.tag.off{color:#aab7c7;background:none}.rule{border-top:1px solid var(--line);margin:12px 0;padding-top:12px}.field{display:grid;gap:6px;color:#c8d3e0;font-size:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}input:not([type=checkbox]),select{border:1px solid #42516a;background:#0e141c;color:#f0f4f9;border-radius:8px;padding:9px;min-height:40px;max-width:100%;min-width:0}input[type=checkbox]{accent-color:#70d9bb;width:17px;height:17px}.checks{display:flex;flex-wrap:wrap;gap:9px 15px;margin:12px 0}.checks label{display:flex;align-items:center;gap:5px;font-size:14px}fieldset{border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0}legend{color:var(--muted);padding:0 6px}footer{color:var(--muted);font-size:13px;padding-block:24px}dialog{background:var(--panel);color:#e9eef5;border:1px solid #47576b;border-radius:16px;width:min(620px,calc(100% - 24px));max-height:88vh;padding:19px;overflow:auto}dialog::backdrop{background:#03080dcc}.error{color:#ffadab;min-height:18px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#toast:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#183e31;color:#cffbe9;border:1px solid #38745f;border-radius:12px;padding:11px 13px;max-width:90vw;width:max-content;z-index:4}.flow{display:grid;gap:7px;margin:8px 0;color:var(--muted)}.chart{display:flex;gap:8px;height:78px;align-items:end;margin-top:10px}.chart i{width:14%;background:#43736f;border-radius:4px 4px 0 0}.chart i:last-child{background:var(--mint)}@media(max-width:600px){.head,nav,main,footer{padding-inline:14px}.head{height:66px}.brand small{display:none}nav button{padding-inline:11px}main{padding-top:20px}.panel{padding:13px}.formgrid{gap:8px}.tag{font-size:12px}th,td{padding:8px 6px}.strategy-table .wide{display:none}.strategy-table input{width:65px}}
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-8UvzMILS6dtnGBNA9EzpbTTMdrKLAXro/yWVhnCtvoE='; style-src 'sha256-wuuHXeoThp9QtcNLBefmlaNNaMI+eb7fLk/NFr68NeM='"><style>:root{font-family:system-ui,"Malgun Gothic",sans-serif;color:#e9eef5;background:#0b0f15;--bg:#0b0f15;--panel:#131922;--line:#273140;--muted:#aab7c7;--mint:#82e8ca;--blue:#91b8ff;--warn:#f3cb87}*{box-sizing:border-box}body{margin:0}header{background:#10151d;border-bottom:1px solid var(--line)}.head,nav,main,footer{max-width:1150px;margin:auto;padding-inline:24px}.head{height:75px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand i{background:#214237;color:var(--mint);border-radius:12px;padding:7px 11px;font-style:normal;font-size:21px}.brand strong{display:block;font-size:18px}.brand small,small,.muted{color:var(--muted);font-size:14px}nav{display:flex;gap:4px;overflow:auto;scrollbar-width:thin}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);white-space:nowrap;padding:12px 14px}nav button.active{border-bottom-color:var(--mint);color:var(--mint)}main{padding-top:30px;min-height:70vh}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:-.055em;margin:6px 0 8px}h2{font-size:1.15rem}h3{font-size:1rem}.eyebrow{font-size:14px;color:var(--mint);font-weight:700;letter-spacing:.035em}.intro{color:var(--muted);line-height:1.6;margin-bottom:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stack{display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.notice{background:#211c16;border-color:#50402b}.notice p{margin-top:7px}.sub{color:var(--muted);line-height:1.55;font-size:14px}.tag{display:inline-flex;align-items:center;border-radius:7px;border:1px solid #3b4b58;background:#192431;color:#bed2ee;padding:4px 9px;font-size:13px;white-space:nowrap}.demo{color:var(--warn);border-color:#4c3b25;background:#282015}.good{color:var(--mint)}.warn{color:var(--warn)}.metric{display:block;font-size:clamp(1.55rem,3vw,2.2rem);font-weight:720;letter-spacing:-.045em;margin:8px 0}.num,td,input{font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{border:1px solid #3a4858;border-radius:9px;padding:9px 12px;background:#1b2735;color:#ecf1f8;cursor:pointer;font-weight:650;min-height:42px}button:hover{filter:brightness(1.2)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.primary{background:var(--mint);border-color:var(--mint);color:#0a251e}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 8px;white-space:nowrap;font-size:14px}th{color:var(--muted);font-weight:600}td input{width:82px}.bar{height:6px;background:#253243;border-radius:10px;margin:11px 0}.bar span{display:block;height:100%;border-radius:10px;background:var(--mint)}.facts{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}.tag.off{color:#aab7c7;background:none}.rule{border-top:1px solid var(--line);margin:12px 0;padding-top:12px}.field{display:grid;gap:6px;color:#c8d3e0;font-size:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}input:not([type=checkbox]),select{border:1px solid #42516a;background:#0e141c;color:#f0f4f9;border-radius:8px;padding:9px;min-height:40px;max-width:100%;min-width:0}input[type=checkbox]{accent-color:#70d9bb;width:17px;height:17px}.checks{display:flex;flex-wrap:wrap;gap:9px 15px;margin:12px 0}.checks label{display:flex;align-items:center;gap:5px;font-size:14px}fieldset{border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0}legend{color:var(--muted);padding:0 6px}footer{color:var(--muted);font-size:13px;padding-block:24px}dialog{background:var(--panel);color:#e9eef5;border:1px solid #47576b;border-radius:16px;width:min(620px,calc(100% - 24px));max-height:88vh;padding:19px;overflow:auto}dialog::backdrop{background:#03080dcc}.error{color:#ffadab;min-height:18px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#toast:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#183e31;color:#cffbe9;border:1px solid #38745f;border-radius:12px;padding:11px 13px;max-width:90vw;width:max-content;z-index:4}.flow{display:grid;gap:7px;margin:8px 0;color:var(--muted)}.chart{display:flex;gap:8px;height:78px;align-items:end;margin-top:10px}.chart i{width:14%;background:#43736f;border-radius:4px 4px 0 0}.chart i:last-child{background:var(--mint)}@media(max-width:600px){.head,nav,main,footer{padding-inline:14px}.head{height:66px}.brand small{display:none}nav button{padding-inline:11px}main{padding-top:20px}.panel{padding:13px}.formgrid{gap:8px}.tag{font-size:12px}th,td{padding:8px 6px}.strategy-table .wide{display:none}.strategy-table input{width:65px}}
 .weight-pair{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px}.weight-current,.weight-target,.weight-input{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.weight-current{color:var(--muted)}.weight-current strong{color:#dbe4f2}.weight-target{color:#e9eef5}.strategy-table .weight-input input{width:72px}.alloc{display:grid;grid-template-columns:190px minmax(150px,310px);gap:36px;align-items:center;justify-content:start;margin:18px 0}.donut{width:177px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}.donut>div{width:72%;aspect-ratio:1;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:14px}.donut strong{color:#e9eef5;font-size:26px}.alloc-legend{display:grid;gap:8px;color:var(--muted);font-size:14px}.alloc-legend div{display:flex;justify-content:space-between;gap:12px}.alloc-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}.alloc-legend b{color:#e9eef5}.spark{width:100%;height:114px;margin:14px 0 6px}.period-pick[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}@media(max-width:480px){.weight-pair{flex-direction:column;align-items:flex-start;gap:4px}.strategy-table .weight-input input{width:62px}.alloc{grid-template-columns:115px 1fr;gap:15px}.donut{width:110px}.donut strong{font-size:20px}.alloc-legend{font-size:13px;gap:5px}}
 .currency-bar{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 24px 11px;color:var(--blue);font-size:14px}.currency-bar button,.strategy-nav button{min-height:34px;padding:6px 10px;font-size:14px}.strategy-nav{padding-bottom:18px}.strategy-nav .seg{background:#111923;border:1px solid var(--line);border-radius:11px;padding:8px}.op-row{display:grid;grid-template-columns:minmax(82px,1fr) minmax(76px,1fr) 1.7fr;gap:10px;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}.op-row time,.op-row span{color:var(--muted)}.op-next{background:#18302d;border-radius:8px}.op-next strong{color:var(--mint)}.status-line{padding:14px 0 3px;color:var(--warn)}.account-table select,.account-table .acct-text{width:118px}.account-table .rank-field{width:65px}.account-table td:last-child{position:sticky;right:0;background:var(--panel)}.account-table input[type=checkbox]{vertical-align:middle}.donut-widget{position:relative;width:177px;aspect-ratio:1}.donut-svg{width:100%;height:100%;transform:rotate(-90deg)}.donut-slice{cursor:pointer}.donut-slice:hover,.donut-slice:focus{stroke-width:29;outline:none}.donut-label{position:absolute;inset:25%;display:grid;place-content:center;justify-items:center;pointer-events:none;color:var(--muted);font-size:14px}.donut-label strong{font-size:26px;color:#f0f5fb}.donut-tip{position:absolute;z-index:2;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:7px;padding:6px 8px;background:#293746;font-size:13px;font-weight:650;pointer-events:none}.f-value{color:var(--blue)}@media(max-width:600px){.currency-bar{padding-inline:14px}.currency-bar small{font-size:12px}}@media(max-width:480px){.donut-widget{width:110px}.donut-label strong{font-size:18px}.donut-label span{font-size:11px}.donut-tip{font-size:11px}.op-row{font-size:13px;gap:6px}.currency-bar{flex-wrap:wrap}}
 .rank-arrows{display:inline-flex;align-items:center;gap:5px}.rank-arrows b{min-width:1.4em;text-align:center}.rank-arrows button{padding:5px 8px;min-height:36px;min-width:33px}.rank-arrows button:disabled{opacity:.35;cursor:default;filter:none}.review-month-controls,.review-month-controls form{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.review-month-controls input{width:10em}.review-month-controls+.error:empty{display:none}.alloc{grid-template-columns:190px minmax(225px,390px)}.alloc-legend .table-wrap{width:100%;display:block}.alloc-table th:not(:first-child),.alloc-table td:not(:first-child){text-align:right}.alloc-table th,.alloc-table td{padding-block:7px}.order-table .price-match td{background:#18302d}.order-table .price-match td:first-child{box-shadow:inset 3px 0 #82e8ca;padding-left:12px}.migration-steps{color:var(--muted);line-height:1.7;padding-left:1.5em}.migration-steps strong{color:#e9eef5}@media(max-width:520px){.alloc{grid-template-columns:1fr;gap:10px}.donut-widget{justify-self:center}.alloc-legend .alloc-table td,.alloc-legend .alloc-table th{font-size:13px}.donut-tip{max-width:90vw}.review-month-controls{align-items:start}}
@@ -62,7 +62,7 @@ th,td{font-size:13px;padding:7px 8px}.sub,.hint{font-size:12px}nav button,.curre
 @media(max-width:850px){.orders-two-column{grid-template-columns:1fr}}
 </style><title>투자관리</title></head>
 <body><header class="floating"><div class="header-layout"><div class="head"><div class="brand"><i aria-hidden="true">▦</i><div><strong>투자 관리</strong><small>포트폴리오 운영</small></div></div><span id="connectionBadge" class="tag">연결 전</span></div>
-<div class="currency-bar"><span><strong id="headerUnit">표시 통화 · 원본 USD</strong> <small id="fxQuote">· USD/KRW — (미연결)</small></span><div class="seg"><button id="autoStatus" type="button" aria-pressed="false" disabled>자동 로그인 꺼짐</button><button id="theme" type="button" aria-label="컬러 모드 전환">어둡게</button></div></div>
+<div class="currency-bar"><span><strong id="headerUnit">잔고 표시</strong> <small id="fxQuote" aria-live="polite">· USD/KRW —</small></span><div class="seg" role="group" aria-label="계좌잔고 표시 통화"><button id="balanceUSD" type="button" aria-pressed="true">USD</button><button id="balanceKRW" type="button" aria-pressed="false">KRW</button><button id="autoStatus" type="button" aria-pressed="false" disabled>자동 로그인 꺼짐</button><button id="theme" type="button" aria-label="컬러 모드 전환">어둡게</button></div></div>
 <nav aria-label="주 메뉴" id="nav"></nav><div class="toolbar header-tools"><button id="refresh" type="button" disabled>새로고침</button><output id="stamp">마지막 조회 없음</output><button id="disconnect" type="button" disabled>연결 끊기</button></div></div></header>
 <main><nav id="subnav" class="strategy-nav seg" aria-label="전략 하위 메뉴" hidden></nav><div id="eyebrow" class="eyebrow">운영 개요</div><h1 id="heading">최종 포트폴리오</h1><p id="intro" class="intro">실사용 투자 화면이에요. 계좌설정 저장과 기존 주문 경로는 분리돼요.</p>
 <form id="connect" method="post" autocomplete="on">
@@ -220,22 +220,63 @@ function selectFxView(previous, incoming) {
 }
 
 function fxRateText(view) {
-  if (!validFxQuote(view)) return 'USD/KRW — (미연결)' + (view?.reason ? ' · ' + fxReasonText(view.reason) : '');
-  const rate = view.data.rate;
-  const sourceTime = new Date(view.as_of);
-  const when = sourceTime.toLocaleString('ko-KR',
-    { timeZone: 'Asia/Seoul', hour12: false });
-  return 'USD/KRW ' + rate.toLocaleString('ko-KR',
-    { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-    + ' · 기준 ' + when + ' KST · 표시용 시장환율'
-    + (view.stale === true ? ' · 지연/이전 값' + (view.stale_reason ? ' (' + fxReasonText(view.stale_reason) + ')' : '') : '');
+  if (!validFxQuote(view)) return 'USD/KRW —' + (view?.reason ? ' (' + fxReasonText(view.reason) + ')' : '');
+  return 'USD/KRW ' + view.data.rate.toLocaleString('ko-KR',
+    {minimumFractionDigits:2,maximumFractionDigits:2}) + (view.stale===true?' (지연)':'');
 }
 
 let fxRequest=null,fxTimer=null,fxView=null;
+const BALANCE_CURRENCY_KEY='board.account.balance.currency.v1';
+let balanceCurrency='USD';
+try{if(localStorage.getItem(BALANCE_CURRENCY_KEY)==='KRW')balanceCurrency='KRW';}catch{}
+function updateBalanceButtons(){
+ by('balanceUSD').setAttribute('aria-pressed',String(balanceCurrency==='USD'));
+ by('balanceKRW').setAttribute('aria-pressed',String(balanceCurrency==='KRW'));
+}
+function setBalanceCurrency(value){
+ if(value!=='USD'&&value!=='KRW')return;
+ balanceCurrency=value;
+ try{localStorage.setItem(BALANCE_CURRENCY_KEY,value)}catch{}
+ updateBalanceButtons();
+ if(page==='home'||page==='orders')renderView();
+ if(value==='KRW'&&!validFxQuote(fxView))void refreshFxRate();
+}
+by('balanceUSD').addEventListener('click',()=>setBalanceCurrency('USD'));
+by('balanceKRW').addEventListener('click',()=>setBalanceCurrency('KRW'));
+updateBalanceButtons();
+function refreshBalanceDisplay(){
+ if(balanceCurrency==='KRW'&&(page==='home'||page==='orders'))renderView();
+}
+function balanceAmount(raw){
+ if(typeof raw==='number')return Number.isFinite(raw)?raw:null;
+ if(typeof raw!=='string'||!raw.trim())return null;
+ const s=raw.trim().replace(/−/g,'-').replace(/^USD\s*/,'').replace(/\s*USD$/,'').replace('$','').trim();
+ if(!/^[+-]?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)$/.test(s))return null;
+ const n=Number(s.replace(/,/g,''));return Number.isFinite(n)?n:null;
+}
+function balanceMoney(raw,currency=balanceCurrency,quote=fxView){
+ const n=balanceAmount(raw);
+ if(n===null)return '—';
+ const amount=currency==='KRW'?(validFxQuote(quote)?n*quote.data.rate:null):n;
+ if(amount===null||!Number.isFinite(amount))return '—';
+ return new Intl.NumberFormat(currency==='KRW'?'ko-KR':'en-US',
+ {style:'currency',currency,minimumFractionDigits:currency==='KRW'?0:2,maximumFractionDigits:currency==='KRW'?0:2}).format(amount);
+}
+function balanceDisplayTable(t){
+ // Explicit USD balance columns only. Never mutate source or convert order prices.
+ let keys;
+ if(t.kind==='account_balances'&&t.source==='account_balance_snapshot')keys=['USD 예수금','USD 주문가능액'];
+ else if(t.title==='미국 보유종목 · 계좌 합산')keys=['평가액 (USD)'];
+ else if(t.title==='최종 포트폴리오 · USD')keys=['목표액','현재 평가액','조정 필요액'];
+ else return t;
+ const convert=t.columns.map(h=>keys.includes(h));
+ if(!convert.some(Boolean))return t;
+ return {...t,title:String(t.title??'계좌별 잔고').replace(' · USD',' · '+balanceCurrency),columns:t.columns.map((h,i)=>convert[i]?h.replace(/^USD | \(USD\)$/g,'')+' ('+balanceCurrency+')':h),rows:t.rows.map(row=>row.map((v,i)=>convert[i]?balanceMoney(v):v))};
+}
 function resetFxRate(){
  fxRequest?.abort();fxRequest=null;fxView=null;
  if(fxTimer!==null){clearInterval(fxTimer);fxTimer=null;}
- by('fxQuote').textContent='· USD/KRW — (미연결)';
+ by('fxQuote').textContent='· USD/KRW —';
 }
 async function refreshFxRate(){
  if(!current||!accountSeen||fxRequest||document.hidden)return;
@@ -246,10 +287,12 @@ async function refreshFxRate(){
   if(current!==connection||fxRequest!==request)return;
   fxView=selectFxView(fxView,view);
   by('fxQuote').textContent='· '+fxRateText(fxView);
+  refreshBalanceDisplay();
  }catch(e){
   if(current!==connection||fxRequest!==request)return;
   fxView=selectFxView(fxView,{available:false,reason:'lookup_failed'});
   by('fxQuote').textContent='· '+fxRateText(fxView);
+  refreshBalanceDisplay();
  }finally{clearTimeout(timeout);if(fxRequest===request)fxRequest=null;}
 }
 function startFxRate(){
@@ -527,7 +570,7 @@ function homeSummary(list){
   const values=t.rows.map(r=>numeric(r[2]));
   return [t.owner,values.length&&values.every(x=>x!==null)?values.reduce((a,b)=>a+b,0):null];
  }));
- const usd=v=>v===null||v===undefined?'—':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v);
+ const usd=v=>balanceMoney(v);
  const amounts=['신정','동규'].map(o=>sums.get(o));
  const combined=amounts.every(v=>typeof v==='number')?amounts.reduce((a,b)=>a+b,0):null;
  const grid=create('div',undefined,'grid');
@@ -539,7 +582,7 @@ function homeSummary(list){
  for(const name of ['신정','동규']){
   const card=create('article',undefined,'panel'),r=create('div',undefined,'row');
   r.append(create('h2',name),badge(sums.has(name)?'시트 조회':'미연결',sums.has(name)?'sheet':'pending'));
-  card.append(r,create('strong',usd(sums.get(name)),'metric'),create('p','보유주식 평가액 · USD','sub'));
+  card.append(r,create('strong',usd(sums.get(name)),'metric'),create('p','보유주식 평가액 · '+balanceCurrency,'sub'));
   const p=list.find(t=>t.owner===name&&t.columns.includes('현재 비중'));
   if(p){
    const weight=col=>{const ix=p.columns.indexOf(col);if(ix<0)return '—';const x=p.rows.map(r=>numeric(r[ix])).filter(v=>v!==null);return x.length?fmt(x.reduce((a,b)=>a+b,0))+'%':'—';};
@@ -644,7 +687,7 @@ function renderOrdersViewV2(list,v2){
    const p=panel(def.title,t?'조회':'미연결');if(container)container.append(p);
    if(!t){p.append(create('p','이 자료의 조회 원본이 아직 연결되지 않았어요.','hint'));return;}
    if(t.as_of)p.append(create('p','기준 시각 · '+t.as_of,'hint'));
-   if(t.rows.length)renderTable(p,t);else p.append(create('p','조회된 자료 없음','hint'));
+   if(t.rows.length)renderTable(p,kind==='account_balances'?balanceDisplayTable(t):t);else p.append(create('p','조회된 자료 없음','hint'));
  };
  draw('account_balances',grid);
  const review=v2.runtime?.review;
@@ -808,7 +851,7 @@ function renderView(){
  by('status').textContent='';
  const syncFormat=d=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'short',timeStyle:'short'}).format(d)+' KST';
  const observed=new Date((page==='params'||page==='ledger')?(queryView?.as_of??NaN):(sheetView?.observed_at??NaN));
- by('stamp').textContent=lastSync?'마지막 동기화 '+syncFormat(lastSync)+(Number.isFinite(observed.valueOf())?' · 원천 '+syncFormat(observed):'')+(sheetError?' · 저장된 조회 결과':''):'마지막 동기화 없음';
+ by('stamp').textContent=lastSync?(Number.isFinite(observed.valueOf())?'자료 기준 '+syncFormat(observed):'조회 '+syncFormat(lastSync))+(sheetError?' · 이전 자료':''):'조회 없음';
  if(page==='server'){
   panel('계좌설정 API',accountSeen?'API 연결됨':'미연결',accountSeen?'인증된 읽기 요청 성공. 편집이나 발주는 하지 않아요.':'계좌설정 API에 연결해 주세요.');
   panel('시트 읽기',verifiedSheets?'시트 조회':'미연결',verifiedSheets?'인증된 시트 조회가 성공했어요.':'시트 조회 경로가 연결되면 조회 시각이 표시돼요.');renderScheduler();return;
@@ -827,7 +870,7 @@ function renderView(){
  if(page==='history')historyDatePanel(list);
  if(page==='home'){homeTimeline();homeSummary(sheetView.tables);homeOwnerPicker();}
  if(page==='weights'){const alloc=list.find(t=>t.columns.includes('현재 비중'));if(alloc)drawAllocation(alloc);}
- if(page==='orders'){if(!renderOrdersViewV2(list,sheetView.order_view_v2))renderOrdersView(list);}else list.forEach(t=>{const p=panel(t.title,'시트 조회');if(page==='history'){const sliced=historySlice(t);historyGraph(p,sliced);historyDrawdownGraph(p,t);renderTable(p,sliced);}else if(page==='rebalance')renderRebalanceRankTable(p,t);else renderTable(p,page==='weights'?rebalanceDisplayTable(t):t);});
+ if(page==='orders'){if(!renderOrdersViewV2(list,sheetView.order_view_v2))renderOrdersView(list);}else list.forEach(t=>{const shown=page==='home'?balanceDisplayTable(t):t;const p=panel(shown.title,'시트 조회');if(page==='history'){const sliced=historySlice(t);historyGraph(p,sliced);historyDrawdownGraph(p,t);renderTable(p,sliced);}else if(page==='rebalance')renderRebalanceRankTable(p,t);else renderTable(p,page==='weights'?rebalanceDisplayTable(t):shown);});
  if(!list.length&&page!=='orders')panel(meta[0],'미연결','선택한 명의에서 표시할 시트 자료를 확인하지 못했어요.');
  if(sheetView.references.length){
   const p=panel('원본 시트','시트 조회','Google 계정에 접근 권한이 있어야 열 수 있어요.');
