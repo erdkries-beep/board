@@ -70,7 +70,7 @@ th,td{font-size:13px;padding:7px 8px}.sub,.hint{font-size:12px}nav button,.curre
 <body><header class="floating"><div class="header-layout"><div class="head"><div class="brand"><i aria-hidden="true">▦</i><div><strong>투자 관리</strong><small>포트폴리오 운영</small></div></div><span id="connectionBadge" class="tag">연결 전</span></div>
 <div class="currency-bar"><span><strong id="headerUnit">잔고 표시</strong> <small id="fxQuote" aria-live="polite">· USD/KRW —</small></span><div class="seg" role="group" aria-label="계좌잔고 표시 통화"><button id="balanceUSD" type="button" aria-pressed="true">USD</button><button id="balanceKRW" type="button" aria-pressed="false">KRW</button><button id="autoStatus" type="button" aria-pressed="false" disabled>자동 로그인 꺼짐</button><button id="theme" type="button" aria-label="컬러 모드 전환">어둡게</button></div></div>
 <nav aria-label="주 메뉴" id="nav"></nav><div class="toolbar header-tools"><button id="refresh" type="button" disabled>새로고침</button><output id="stamp">마지막 조회 없음</output><button id="disconnect" type="button" disabled>연결 끊기</button></div></div></header>
-<main><nav id="subnav" class="strategy-nav seg" aria-label="전략 하위 메뉴" hidden></nav><div id="eyebrow" class="eyebrow">운영 개요</div><h1 id="heading">최종 포트폴리오</h1><p id="intro" class="intro">실사용 투자 화면이에요. 계좌설정 저장과 기존 주문 경로는 분리돼요.</p>
+<main><nav id="subnav" class="strategy-nav seg" aria-label="전략 하위 메뉴" hidden></nav><div id="eyebrow" class="eyebrow">운영 개요</div><h1 id="heading">최종 포트폴리오</h1><p id="intro" class="intro">실사용 투자 화면이에요. 계좌설정은 서버에 저장돼요.</p>
 <form id="connect" method="post" autocomplete="on">
 <label>ID · 조회 API 주소<input id="endpoint" name="account-view-endpoint" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="https://api.example.com/v1/account-settings"></label>
 <label>PW · 웹앱 전용 조회 키<input id="token" name="account-view-query-key" type="password" autocomplete="off" required></label>
@@ -82,10 +82,10 @@ th,td{font-size:13px;padding:7px 8px}.sub,.hint{font-size:12px}nav button,.curre
 <div class="toolbar" id="viewFilters"><label id="marketFilter">시장 <select id="market"><option value="">전체</option><option>미국</option><option>한국</option></select></label><label id="strategyFilter">전략 <select id="accountStrategy"><option value="">전체</option></select></label><label id="accountOwnerFilter">명의 <select id="accountOwner"><option value="">전체</option><option>신정</option><option>동규</option><option value="__unset__">미설정</option></select></label><span id="accountFilterCount" class="sub" role="status"></span><div id="ownerFilter" class="seg" role="group" aria-label="명의"></div></div>
 <p id="status" role="status">미연결</p><section id="accountPanel" class="panel" hidden><div class="badge api">API 조회</div>
 <div class="row"><div><h2>계좌 설정</h2><p class="sub" id="editIntro"></p></div><button id="editAccount" type="button" class="primary" disabled>수정</button></div>
-<div class="scope-alert" role="note"><strong>계좌설정·앱키</strong><small>허용 여부와 순위는 웹앱에만 저장돼요. 앱키·시크릿키를 입력하면 서버 설정 파일에 적용돼요.</small></div><div class="account-table-wrap"><table class="account-compact"><thead><tr id="headers"></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="scope-alert" role="note"><strong>계좌설정·앱키</strong><small>허용 여부와 순위는 서버에 저장돼요. 미국장 매수순위는 다음 주문부터 적용돼요. 앱키·시크릿키를 입력하면 서버 설정 파일에 적용돼요.</small></div><div class="account-table-wrap"><table class="account-compact"><thead><tr id="headers"></tr></thead><tbody id="rows"></tbody></table></div>
 <div id="addQueue"></div>
 <div id="editorControls" class="stack rule" hidden><button id="addAccount" type="button">계좌 추가</button><label class="field write-key">계좌설정 전용 편집 키<input id="writeKey" type="password" autocomplete="off" placeholder="조회 키와 다른 편집 키"></label>
-<div class="row write-key-options"><label><input id="rememberWrite" type="checkbox"> 이 기기에 편집 키 저장 (30일)</label><button id="forgetWrite" type="button" hidden>저장한 편집 키 지우기</button></div><p class="sub" id="writeKeyNote">개인 기기에서만 사용하세요. 계좌를 수정할 때만 불러와요.</p><div class="seg"><button id="saveAccount" class="primary" type="button">저장</button><small>앱키 입력 시 서버에 적용</small><button id="cancelAccount" type="button">취소</button></div></div>
+<div class="row write-key-options"><label><input id="rememberWrite" type="checkbox"> 이 기기에 편집 키 저장 (30일)</label><button id="forgetWrite" type="button" hidden>저장한 편집 키 지우기</button></div><p class="sub" id="writeKeyNote">개인 기기에서만 사용하세요. 계좌를 수정할 때만 불러와요.</p><div class="seg"><button id="saveAccount" class="primary" type="button">저장</button><small>서버에 저장</small><button id="cancelAccount" type="button">취소</button></div></div>
 <p class="sub" id="editStatus" role="status"></p><ul id="accountErrors" class="account-errors" hidden></ul>
 <div id="routingExceptions" class="rule"></div><div class="rule"><h2>계좌설정 변경 이력</h2><ul id="accountAudit" class="account-audit"></ul></div>
 </section><div id="livePanels" class="stack"></div></main><script>'use strict';
@@ -1264,7 +1264,7 @@ function draw(){
  by('rows').replaceChildren();
  const edit=!!drafts,src=drafts??accounts;
  by('editAccount').hidden=edit;by('editAccount').disabled=accountMeta?.mode!=='read_write';
- by('editorControls').hidden=!edit;by('editIntro').textContent=accountMeta?.mode==='read_write'?'수정값은 웹앱 서버에 저장돼요. 앱키·시크릿키를 입력하면 서버 설정 파일에 적용돼요.':'현재 조회 연결만 확인됐어요. 설정 저장 API 연결 전이에요.';
+ by('editorControls').hidden=!edit;by('editIntro').textContent=accountMeta?.mode==='read_write'?'수정값은 서버에 저장돼요. 미국장 매수순위는 다음 주문부터 적용돼요. 앱키·시크릿키를 입력하면 서버 설정 파일에 적용돼요.':'현재 조회 연결만 확인됐어요. 설정 저장 API 연결 전이에요.';
  for(const id of ['market','accountStrategy','accountOwner'])by(id).disabled=edit;
  let shown=0;
  for(const item of src){
@@ -1429,10 +1429,12 @@ async function saveEdits(){
    if(current!==connection)return;
    if(!cres.ok)throw Error(c.item.alias+' 앱키 저장 실패: '+(cresult.error==='write_key_required'?'편집 키를 확인해 주세요.':cresult.error==='unknown_account'?'등록된 계좌 접두어가 아니에요.':'서버 연결을 확인해 주세요.'));
   }
-  let note=creds.length?'앱키를 서버 설정 파일에 적용했어요. 이미 돌고 있는 프로그램은 재시작 후 새 키를 써요.':'웹앱에만 저장했어요. 실전 주문과 기존 시트는 바뀌지 않았어요.';
+  let note=creds.length
+   ?((changes.length||pending.length)?'계좌설정을 서버에 저장하고, 앱키를 서버 설정 파일에 적용했어요.':'앱키를 서버 설정 파일에 적용했어요.')+' 이미 돌고 있는 프로그램은 재시작 후 새 키를 써요.'
+   :'서버에 저장했어요.';
   if(remember){
-   try{await keepEditKey(connection.url,key);note=(creds.length?'앱키를 서버에 적용했어요. 재시작 후 새 키를 써요. ':'웹앱에만 저장했어요. ')+'편집 키는 이 기기에 30일간 보관해요.';}
-   catch{note=(creds.length?'앱키를 서버에 적용했어요. 재시작 후 새 키를 써요. ':'웹앱에만 저장했어요. ')+'편집 키는 이 기기에 보관하지 못했어요.';}
+   try{await keepEditKey(connection.url,key);note+=' 편집 키는 이 기기에 30일간 보관해요.';}
+   catch{note+=' 편집 키는 이 기기에 보관하지 못했어요.';}
   }else{
    try{await deviceRecord('delete',null,editDeviceSlot);}catch{}
   }
