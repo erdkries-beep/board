@@ -1470,7 +1470,7 @@ by('cancelAccount').addEventListener('click',()=>{resetEditor();by('editStatus')
 by('addAccount').addEventListener('click',()=>{adds.push({alias:'',owner:'신정',broker:'키움',market:'미국장',key_prefix:''});draw();});
 by('saveAccount').addEventListener('click',saveEdits);
 by('forgetWrite').addEventListener('click',()=>{void removeEditKey().catch(()=>editKeyStatus('이 기기의 편집 키를 삭제하지 못했어요.',true));});
-const reviewStrategies={'soxl-6t':'SOXL 6T 균형형','soxl-2t':'SOXL 2T 이격도·MOC 당일 매수','tqqq-ibs':'TQQQ IBS 상승 2 / 하락 3','tqqq-9t-b':'TQQQ 9T B','soxl-wtr-quantlab':'SOXL 위대리 · 일간','soxl-wtr-weekly-quantlab':'SOXL 위대리 · 주간 ÷1'};
+const reviewStrategies={'soxl-6t':'SOXL 6T 균형형','soxl-2t':'SOXL 2T 이격도·MOC 당일 매수','tqqq-ibs':'TQQQ IBS 상승 2 / 하락 3','tqqq-9t':'TQQQ 9T 정규화 · 확정안 (260주 P25/P70)','soxl-wtr-quantlab':'SOXL 위대리 · 일간','soxl-wtr-weekly-quantlab':'SOXL 위대리 · 주간 ÷1'};
 const wtrQuantLabKeys=new Set(['soxl-wtr-quantlab','soxl-wtr-weekly-quantlab']);
 
 const minReviewMonth='2000-01', reviewMonthPattern=/^20\d\d-(0[1-9]|1[0-2])$/;
