@@ -1,8 +1,11 @@
 name: Deploy dashboard to Pages
 
-# 2026-12-28 Pak 지시(작업: 뽀송이): 머지 시 자동배포 연결을 제외했다.
-# Pages 배포는 수동 실행(workflow_dispatch)으로만 한다.
+# 2026-12-29 Pak 지시(작업: 뽀송이): board만 자동배포를 다시 켰다.
+# main push 시 자동 배포하고, 수동 실행(workflow_dispatch)도 유지한다.
+# kiwoom·quantlab 등 다른 저장소는 수동 직접 배포를 유지한다.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -23,6 +26,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check account CSP hash
+        run: python3 scripts/check_account_csp.py
 
       - uses: actions/configure-pages@v5
 
