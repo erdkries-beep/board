@@ -51,8 +51,102 @@ async function derive(pw) {
 }
 /* Runtime compatibility layer: operates only on decrypted HTML in browser memory.
    It does not change the encrypted payload, credentials, or trading data. */
+function feedJsonRuntimeScript() {
+  return "<scr" + "ipt>(function(){\n" +
+  "'use strict';\n" +
+  "if (window.__feedJsonRuntimeInstalled) return;\n" +
+  "window.__feedJsonRuntimeInstalled = true;\n" +
+  "var MARKERS = ['BLOCK2','PRICES','PRICES_W','TGT_SJ','TGT_DG','SCHED','DGLOG','KR_SJ1','AST_W','AST_T','AST_S','AST_P','AST_RE','ORD_KR','ORD_ISA','ORD_US','ORD_UB','FILL_KR','FILL_US','FILL_UB','FLOW','DIV','BOTLOG_ORD','PORT_KR','PORT_US','GILD_SUM','GILD_LOG','AUTOTR','FXLOG','PORT_UB','TELEBOT'];\n" +
+  "function csvRows(raw){\n" +
+  "  var out=[],row=[],cur='',quoted=false;\n" +
+  "  for(var i=0;i<raw.length;i++){\n" +
+  "    var c=raw[i];\n" +
+  "    if(c==='\"'){ if(quoted&&raw[i+1]==='\"'){cur+='\"';i++;} else quoted=!quoted; }\n" +
+  "    else if(c===','&&!quoted){row.push(cur);cur='';}\n" +
+  "    else if((c==='\\r'||c==='\\n')&&!quoted){ if(c==='\\r'&&raw[i+1]==='\\n')i++; row.push(cur);out.push(row);row=[];cur=''; }\n" +
+  "    else cur+=c;\n" +
+  "  }\n" +
+  "  if(cur||row.length){row.push(cur);out.push(row);}\n" +
+  "  return out;\n" +
+  "}\n" +
+  "function csvText(rows){\n" +
+  "  return rows.map(function(r){return r.map(function(v){\n" +
+  "    var s=String(v==null?'':v);\n" +
+  "    return /[\",\\r\\n]/.test(s)?'\"'+s.replace(/\"/g,'\"\"')+'\"':s;\n" +
+  "  }).join(',');}).join('\\n');\n" +
+  "}\n" +
+  "function cell(row,i){return String(row&&row[i]!=null?row[i]:'').trim();}\n" +
+  "function expandFeedJson(raw){\n" +
+  "  var rows=csvRows(raw),head=-1,i;\n" +
+  "  for(i=0;i<rows.length;i++) if(cell(rows[i],0)==='FEED_JSON_V1'){head=i;break;}\n" +
+  "  if(head<0) return null;\n" +
+  "  var meta=JSON.parse(rows[head][1]);\n" +
+  "  if(!meta||meta.v!==1||!meta.lanes) return null;\n" +
+  "  var blocks={};\n" +
+  "  ['fast','slow'].forEach(function(lane){\n" +
+  "    var at=-1;\n" +
+  "    for(var j=0;j<rows.length;j++){\n" +
+  "      if(cell(rows[j],0)!==lane||!rows[j][1]) continue;\n" +
+  "      try{var lm0=JSON.parse(rows[j][1]);}catch(e){continue;}\n" +
+  "      if(lm0&&lm0.lane===lane){at=j;break;}\n" +
+  "    }\n" +
+  "    if(at<0) throw new Error('lane missing '+lane);\n" +
+  "    var lm=JSON.parse(rows[at][1]);\n" +
+  "    if(!(lm.chunks>0)) throw new Error('lane meta '+lane);\n" +
+  "    var payload='';\n" +
+  "    for(var c=0;c<lm.chunks;c++){\n" +
+  "      if(rows[at][2+c]==null) throw new Error('chunk missing '+lane);\n" +
+  "      payload+=rows[at][2+c];\n" +
+  "    }\n" +
+  "    if(payload.length!==lm.chars) throw new Error('payload length '+lane);\n" +
+  "    var data=JSON.parse(payload);\n" +
+  "    if(!data||data.v!==1||data.lane!==lane||!data.blocks) throw new Error('payload '+lane);\n" +
+  "    Object.keys(data.blocks).forEach(function(k){\n" +
+  "      var b=data.blocks[k];\n" +
+  "      if(!b||!Array.isArray(b.data)) throw new Error('block '+k);\n" +
+  "      blocks[k]=b.data;\n" +
+  "    });\n" +
+  "  });\n" +
+  "  var out=[],seen={};\n" +
+  "  if(blocks.FIRST){blocks.FIRST.forEach(function(r){out.push(r);});seen.FIRST=true;}\n" +
+  "  MARKERS.forEach(function(k){\n" +
+  "    if(!blocks[k]) return;\n" +
+  "    out.push([k]);blocks[k].forEach(function(r){out.push(r);});seen[k]=true;\n" +
+  "  });\n" +
+  "  Object.keys(blocks).forEach(function(k){\n" +
+  "    if(seen[k]) return;\n" +
+  "    out.push([k]);blocks[k].forEach(function(r){out.push(r);});\n" +
+  "  });\n" +
+  "  var tail=-1;\n" +
+  "  for(i=0;i<rows.length;i++){\n" +
+  "    var a=cell(rows[i],0);\n" +
+  "    if(a==='REFRESH_META'||a==='BOARD_VAULT_V1'){tail=i;break;}\n" +
+  "  }\n" +
+  "  if(tail>=0) for(i=tail;i<rows.length;i++) out.push(rows[i]);\n" +
+  "  return csvText(out);\n" +
+  "}\n" +
+  "var nativeFetch=window.fetch.bind(window);\n" +
+  "window.fetch=function(input,init){\n" +
+  "  return nativeFetch(input,init).then(function(res){\n" +
+  "    try{\n" +
+  "      var url=String(input&&input.url?input.url:input||'');\n" +
+  "      if(!res.ok||url.indexOf('https://docs.google.com/spreadsheets/')!==0) return res;\n" +
+  "      return res.clone().text().then(function(text){\n" +
+  "        if(text.indexOf('FEED_JSON_V1')<0) return res;\n" +
+  "        var expanded=null;\n" +
+  "        try{expanded=expandFeedJson(text);}catch(e){expanded=null;}\n" +
+  "        if(expanded==null) return res;\n" +
+  "        return new Response(expanded,{status:res.status,statusText:res.statusText,headers:{'Content-Type':'text/csv; charset=utf-8'}});\n" +
+  "      }).catch(function(){return res;});\n" +
+  "    }catch(e){return res;}\n" +
+  "  });\n" +
+  "};\n" +
+  "})();</scr" + "ipt>";
+}
+
 function patchDashboardHtml(source) {
   let html = source;
+  html = html.replace(/<head\b[^>]*>/i, match => match + feedJsonRuntimeScript());
   // Historical encrypted snapshot stays intact; live private data is read
   // only in the separately authenticated investment management child.
   html = html.replace(/<body\b[^>]*>/i, match => match +
