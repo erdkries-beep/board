@@ -150,7 +150,7 @@ function patchDashboardHtml(source) {
   // Historical encrypted snapshot stays intact; live private data is read
   // only in the separately authenticated investment management child.
   html = html.replace(/<body\b[^>]*>/i, match => match +
-    '<nav aria-label="투자관리" style="padding:8px 12px"><a href="investment/#home">투자관리 · 인증 API 최신 조회</a> · 이전 저장본</nav>');
+    '<nav aria-label="투자관리" style="padding:8px 12px"><a href="investment/#home">투자관리 · 인증 API 최신 조회</a> · 시트 피드 기준</nav>');
 
   // Map target weight to the leftmost target column, not to the current-weight column.
   // DG feed: A=비율, I=현재비중. SJ feed: A=현재비중 and I=현재비중.
