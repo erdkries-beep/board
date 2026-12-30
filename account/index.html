@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Board account release: 2026-12-24, FX and read-only ledger API -->
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-9IyxyRR1Yn6o7nbNf1+t0ryIUwMRw5N0CY3alYDOfBs='; style-src 'sha256-I4N6Ec20pwXVHdlT9VDFPe2fA1fk909MplCqDY3fv5I='"><style>:root{font-family:system-ui,"Malgun Gothic",sans-serif;color:#e9eef5;background:#0b0f15;--bg:#0b0f15;--panel:#131922;--line:#273140;--muted:#aab7c7;--mint:#82e8ca;--blue:#91b8ff;--warn:#f3cb87}*{box-sizing:border-box}body{margin:0}header{background:#10151d;border-bottom:1px solid var(--line)}.head,nav,main,footer{max-width:1150px;margin:auto;padding-inline:24px}.head{height:75px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand i{background:#214237;color:var(--mint);border-radius:12px;padding:7px 11px;font-style:normal;font-size:21px}.brand strong{display:block;font-size:18px}.brand small,small,.muted{color:var(--muted);font-size:14px}nav{display:flex;gap:4px;overflow:auto;scrollbar-width:thin}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);white-space:nowrap;padding:12px 14px}nav button.active{border-bottom-color:var(--mint);color:var(--mint)}main{padding-top:30px;min-height:70vh}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:-.055em;margin:6px 0 8px}h2{font-size:1.15rem}h3{font-size:1rem}.eyebrow{font-size:14px;color:var(--mint);font-weight:700;letter-spacing:.035em}.intro{color:var(--muted);line-height:1.6;margin-bottom:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stack{display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.notice{background:#211c16;border-color:#50402b}.notice p{margin-top:7px}.sub{color:var(--muted);line-height:1.55;font-size:14px}.tag{display:inline-flex;align-items:center;border-radius:7px;border:1px solid #3b4b58;background:#192431;color:#bed2ee;padding:4px 9px;font-size:13px;white-space:nowrap}.demo{color:var(--warn);border-color:#4c3b25;background:#282015}.good{color:var(--mint)}.warn{color:var(--warn)}.metric{display:block;font-size:clamp(1.55rem,3vw,2.2rem);font-weight:720;letter-spacing:-.045em;margin:8px 0}.num,td,input{font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{border:1px solid #3a4858;border-radius:9px;padding:9px 12px;background:#1b2735;color:#ecf1f8;cursor:pointer;font-weight:650;min-height:42px}button:hover{filter:brightness(1.2)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.primary{background:var(--mint);border-color:var(--mint);color:#0a251e}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 8px;white-space:nowrap;font-size:14px}th{color:var(--muted);font-weight:600}td input{width:82px}.bar{height:6px;background:#253243;border-radius:10px;margin:11px 0}.bar span{display:block;height:100%;border-radius:10px;background:var(--mint)}.facts{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}.tag.off{color:#aab7c7;background:none}.rule{border-top:1px solid var(--line);margin:12px 0;padding-top:12px}.field{display:grid;gap:6px;color:#c8d3e0;font-size:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}input:not([type=checkbox]),select{border:1px solid #42516a;background:#0e141c;color:#f0f4f9;border-radius:8px;padding:9px;min-height:40px;max-width:100%;min-width:0}input[type=checkbox]{accent-color:#70d9bb;width:17px;height:17px}.checks{display:flex;flex-wrap:wrap;gap:9px 15px;margin:12px 0}.checks label{display:flex;align-items:center;gap:5px;font-size:14px}fieldset{border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0}legend{color:var(--muted);padding:0 6px}footer{color:var(--muted);font-size:13px;padding-block:24px}dialog{background:var(--panel);color:#e9eef5;border:1px solid #47576b;border-radius:16px;width:min(620px,calc(100% - 24px));max-height:88vh;padding:19px;overflow:auto}dialog::backdrop{background:#03080dcc}.error{color:#ffadab;min-height:18px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#toast:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#183e31;color:#cffbe9;border:1px solid #38745f;border-radius:12px;padding:11px 13px;max-width:90vw;width:max-content;z-index:4}.flow{display:grid;gap:7px;margin:8px 0;color:var(--muted)}.chart{display:flex;gap:8px;height:78px;align-items:end;margin-top:10px}.chart i{width:14%;background:#43736f;border-radius:4px 4px 0 0}.chart i:last-child{background:var(--mint)}@media(max-width:600px){.head,nav,main,footer{padding-inline:14px}.head{height:66px}.brand small{display:none}nav button{padding-inline:11px}main{padding-top:20px}.panel{padding:13px}.formgrid{gap:8px}.tag{font-size:12px}th,td{padding:8px 6px}.strategy-table .wide{display:none}.strategy-table input{width:65px}}
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-EBy9BgmY5wCPzPPlxzZwzYy/ySkkeR7c4tyCgUf/qwc='; style-src 'sha256-I4N6Ec20pwXVHdlT9VDFPe2fA1fk909MplCqDY3fv5I='"><style>:root{font-family:system-ui,"Malgun Gothic",sans-serif;color:#e9eef5;background:#0b0f15;--bg:#0b0f15;--panel:#131922;--line:#273140;--muted:#aab7c7;--mint:#82e8ca;--blue:#91b8ff;--warn:#f3cb87}*{box-sizing:border-box}body{margin:0}header{background:#10151d;border-bottom:1px solid var(--line)}.head,nav,main,footer{max-width:1150px;margin:auto;padding-inline:24px}.head{height:75px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand i{background:#214237;color:var(--mint);border-radius:12px;padding:7px 11px;font-style:normal;font-size:21px}.brand strong{display:block;font-size:18px}.brand small,small,.muted{color:var(--muted);font-size:14px}nav{display:flex;gap:4px;overflow:auto;scrollbar-width:thin}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);white-space:nowrap;padding:12px 14px}nav button.active{border-bottom-color:var(--mint);color:var(--mint)}main{padding-top:30px;min-height:70vh}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:-.055em;margin:6px 0 8px}h2{font-size:1.15rem}h3{font-size:1rem}.eyebrow{font-size:14px;color:var(--mint);font-weight:700;letter-spacing:.035em}.intro{color:var(--muted);line-height:1.6;margin-bottom:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stack{display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.notice{background:#211c16;border-color:#50402b}.notice p{margin-top:7px}.sub{color:var(--muted);line-height:1.55;font-size:14px}.tag{display:inline-flex;align-items:center;border-radius:7px;border:1px solid #3b4b58;background:#192431;color:#bed2ee;padding:4px 9px;font-size:13px;white-space:nowrap}.demo{color:var(--warn);border-color:#4c3b25;background:#282015}.good{color:var(--mint)}.warn{color:var(--warn)}.metric{display:block;font-size:clamp(1.55rem,3vw,2.2rem);font-weight:720;letter-spacing:-.045em;margin:8px 0}.num,td,input{font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{border:1px solid #3a4858;border-radius:9px;padding:9px 12px;background:#1b2735;color:#ecf1f8;cursor:pointer;font-weight:650;min-height:42px}button:hover{filter:brightness(1.2)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.primary{background:var(--mint);border-color:var(--mint);color:#0a251e}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 8px;white-space:nowrap;font-size:14px}th{color:var(--muted);font-weight:600}td input{width:82px}.bar{height:6px;background:#253243;border-radius:10px;margin:11px 0}.bar span{display:block;height:100%;border-radius:10px;background:var(--mint)}.facts{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}.tag.off{color:#aab7c7;background:none}.rule{border-top:1px solid var(--line);margin:12px 0;padding-top:12px}.field{display:grid;gap:6px;color:#c8d3e0;font-size:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}input:not([type=checkbox]),select{border:1px solid #42516a;background:#0e141c;color:#f0f4f9;border-radius:8px;padding:9px;min-height:40px;max-width:100%;min-width:0}input[type=checkbox]{accent-color:#70d9bb;width:17px;height:17px}.checks{display:flex;flex-wrap:wrap;gap:9px 15px;margin:12px 0}.checks label{display:flex;align-items:center;gap:5px;font-size:14px}fieldset{border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0}legend{color:var(--muted);padding:0 6px}footer{color:var(--muted);font-size:13px;padding-block:24px}dialog{background:var(--panel);color:#e9eef5;border:1px solid #47576b;border-radius:16px;width:min(620px,calc(100% - 24px));max-height:88vh;padding:19px;overflow:auto}dialog::backdrop{background:#03080dcc}.error{color:#ffadab;min-height:18px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#toast:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#183e31;color:#cffbe9;border:1px solid #38745f;border-radius:12px;padding:11px 13px;max-width:90vw;width:max-content;z-index:4}.flow{display:grid;gap:7px;margin:8px 0;color:var(--muted)}.chart{display:flex;gap:8px;height:78px;align-items:end;margin-top:10px}.chart i{width:14%;background:#43736f;border-radius:4px 4px 0 0}.chart i:last-child{background:var(--mint)}@media(max-width:600px){.head,nav,main,footer{padding-inline:14px}.head{height:66px}.brand small{display:none}nav button{padding-inline:11px}main{padding-top:20px}.panel{padding:13px}.formgrid{gap:8px}.tag{font-size:12px}th,td{padding:8px 6px}.strategy-table .wide{display:none}.strategy-table input{width:65px}}
 .weight-pair{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px}.weight-current,.weight-target,.weight-input{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.weight-current{color:var(--muted)}.weight-current strong{color:#dbe4f2}.weight-target{color:#e9eef5}.strategy-table .weight-input input{width:72px}.alloc{display:grid;grid-template-columns:190px minmax(150px,310px);gap:36px;align-items:center;justify-content:start;margin:18px 0}.donut{width:177px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}.donut>div{width:72%;aspect-ratio:1;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:14px}.donut strong{color:#e9eef5;font-size:26px}.alloc-legend{display:grid;gap:8px;color:var(--muted);font-size:14px}.alloc-legend div{display:flex;justify-content:space-between;gap:12px}.alloc-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}.alloc-legend b{color:#e9eef5}.spark{width:100%;height:114px;margin:14px 0 6px}.period-pick[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}@media(max-width:480px){.weight-pair{flex-direction:column;align-items:flex-start;gap:4px}.strategy-table .weight-input input{width:62px}.alloc{grid-template-columns:115px 1fr;gap:15px}.donut{width:110px}.donut strong{font-size:20px}.alloc-legend{font-size:13px;gap:5px}}
 .currency-bar{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 24px 11px;color:var(--blue);font-size:14px}.currency-bar button,.strategy-nav button{min-height:34px;padding:6px 10px;font-size:14px}.strategy-nav{padding-bottom:18px}.strategy-nav .seg{background:#111923;border:1px solid var(--line);border-radius:11px;padding:8px}.op-row{display:grid;grid-template-columns:minmax(82px,1fr) minmax(76px,1fr) 1.7fr;gap:10px;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}.op-row time,.op-row span{color:var(--muted)}.op-next{background:#18302d;border-radius:8px}.op-next strong{color:var(--mint)}.status-line{padding:14px 0 3px;color:var(--warn)}.account-table select,.account-table .acct-text{width:118px}.account-table .rank-field{width:65px}.account-table td:last-child{position:sticky;right:0;background:var(--panel)}.account-table input[type=checkbox]{vertical-align:middle}.donut-widget{position:relative;width:177px;aspect-ratio:1}.donut-svg{width:100%;height:100%;transform:rotate(-90deg)}.donut-slice{cursor:pointer}.donut-slice:hover,.donut-slice:focus{stroke-width:29;outline:none}.donut-label{position:absolute;inset:25%;display:grid;place-content:center;justify-items:center;pointer-events:none;color:var(--muted);font-size:14px}.donut-label strong{font-size:26px;color:#f0f5fb}.donut-tip{position:absolute;z-index:2;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:7px;padding:6px 8px;background:#293746;font-size:13px;font-weight:650;pointer-events:none}.f-value{color:var(--blue)}@media(max-width:600px){.currency-bar{padding-inline:14px}.currency-bar small{font-size:12px}}@media(max-width:480px){.donut-widget{width:110px}.donut-label strong{font-size:18px}.donut-label span{font-size:11px}.donut-tip{font-size:11px}.op-row{font-size:13px;gap:6px}.currency-bar{flex-wrap:wrap}}
 .rank-arrows{display:inline-flex;align-items:center;gap:5px}.rank-arrows b{min-width:1.4em;text-align:center}.rank-arrows button{padding:5px 8px;min-height:36px;min-width:33px}.rank-arrows button:disabled{opacity:.35;cursor:default;filter:none}.review-month-controls,.review-month-controls form{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.review-month-controls input{width:10em}.review-month-controls+.error:empty{display:none}.alloc{grid-template-columns:190px minmax(225px,390px)}.alloc-legend .table-wrap{width:100%;display:block}.alloc-table th:not(:first-child),.alloc-table td:not(:first-child){text-align:right}.alloc-table th,.alloc-table td{padding-block:7px}.order-table .price-match td{background:#18302d}.order-table .price-match td:first-child{box-shadow:inset 3px 0 #82e8ca;padding-left:12px}.migration-steps{color:var(--muted);line-height:1.7;padding-left:1.5em}.migration-steps strong{color:#e9eef5}@media(max-width:520px){.alloc{grid-template-columns:1fr;gap:10px}.donut-widget{justify-self:center}.alloc-legend .alloc-table td,.alloc-legend .alloc-table th{font-size:13px}.donut-tip{max-width:90vw}.review-month-controls{align-items:start}}
@@ -309,7 +309,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refre
 
 function disconnect(){
  resetFxRate();
- resetOrderSettings();resetRoutingExceptions();resetRoster();
+ resetOrderSettings();resetRoutingExceptions();resetRoster();resetTargetWeights();
  manualStarted=true;controller?.abort();controller=null;current=null;accounts=[];accountMeta=null;reviewResults=new Map();reviewLoading=false;resetEditor();
  const p=getPrefs();if(p)setPrefs({...p,auto:false});
  by('auto').checked=false;by('connect').hidden=false;by('loginNote').hidden=false;by('loginNote').textContent='연결을 끊었어요.';void forgetDevice();void deviceRecord('delete',null,editDeviceSlot).catch(()=>{});
@@ -338,7 +338,7 @@ async function refresh(){
 }
 async function connect(url,key,{remember=false,auto=false,silent=false,device=false}={}){
  resetFxRate();
- resetOrderSettings();resetRoutingExceptions();resetRoster();
+ resetOrderSettings();resetRoutingExceptions();resetRoster();resetTargetWeights();
  viewController?.abort();viewController=null;sheetView=null;queryView=null;queryError='';lastSync=null;sheetError='';loading=false;verifiedSheets=false;accountSeen=false;accountMeta=null;accountStamp='';
  accounts=[];draw();by('stamp').textContent='마지막 조회 없음';
  lastLoginHttp=0;
@@ -1017,6 +1017,114 @@ function renderRoster(){
  p.append(u,create('p',rosterNote||(!current?'먼저 계좌설정 API로 로그인해 주세요.':rosterDoc?'':'전략 목록 API 연결 후 조회돼요. 다른 화면은 그대로 쓸 수 있어요.'),'hint'));
 }
 
+// [뽀송이] 목표비중 수정 (웹앱 정책 원본): GET/PUT /v1/rebal/policy.
+// 조회는 로그인 조회 키, 저장은 기존 편집 키로 통일(계좌설정·주문설정·
+// 전략 목록과 같은 키, 기기 저장 자동 불러오기). 생산자 전용 키는 안 쓴다.
+// 선택한 명의 행의 목표비중만 고치고, 다른 명의 행과 명의별 목표
+// 현금은 읽은 정책 그대로 보존해 전체 교체한다(expected_seq 충돌 검사).
+// 합계 100% 초과는 경고만, 150% 초과는 저장 거부(Pak 2026-12-30).
+let policyDoc=null,policyDraft=null,policyNote='',policyRequest=null,policySaving=false,policyKey='',policyConnection=null;
+function resetTargetWeights(){policyRequest?.abort();policyRequest=null;policyDoc=null;policyDraft=null;policyNote='';policyKey='';policyConnection=null;}
+function decodePolicy(doc){
+ if(!doc||!Number.isInteger(doc.seq)||doc.seq<0||typeof doc.digest!=='string')throw Error('목표비중 응답 형식 확인 필요');
+ if(doc.doc===null)return {seq:doc.seq,digest:doc.digest,doc:null,warnings:[]};
+ if(!doc.doc||!Array.isArray(doc.doc.owners)||!Array.isArray(doc.doc.rows))throw Error('목표비중 정책 형식 확인 필요');
+ const rows=doc.doc.rows.map(r=>{
+  if(!r||!['신정','동규'].includes(r.owner)||typeof r.strategy!=='string'||typeof r.target_weight_pct!=='string'||typeof r.enabled!=='boolean')throw Error('목표비중 행 형식 확인 필요');
+  return {owner:r.owner,strategy:r.strategy,target_weight_pct:r.target_weight_pct,enabled:r.enabled};
+ });
+ const warnings=Array.isArray(doc.warnings)?doc.warnings.filter(w=>w&&typeof w.warning_ko==='string').map(w=>w.warning_ko):[];
+ return {seq:doc.seq,digest:doc.digest,doc:{owners:doc.doc.owners,rows},warnings};
+}
+async function loadTargetWeights(force=false){
+ if(!current)return;
+ if(policyDraft){if(force){policyNote='수정 취소 후 다시 조회해 주세요.';renderView();}return;}
+ if(!force&&policyDoc&&policyConnection===current)return;
+ policyRequest?.abort();const request=new AbortController(),connection=current;policyRequest=request;
+ if(!policyDoc)policyNote='조회 중';
+ if(page==='rebalance')renderView();
+ const timer=setTimeout(()=>request.abort(),15000);
+ try{const res=await fetch(new URL('/v1/rebal/policy',connection.url),{credentials:'omit',cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+connection.key},signal:request.signal});
+  if(!res.ok)throw Error(res.status===404?'목표비중 API 미연결 (서버 연결 전)':res.status===401||res.status===403?'조회 키 확인 필요':'목표비중 조회 실패');
+  const doc=decodePolicy(await res.json());if(current!==connection||policyRequest!==request)return;
+  policyDoc=doc;policyConnection=connection;policyNote='';}
+ catch(e){if(current===connection&&policyRequest===request)policyNote=(e.name==='AbortError'?'조회 시간 초과':e.message)+(policyDoc?' · 이전 목표비중을 표시 중이에요.':'');}
+ finally{clearTimeout(timer);if(policyRequest===request){policyRequest=null;if(page==='rebalance')renderView();}}
+}
+async function beginTargetWeightEdit(){
+ if(!current||!policyDoc?.doc||policyConnection!==current)return;
+ policyDraft=policyDoc.doc.rows.map(r=>({...r}));policyNote='';policyKey='';renderView();
+ const d=policyDraft,conn=current;
+ try{const k=await getEditKey(conn.url);if(current===conn&&policyDraft===d&&!policyKey&&k){policyKey=k;if(page==='rebalance')renderView();}}catch{}
+}
+function policyTotals(rows){
+ const totals={};
+ for(const name of ['신정','동규'])totals[name]=rows.filter(r=>r.owner===name&&r.enabled).reduce((sum,r)=>sum+(Number(r.target_weight_pct)||0),0);
+ return totals;
+}
+function policyErrors(rows){
+ for(const r of rows){
+  if(!/^\d+(\.\d{1,2})?$/.test(String(r.target_weight_pct).trim())||Number(r.target_weight_pct)>150)return r.owner+' '+r.strategy+' 목표비중은 0~150% 사이, 소수점 둘째 자리까지 입력해 주세요.';
+ }
+ const totals=policyTotals(rows);
+ for(const name of ['신정','동규'])if(totals[name]>150)return name+' 활성 목표비중 합계가 '+totals[name].toFixed(2)+'%로 150%를 넘어 저장할 수 없어요.';
+ return '';
+}
+async function saveTargetWeights(){
+ if(policySaving||!policyDraft)return;
+ const err=policyErrors(policyDraft);if(err){policyNote=err;renderView();return;}
+ if(!current||policyConnection!==current||!policyDoc?.doc)return;
+ if(!validKey(policyKey.trim())){policyNote='편집 키 확인 필요';renderView();return;}
+ const d=policyDraft,conn=current;
+ const rows=d.map(r=>({...r,target_weight_pct:Number(r.target_weight_pct).toFixed(2)}));
+ const changed=rows.filter((r,i)=>r.target_weight_pct!==policyDoc.doc.rows[i].target_weight_pct);
+ if(!changed.length){policyNote='바뀐 목표비중이 없어요.';renderView();return;}
+ const totals=policyTotals(rows);
+ const lines=changed.map(r=>r.owner+' '+r.strategy+' '+policyDoc.doc.rows.find(o=>o.owner===r.owner&&o.strategy===r.strategy).target_weight_pct+'% → '+r.target_weight_pct+'%');
+ if(!confirm('목표비중을 저장해요.\n'+lines.join('\n')+'\n활성 합계 신정 '+totals['신정'].toFixed(2)+'% · 동규 '+totals['동규'].toFixed(2)+'%\nrevision '+policyDoc.seq+' → '+(policyDoc.seq+1)+'\n저장할까요?')){policyNote='저장을 취소했어요. 입력값은 그대로예요.';renderView();return;}
+ policySaving=true;policyNote='저장 중';renderView();
+ try{const res=await fetch(new URL('/v1/rebal/policy',conn.url),{method:'PUT',credentials:'omit',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json',Authorization:'Bearer '+policyKey.trim()},body:JSON.stringify({doc:{owners:policyDoc.doc.owners,rows},actor:'board-ui',expected_seq:policyDoc.seq})});
+  if(current!==conn||policyDraft!==d)return;
+  const body=await res.json().catch(()=>null);
+  if(res.status===401||res.status===403){policyKey='';throw Error('편집 키 확인 필요 · 입력값 유지');}
+  if(!res.ok)throw Error(body&&typeof body.reason_ko==='string'&&body.reason_ko?body.reason_ko+' · 입력값 유지':'저장 실패 · 입력값 유지');
+  const doc=decodePolicy(body);if(current!==conn||policyDraft!==d)return;
+  policyDoc=doc;policyDraft=null;policyKey='';policyNote='목표비중 저장 완료 · revision '+doc.seq;
+ }catch(e){if(current===conn&&policyDraft===d)policyNote=e.message||'저장 결과 확인 필요 · 입력값 유지';}
+ finally{policySaving=false;if(page==='rebalance')renderView();}
+}
+function renderTargetWeights(){
+ const p=panel('목표비중 수정',policyDoc?.doc?'웹앱 원본':'미연결','목표비중 원본은 웹앱 정책이에요. 저장하면 다음 리밸 계산부터 반영돼요. 활성 합계 100% 초과는 경고만 띄우고, 150% 초과는 저장할 수 없어요.');
+ const top=create('div',undefined,'row'),actions=create('div',undefined,'actions');
+ const rev=policyDoc?'revision '+policyDoc.seq+' · digest '+policyDoc.digest.slice(0,12)+'…':'아직 조회된 정책이 없어요.';
+ top.append(create('span',rev,'muted'),actions);p.append(top);
+ const edit=!!policyDraft,allRows=policyDraft||policyDoc?.doc?.rows||[];
+ const rows=allRows.filter(r=>r.owner===owner);
+ function button(label,fn,primary=false){const b=create('button',label,primary?'primary':undefined);b.type='button';b.addEventListener('click',fn);actions.append(b);return b;}
+ if(!edit){
+  button('목표비중 수정',()=>beginTargetWeightEdit(),true).disabled=!policyDoc?.doc||policyConnection!==current;
+  button('다시 조회',()=>loadTargetWeights(true));
+ }else{
+  button('저장',()=>saveTargetWeights(),true).disabled=policySaving;
+  button('취소',()=>{policyDraft=null;policyKey='';policyNote='';renderView();}).disabled=policySaving;
+  const key=create('input');key.type='password';key.autocomplete='off';key.placeholder='편집 키';key.setAttribute('aria-label','편집 키');key.value=policyKey;key.addEventListener('input',()=>policyKey=key.value);actions.prepend(key);
+ }
+ const totalLine=create('p','','hint');
+ const drawTotal=()=>{const totals=policyTotals(allRows);totalLine.textContent='활성 목표비중 합계 · 신정 '+totals['신정'].toFixed(2)+'% · 동규 '+totals['동규'].toFixed(2)+'%'+(totals[owner]>100&&totals[owner]<=150?' · '+owner+' 합계가 100%를 넘어요. 저장은 되지만 확인해 주세요.':totals[owner]>150?' · '+owner+' 합계가 150%를 넘어 저장할 수 없어요.':'');};
+ drawTotal();
+ const tableRows=rows.map(r=>{
+  if(!edit)return [r.owner,r.strategy,r.target_weight_pct+'%',r.enabled?'사용':'중지'];
+  const field=create('input');field.type='number';field.min='0';field.max='150';field.step='0.01';field.value=r.target_weight_pct;field.setAttribute('aria-label',r.owner+' '+r.strategy+' 목표비중(%)');
+  field.addEventListener('input',()=>{r.target_weight_pct=field.value;drawTotal();});
+  const wrap=create('span',undefined,'weight-input');wrap.append(field,create('span','%'));
+  return [r.owner,r.strategy,wrap,r.enabled?'사용':'중지'];
+ });
+ const u=create('div',undefined,'order-settings-table');renderTable(u,{columns:['명의','전략','목표비중','활성'],rows:tableRows});
+ p.append(u,totalLine);
+ for(const w of policyDoc?.warnings||[])p.append(create('p',w,'hint'));
+ p.append(create('p',policyNote||(!current?'먼저 계좌설정 API로 로그인해 주세요.':policyDoc?.doc?'':'목표비중 API 연결 후 조회돼요. 아래 리밸 카드는 그대로 볼 수 있어요.'),'hint'));
+}
+
 function renderView(){
  const meta=modes[page],isStrategy=Object.hasOwn(strategyItems,page),isSettings=Object.hasOwn(settingsItems,page);
  buttons('nav',navItems,isStrategy?'status':isSettings?'settings':page,k=>navigate(k==='status'?strategyPage:k==='settings'?settingsPage:k));
@@ -1044,6 +1152,7 @@ function renderView(){
  if(page==='orderSettings'){renderOrderSettings();return;}
  if(page==='roster'){renderRoster();return;}
  if(page==='params'||page==='ledger'){renderQueryView();return;}
+ if(page==='rebalance')renderTargetWeights();
  if(!meta[2]){panel(meta[0],'미연결',meta[1]);return;}
  if(!sheetView){
   if(page==='home')homeTimeline();
@@ -1107,6 +1216,7 @@ async function loadView(force=false){
  if(page==='params'||page==='ledger')return loadQueryView(force);
  if(page==='orderSettings')return loadOrderSettings(force);
  if(page==='roster')return loadRoster(force);
+ if(page==='rebalance')void loadTargetWeights(force);
  const id=modes[page][2];if(!current||!id||(!force&&sheetView))return;
  viewController?.abort();const req=new AbortController();viewController=req;sheetError='';loading=true;
  renderView();
