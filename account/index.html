@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Board account release: 2026-12-24, FX and read-only ledger API -->
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-EBy9BgmY5wCPzPPlxzZwzYy/ySkkeR7c4tyCgUf/qwc='; style-src 'sha256-I4N6Ec20pwXVHdlT9VDFPe2fA1fk909MplCqDY3fv5I='"><style>:root{font-family:system-ui,"Malgun Gothic",sans-serif;color:#e9eef5;background:#0b0f15;--bg:#0b0f15;--panel:#131922;--line:#273140;--muted:#aab7c7;--mint:#82e8ca;--blue:#91b8ff;--warn:#f3cb87}*{box-sizing:border-box}body{margin:0}header{background:#10151d;border-bottom:1px solid var(--line)}.head,nav,main,footer{max-width:1150px;margin:auto;padding-inline:24px}.head{height:75px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand i{background:#214237;color:var(--mint);border-radius:12px;padding:7px 11px;font-style:normal;font-size:21px}.brand strong{display:block;font-size:18px}.brand small,small,.muted{color:var(--muted);font-size:14px}nav{display:flex;gap:4px;overflow:auto;scrollbar-width:thin}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);white-space:nowrap;padding:12px 14px}nav button.active{border-bottom-color:var(--mint);color:var(--mint)}main{padding-top:30px;min-height:70vh}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:-.055em;margin:6px 0 8px}h2{font-size:1.15rem}h3{font-size:1rem}.eyebrow{font-size:14px;color:var(--mint);font-weight:700;letter-spacing:.035em}.intro{color:var(--muted);line-height:1.6;margin-bottom:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stack{display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.notice{background:#211c16;border-color:#50402b}.notice p{margin-top:7px}.sub{color:var(--muted);line-height:1.55;font-size:14px}.tag{display:inline-flex;align-items:center;border-radius:7px;border:1px solid #3b4b58;background:#192431;color:#bed2ee;padding:4px 9px;font-size:13px;white-space:nowrap}.demo{color:var(--warn);border-color:#4c3b25;background:#282015}.good{color:var(--mint)}.warn{color:var(--warn)}.metric{display:block;font-size:clamp(1.55rem,3vw,2.2rem);font-weight:720;letter-spacing:-.045em;margin:8px 0}.num,td,input{font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{border:1px solid #3a4858;border-radius:9px;padding:9px 12px;background:#1b2735;color:#ecf1f8;cursor:pointer;font-weight:650;min-height:42px}button:hover{filter:brightness(1.2)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.primary{background:var(--mint);border-color:var(--mint);color:#0a251e}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 8px;white-space:nowrap;font-size:14px}th{color:var(--muted);font-weight:600}td input{width:82px}.bar{height:6px;background:#253243;border-radius:10px;margin:11px 0}.bar span{display:block;height:100%;border-radius:10px;background:var(--mint)}.facts{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}.tag.off{color:#aab7c7;background:none}.rule{border-top:1px solid var(--line);margin:12px 0;padding-top:12px}.field{display:grid;gap:6px;color:#c8d3e0;font-size:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}input:not([type=checkbox]),select{border:1px solid #42516a;background:#0e141c;color:#f0f4f9;border-radius:8px;padding:9px;min-height:40px;max-width:100%;min-width:0}input[type=checkbox]{accent-color:#70d9bb;width:17px;height:17px}.checks{display:flex;flex-wrap:wrap;gap:9px 15px;margin:12px 0}.checks label{display:flex;align-items:center;gap:5px;font-size:14px}fieldset{border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0}legend{color:var(--muted);padding:0 6px}footer{color:var(--muted);font-size:13px;padding-block:24px}dialog{background:var(--panel);color:#e9eef5;border:1px solid #47576b;border-radius:16px;width:min(620px,calc(100% - 24px));max-height:88vh;padding:19px;overflow:auto}dialog::backdrop{background:#03080dcc}.error{color:#ffadab;min-height:18px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#toast:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#183e31;color:#cffbe9;border:1px solid #38745f;border-radius:12px;padding:11px 13px;max-width:90vw;width:max-content;z-index:4}.flow{display:grid;gap:7px;margin:8px 0;color:var(--muted)}.chart{display:flex;gap:8px;height:78px;align-items:end;margin-top:10px}.chart i{width:14%;background:#43736f;border-radius:4px 4px 0 0}.chart i:last-child{background:var(--mint)}@media(max-width:600px){.head,nav,main,footer{padding-inline:14px}.head{height:66px}.brand small{display:none}nav button{padding-inline:11px}main{padding-top:20px}.panel{padding:13px}.formgrid{gap:8px}.tag{font-size:12px}th,td{padding:8px 6px}.strategy-table .wide{display:none}.strategy-table input{width:65px}}
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-rpWUn7xMjczMEuRneXX4xNLjzPQn++UQ6YG58HwgmMI='; style-src 'sha256-3LL5dscHIi1gAJabAlww/lBsuM8SKH7yIn5Rok72O+Q='"><style>:root{font-family:system-ui,"Malgun Gothic",sans-serif;color:#e9eef5;background:#0b0f15;--bg:#0b0f15;--panel:#131922;--line:#273140;--muted:#aab7c7;--mint:#82e8ca;--blue:#91b8ff;--warn:#f3cb87}*{box-sizing:border-box}body{margin:0}header{background:#10151d;border-bottom:1px solid var(--line)}.head,nav,main,footer{max-width:1150px;margin:auto;padding-inline:24px}.head{height:75px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.brand i{background:#214237;color:var(--mint);border-radius:12px;padding:7px 11px;font-style:normal;font-size:21px}.brand strong{display:block;font-size:18px}.brand small,small,.muted{color:var(--muted);font-size:14px}nav{display:flex;gap:4px;overflow:auto;scrollbar-width:thin}nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted);white-space:nowrap;padding:12px 14px}nav button.active{border-bottom-color:var(--mint);color:var(--mint)}main{padding-top:30px;min-height:70vh}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:-.055em;margin:6px 0 8px}h2{font-size:1.15rem}h3{font-size:1rem}.eyebrow{font-size:14px;color:var(--mint);font-weight:700;letter-spacing:.035em}.intro{color:var(--muted);line-height:1.6;margin-bottom:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.stack{display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.notice{background:#211c16;border-color:#50402b}.notice p{margin-top:7px}.sub{color:var(--muted);line-height:1.55;font-size:14px}.tag{display:inline-flex;align-items:center;border-radius:7px;border:1px solid #3b4b58;background:#192431;color:#bed2ee;padding:4px 9px;font-size:13px;white-space:nowrap}.demo{color:var(--warn);border-color:#4c3b25;background:#282015}.good{color:var(--mint)}.warn{color:var(--warn)}.metric{display:block;font-size:clamp(1.55rem,3vw,2.2rem);font-weight:720;letter-spacing:-.045em;margin:8px 0}.num,td,input{font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{border:1px solid #3a4858;border-radius:9px;padding:9px 12px;background:#1b2735;color:#ecf1f8;cursor:pointer;font-weight:650;min-height:42px}button:hover{filter:brightness(1.2)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}.primary{background:var(--mint);border-color:var(--mint);color:#0a251e}.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 8px;white-space:nowrap;font-size:14px}th{color:var(--muted);font-weight:600}td input{width:82px}.bar{height:6px;background:#253243;border-radius:10px;margin:11px 0}.bar span{display:block;height:100%;border-radius:10px;background:var(--mint)}.facts{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}.tag.off{color:#aab7c7;background:none}.rule{border-top:1px solid var(--line);margin:12px 0;padding-top:12px}.field{display:grid;gap:6px;color:#c8d3e0;font-size:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}input:not([type=checkbox]),select{border:1px solid #42516a;background:#0e141c;color:#f0f4f9;border-radius:8px;padding:9px;min-height:40px;max-width:100%;min-width:0}input[type=checkbox]{accent-color:#70d9bb;width:17px;height:17px}.checks{display:flex;flex-wrap:wrap;gap:9px 15px;margin:12px 0}.checks label{display:flex;align-items:center;gap:5px;font-size:14px}fieldset{border:1px solid var(--line);border-radius:9px;padding:10px;margin:8px 0}legend{color:var(--muted);padding:0 6px}footer{color:var(--muted);font-size:13px;padding-block:24px}dialog{background:var(--panel);color:#e9eef5;border:1px solid #47576b;border-radius:16px;width:min(620px,calc(100% - 24px));max-height:88vh;padding:19px;overflow:auto}dialog::backdrop{background:#03080dcc}.error{color:#ffadab;min-height:18px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#toast:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#183e31;color:#cffbe9;border:1px solid #38745f;border-radius:12px;padding:11px 13px;max-width:90vw;width:max-content;z-index:4}.flow{display:grid;gap:7px;margin:8px 0;color:var(--muted)}.chart{display:flex;gap:8px;height:78px;align-items:end;margin-top:10px}.chart i{width:14%;background:#43736f;border-radius:4px 4px 0 0}.chart i:last-child{background:var(--mint)}@media(max-width:600px){.head,nav,main,footer{padding-inline:14px}.head{height:66px}.brand small{display:none}nav button{padding-inline:11px}main{padding-top:20px}.panel{padding:13px}.formgrid{gap:8px}.tag{font-size:12px}th,td{padding:8px 6px}.strategy-table .wide{display:none}.strategy-table input{width:65px}}
 .weight-pair{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px}.weight-current,.weight-target,.weight-input{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.weight-current{color:var(--muted)}.weight-current strong{color:#dbe4f2}.weight-target{color:#e9eef5}.strategy-table .weight-input input{width:72px}.alloc{display:grid;grid-template-columns:190px minmax(150px,310px);gap:36px;align-items:center;justify-content:start;margin:18px 0}.donut{width:177px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}.donut>div{width:72%;aspect-ratio:1;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:14px}.donut strong{color:#e9eef5;font-size:26px}.alloc-legend{display:grid;gap:8px;color:var(--muted);font-size:14px}.alloc-legend div{display:flex;justify-content:space-between;gap:12px}.alloc-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}.alloc-legend b{color:#e9eef5}.spark{width:100%;height:114px;margin:14px 0 6px}.period-pick[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}@media(max-width:480px){.weight-pair{flex-direction:column;align-items:flex-start;gap:4px}.strategy-table .weight-input input{width:62px}.alloc{grid-template-columns:115px 1fr;gap:15px}.donut{width:110px}.donut strong{font-size:20px}.alloc-legend{font-size:13px;gap:5px}}
 .currency-bar{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 24px 11px;color:var(--blue);font-size:14px}.currency-bar button,.strategy-nav button{min-height:34px;padding:6px 10px;font-size:14px}.strategy-nav{padding-bottom:18px}.strategy-nav .seg{background:#111923;border:1px solid var(--line);border-radius:11px;padding:8px}.op-row{display:grid;grid-template-columns:minmax(82px,1fr) minmax(76px,1fr) 1.7fr;gap:10px;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}.op-row time,.op-row span{color:var(--muted)}.op-next{background:#18302d;border-radius:8px}.op-next strong{color:var(--mint)}.status-line{padding:14px 0 3px;color:var(--warn)}.account-table select,.account-table .acct-text{width:118px}.account-table .rank-field{width:65px}.account-table td:last-child{position:sticky;right:0;background:var(--panel)}.account-table input[type=checkbox]{vertical-align:middle}.donut-widget{position:relative;width:177px;aspect-ratio:1}.donut-svg{width:100%;height:100%;transform:rotate(-90deg)}.donut-slice{cursor:pointer}.donut-slice:hover,.donut-slice:focus{stroke-width:29;outline:none}.donut-label{position:absolute;inset:25%;display:grid;place-content:center;justify-items:center;pointer-events:none;color:var(--muted);font-size:14px}.donut-label strong{font-size:26px;color:#f0f5fb}.donut-tip{position:absolute;z-index:2;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:7px;padding:6px 8px;background:#293746;font-size:13px;font-weight:650;pointer-events:none}.f-value{color:var(--blue)}@media(max-width:600px){.currency-bar{padding-inline:14px}.currency-bar small{font-size:12px}}@media(max-width:480px){.donut-widget{width:110px}.donut-label strong{font-size:18px}.donut-label span{font-size:11px}.donut-tip{font-size:11px}.op-row{font-size:13px;gap:6px}.currency-bar{flex-wrap:wrap}}
 .rank-arrows{display:inline-flex;align-items:center;gap:5px}.rank-arrows b{min-width:1.4em;text-align:center}.rank-arrows button{padding:5px 8px;min-height:36px;min-width:33px}.rank-arrows button:disabled{opacity:.35;cursor:default;filter:none}.review-month-controls,.review-month-controls form{display:flex;align-items:end;gap:10px;flex-wrap:wrap}.review-month-controls input{width:10em}.review-month-controls+.error:empty{display:none}.alloc{grid-template-columns:190px minmax(225px,390px)}.alloc-legend .table-wrap{width:100%;display:block}.alloc-table th:not(:first-child),.alloc-table td:not(:first-child){text-align:right}.alloc-table th,.alloc-table td{padding-block:7px}.order-table .price-match td{background:#18302d}.order-table .price-match td:first-child{box-shadow:inset 3px 0 #82e8ca;padding-left:12px}.migration-steps{color:var(--muted);line-height:1.7;padding-left:1.5em}.migration-steps strong{color:#e9eef5}@media(max-width:520px){.alloc{grid-template-columns:1fr;gap:10px}.donut-widget{justify-self:center}.alloc-legend .alloc-table td,.alloc-legend .alloc-table th{font-size:13px}.donut-tip{max-width:90vw}.review-month-controls{align-items:start}}
@@ -66,6 +66,40 @@ th,td{font-size:13px;padding:7px 8px}.sub,.hint{font-size:12px}nav button,.curre
 
 .orders-two-column{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}.orders-two-column>.panel{min-width:0;margin:0}.orders-two-column .scroll{max-width:100%}
 @media(max-width:850px){.orders-two-column{grid-template-columns:1fr}}
+.badge.src-server{background:var(--mint);border-color:var(--mint);color:#05231b}
+:root[data-theme="1"] .badge.src-server,:root[data-theme="2"] .badge.src-server{color:#fff}
+.badge.src-sheet{background:#2a1f12;border-color:#b8722c;color:#ffc98a}
+:root[data-theme="1"] .badge.src-sheet,:root[data-theme="2"] .badge.src-sheet{background:#fff1e2;color:#9a4f12}
+.badge.unlinked{color:var(--muted);border-color:var(--line);background:transparent}
+.badge.warn-badge{background:#f3cb87;border-color:#f3cb87;color:#3a2a08}
+.badge.iso{background:#2c1416;border-color:#d4585c;color:#ffadab}
+:root[data-theme="1"] .badge.iso,:root[data-theme="2"] .badge.iso{background:#fdeaea;color:#a32226}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.rebal-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:12px 0}
+.rebal-kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.rebal-kpi small{display:block;color:var(--muted);font-size:12px}
+.rebal-kpi strong{display:block;font-size:clamp(1.4rem,4vw,2rem);font-weight:750;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:5px;overflow-wrap:anywhere}
+.strategy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px;margin-top:10px}
+.rebal-strategy{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.rebal-strategy.isolated{border-color:#d4585c;box-shadow:inset 3px 0 #d4585c}
+.exec-item.isolated{border-color:#d4585c;box-shadow:inset 3px 0 #d4585c}
+.rebal-strategy h4{margin:0;font-size:15px}
+.rebal-hero{display:block;font-size:clamp(1.35rem,4vw,1.8rem);font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:2px 0 4px}
+.rebal-hero.pos{color:var(--mint)}.rebal-hero.neg{color:#e58b7f}
+.strategy-lines{display:grid;gap:4px;margin:8px 0 0}
+.strategy-lines div{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.strategy-lines b{color:inherit;font-variant-numeric:tabular-nums;font-weight:650;text-align:right}
+.strategy-note{color:var(--muted);font-size:12px;margin-top:7px;line-height:1.45}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.filter-chips button{min-height:32px;padding:4px 10px;font-size:12px;border-radius:16px}
+.filter-chips button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:color-mix(in srgb,var(--mint) 10%,transparent)}
+.exec-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--panel)}
+.exec-head{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;font-size:13px}
+.exec-head time{color:var(--muted);font-variant-numeric:tabular-nums}
+.exec-head .exec-strategy{font-weight:650}
+.exec-amount{font-weight:700;font-variant-numeric:tabular-nums}
+.kv-grid{display:grid;grid-template-columns:minmax(86px,140px) minmax(0,1fr);gap:3px 10px;margin:7px 0 0;font-size:12px}
+.kv-grid dt{color:var(--muted)}.kv-grid dd{margin:0;overflow-wrap:anywhere}
 </style><title>투자관리</title></head>
 <body><header class="floating"><div class="header-layout"><div class="head"><div class="brand"><i aria-hidden="true">▦</i><div><strong>투자 관리</strong><small>포트폴리오 운영</small></div></div><span id="connectionBadge" class="tag">연결 전</span></div>
 <div class="currency-bar"><span><strong id="headerUnit">잔고 표시</strong> <small id="fxQuote" aria-live="polite">· USD/KRW —</small></span><div class="seg" role="group" aria-label="계좌잔고 표시 통화"><button id="balanceUSD" type="button" aria-pressed="true">USD</button><button id="balanceKRW" type="button" aria-pressed="false">KRW</button><button id="autoStatus" type="button" aria-pressed="false" disabled>자동 로그인 꺼짐</button><button id="theme" type="button" aria-label="컬러 모드 전환">어둡게</button></div></div>
@@ -309,7 +343,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refre
 
 function disconnect(){
  resetFxRate();
- resetOrderSettings();resetRoutingExceptions();resetRoster();resetTargetWeights();
+ resetOrderSettings();resetRoutingExceptions();resetRoster();resetTargetWeights();resetRebalViews();
  manualStarted=true;controller?.abort();controller=null;current=null;accounts=[];accountMeta=null;reviewResults=new Map();reviewLoading=false;resetEditor();
  const p=getPrefs();if(p)setPrefs({...p,auto:false});
  by('auto').checked=false;by('connect').hidden=false;by('loginNote').hidden=false;by('loginNote').textContent='연결을 끊었어요.';void forgetDevice();void deviceRecord('delete',null,editDeviceSlot).catch(()=>{});
@@ -338,7 +372,7 @@ async function refresh(){
 }
 async function connect(url,key,{remember=false,auto=false,silent=false,device=false}={}){
  resetFxRate();
- resetOrderSettings();resetRoutingExceptions();resetRoster();resetTargetWeights();
+ resetOrderSettings();resetRoutingExceptions();resetRoster();resetTargetWeights();resetRebalViews();
  viewController?.abort();viewController=null;sheetView=null;queryView=null;queryError='';lastSync=null;sheetError='';loading=false;verifiedSheets=false;accountSeen=false;accountMeta=null;accountStamp='';
  accounts=[];draw();by('stamp').textContent='마지막 조회 없음';
  lastLoginHttp=0;
@@ -427,7 +461,7 @@ const modes={home:['최종 포트폴리오','명의별 전략 배분과 보유�
  params:['전략 파라미터','명의별 전략 파라미터를 조회해요. 확인 안 된 값은 비워 둬요.','params'],
  review:['전략 점검','실운용 전략 원장의 최근 12개월과 직전 10년을 비교해요.',null],
  ledger:['전략 원장','명의별·전략별 실제 원장을 조회해요. 확인 안 된 값은 비워 둬요.','ledger'],
- orders:['주문관리','명의별 원주문과 잔고, 발주 결과를 한 화면에서 확인해요.','orders'],
+ orders:['주문관리','주문기(키움·메리츠)의 원주문과 잔고, 발주 결과를 한 화면에서 확인해요.','orders'],
  accounts:['계좌설정','미국·국내 계좌설정을 한 곳에서 조회·편집해요.',null],
  server:['스케줄러','API와 시트 조회 연결 여부를 봐요.',null]};
 const initial=window.location.hash.slice(1);
@@ -449,8 +483,53 @@ function navigate(item){
 }
 function panel(title,source,description){
  const sec=create('section',undefined,'panel');const head=create('div',undefined,'panel-head');
- head.append(create('h2',title),badge(source,source==='시트 조회'?'sheet':'pending'));sec.append(head);
+ const sourceMark=source==='시트 폴백'?sourceBadge('sheet_fallback'):source==='실서버'?sourceBadge('api_policy_snapshot'):badge(source,source==='시트 조회'?'sheet':'pending');
+ head.append(create('h2',title),sourceMark);sec.append(head);
  if(description)sec.append(create('p',description,'hint'));pane().append(sec);return sec;
+}
+// [보들선생님] 공통 출처·신선도·경고·격리 배지 헬퍼 (1단계).
+// 출처: 실서버(민트) / 시트 폴백(주황) / 미연결(회색). 경고(노랑)·격리(빨강)는 그 항목에만.
+// 빈 값은 0으로 속이지 않고 —로 표시한다.
+const SOURCE_BADGES={server:['실서버','src-server'],sheet:['시트 폴백','src-sheet'],none:['미연결','unlinked']};
+function sourceKind(source){const s=String(source??'').trim().toLowerCase();if(!s||s==='none')return 'none';return /sheet|fallback/.test(s)?'sheet':'server';}
+function sourceBadge(source){const entry=SOURCE_BADGES[sourceKind(source)];return badge(entry[0],entry[1]);}
+function warningBadge(text){return badge('⚠ '+(text||'경고'),'warn-badge');}
+function isolatedBadge(text){return badge(text||'격리','iso');}
+function freshness(ts){
+ const t=Date.parse(ts??'');
+ if(!Number.isFinite(t))return {label:'관측 시각 미확인',stale:false};
+ const minutes=Math.max(0,Math.floor((Date.now()-t)/60000));
+ if(minutes<1)return {label:'방금',stale:false};
+ if(minutes<60)return {label:minutes+'분 전',stale:false};
+ const hours=Math.floor(minutes/60);
+ if(hours<72)return {label:hours+'시간 전',stale:false};
+ return {label:hours+'시간 전 · 72시간 초과',stale:true};
+}
+function freshnessBadge(ts){
+ const f=freshness(ts);
+ return f.stale?warningBadge('관측 '+f.label+' · 갱신 대기'):badge('관측 '+f.label,'pending');
+}
+function kstText(ts){
+ const t=Date.parse(ts??'');
+ if(!Number.isFinite(t))return '';
+ return new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'short',timeStyle:'short'}).format(new Date(t))+' KST';
+}
+function usdAmount(raw){
+ if(raw===null||raw===undefined||typeof raw==='boolean')return null;
+ if(typeof raw==='number')return Number.isFinite(raw)?raw:null;
+ const s=String(raw).trim().replace(/[$,%\s]/g,'').replace(/−/g,'-');
+ if(!s)return null;
+ const n=Number(s);return Number.isFinite(n)?n:null;
+}
+function usdText(raw,{sign=false}={}){
+ const n=usdAmount(raw);if(n===null)return '—';
+ const body=Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ if(sign&&n>0)return '+$'+body;
+ return (n<0?'-$':'$')+body;
+}
+function pctText(raw){
+ const n=usdAmount(raw);if(n===null)return '—';
+ return n.toLocaleString('ko-KR',{maximumFractionDigits:2})+'%';
 }
 const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:4});
 function renderTable(parent,t){
@@ -741,7 +820,6 @@ function missingPanels(){
  if(page==='orders'&&!sheetView){
   panel('퉁치기 결과','미연결','검증된 결과 원본이 아직 연결되지 않았어요. 원주문표나 US-auto-trade 표시값을 실제 퉁치기 결과로 간주하지 않아요.');
  }
- if(page==='rebalance')panel('실행 이력','미연결','이 화면의 최근 증액·감액일은 시트 현황이에요. 서버 실행 이력은 별도 연결이 필요해요.');
  if(page==='history')panel('신정 F · 동규 E 모의 비교','미연결','실전과 모의의 공통 날짜·통화로 맞춘 수익률 원장이 연결되면 겹쳐 보여줘요. 현재는 일치 여부를 판단할 수 없어요.');
 }
 function rebalanceDisplayTable(table){
@@ -842,6 +920,217 @@ function renderRebalanceRankTable(parent,t){
   for(let i=0;i<rows.length;i++){const field=create('input');field.type='number';field.min='1';field.step='1';field.className='rank-field';field.setAttribute('aria-label',String(rows[i][strategy])+' 매수 우선순위');field.value=rebalanceRankDraft.values.get(keys[i])??'';field.addEventListener('input',()=>rebalanceRankDraft.values.set(keys[i],field.value));rows[i][rank]=field;}
  }
  renderTable(parent,{...t,rows});parent.append(create('p',rebalanceRankNote||'예수금 소진 순위 · 계좌 매수 순위와 별도','hint'));
+}
+
+// [보들선생님] 리밸런싱 1단계 — GET /v1/rebal/dashboard 카드(실서버).
+// 응답: {schema:"rebal-dashboard/v1", source, observed_at, receipt_id?, warnings?,
+//        owners:[{owner, idle_cash_usd, available_usd, strategies:[{strategy,
+//          planned_allocation_usd, target_usd, target_weight_pct, current_usd,
+//          diff_usd, after_seed_usd, status_ko, next_action_ko}]}]}
+// API 실패/미응답/503이면 기존 sheet-views/rebalance 표로 폴백하고 시트 폴백 배지를 단다.
+// /v1/rebal/snapshot(생산자 전용)과 /v1/rebal/proposals/calculate(증빙 필요)는 부르지 않는다.
+let rebalDash=null,rebalDashError='',rebalDashRequest=null,rebalDashConnection=null,rebalDashLoading=false;
+let execHistory=null,execHistoryError='',execHistoryRequest=null,execHistoryConnection=null,execHistoryLoading=false,execFilter='all';
+function resetRebalViews(){
+ rebalDashRequest?.abort();rebalDashRequest=null;rebalDash=null;rebalDashError='';rebalDashConnection=null;rebalDashLoading=false;
+ execHistoryRequest?.abort();execHistoryRequest=null;execHistory=null;execHistoryError='';execHistoryConnection=null;execHistoryLoading=false;execFilter='all';
+}
+async function loadRebalDashboard(force=false){
+ if(!current)return;
+ if(!force&&rebalDash&&rebalDashConnection===current)return;
+ rebalDashRequest?.abort();const request=new AbortController(),connection=current;rebalDashRequest=request;
+ rebalDashLoading=true;rebalDashError='';if(page==='rebalance')renderView();
+ const timer=setTimeout(()=>request.abort(),15000);
+ try{
+  const res=await fetch(new URL('/v1/rebal/dashboard',connection.url),{credentials:'omit',cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+connection.key},signal:request.signal});
+  if(!res.ok)throw Error(res.status===404?'리밸 대시보드 경로가 서버에 아직 연결되지 않았어요.':res.status===401||res.status===403?'조회 키를 확인해 주세요.':res.status===503?'리밸 대시보드를 지금 조회할 수 없어요 (503).':'리밸 대시보드를 조회하지 못했어요.');
+  const data=await res.json();
+  if(!data||data.schema!=='rebal-dashboard/v1'||!Array.isArray(data.owners))throw Error('리밸 대시보드 응답 형식이 예상과 달라요.');
+  if(current!==connection||rebalDashRequest!==request)return;
+  rebalDash=data;rebalDashConnection=connection;rebalDashError='';lastSync=new Date();
+ }catch(e){if(current===connection&&rebalDashRequest===request){rebalDash=null;rebalDashConnection=null;rebalDashError=e.name==='AbortError'?'조회 시간이 초과됐어요.':e instanceof TypeError?'리밸 대시보드 API에 연결하지 못했어요.':e.message;}}
+ finally{clearTimeout(timer);if(rebalDashRequest===request){rebalDashRequest=null;rebalDashLoading=false;if(page==='rebalance')renderView();}}
+}
+async function loadExecutionHistory(force=false){
+ if(!current)return;
+ if(!force&&execHistory&&execHistoryConnection===current)return;
+ execHistoryRequest?.abort();const request=new AbortController(),connection=current;execHistoryRequest=request;
+ execHistoryLoading=true;execHistoryError='';if(page==='rebalance')renderView();
+ const timer=setTimeout(()=>request.abort(),15000);
+ try{
+  const res=await fetch(new URL('/v1/execution-history',connection.url),{credentials:'omit',cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+connection.key},signal:request.signal});
+  if(res.status===404||res.status===410)throw Error(res.status===410?'실행 이력 API가 아직 공개되지 않았어요.':'실행 이력 경로가 서버에 아직 연결되지 않았어요.');
+  if(res.status===401||res.status===403)throw Error('조회 키를 확인해 주세요.');
+  if(!res.ok)throw Error('실행 이력을 조회하지 못했어요.');
+  const data=await res.json();
+  if(!data||typeof data.available!=='boolean'||!('as_of' in data)||!('source' in data))throw Error('실행 이력 응답 형식이 예상과 달라요.');
+  if(current!==connection||execHistoryRequest!==request)return;
+  execHistory=data;execHistoryConnection=connection;execHistoryError='';lastSync=new Date();
+ }catch(e){if(current===connection&&execHistoryRequest===request){execHistory=null;execHistoryConnection=null;execHistoryError=e.name==='AbortError'?'조회 시간이 초과됐어요.':e instanceof TypeError?'실행 이력 API에 연결하지 못했어요.':e.message;}}
+ finally{clearTimeout(timer);if(execHistoryRequest===request){execHistoryRequest=null;execHistoryLoading=false;if(page==='rebalance')renderView();}}
+}
+const rebalProblem=s=>!s||s.current_usd===null||s.current_usd===undefined||(typeof s.status_ko==='string'&&/(오류|불일치|격리|대기)/.test(s.status_ko));
+function renderRebalanceDashboardCards(){
+ const d=rebalDash,sec=create('section',undefined,'panel'),head=create('div',undefined,'panel-head');
+ const wrap=create('div',undefined,'badge-row');wrap.append(create('h2','리밸런싱'),sourceBadge(d.source),freshnessBadge(d.observed_at));
+ head.append(wrap);sec.append(head);
+ sec.append(create('p','관측 시각 '+(kstText(d.observed_at)||'미확인')+(d.receipt_id?' · 증빙 '+String(d.receipt_id):'')+(Number.isInteger(d.policy_seq)?' · 정책 rev '+d.policy_seq:'')+(Number.isInteger(d.snapshot_seq)?' · 스냅샷 rev '+d.snapshot_seq:''),'hint'));
+ const warnings=Array.isArray(d.warnings)?d.warnings:[];
+ if(warnings.length){const wb=create('div',undefined,'badge-row');for(const w of warnings)wb.append(warningBadge(typeof w==='string'?w:(w?.warning_ko||w?.code||'경고')));sec.append(wb);}
+ pane().append(sec);
+ const owners=Array.isArray(d.owners)?d.owners.filter(o=>o&&o.owner===owner):[];
+ if(!owners.length){const miss=create('p','','hint');miss.append(isolatedBadge('격리'),' 선택한 명의('+owner+')의 리밸 데이터가 응답에 없어요.');sec.append(miss);}
+ for(const o of owners){
+  const kpis=create('div',undefined,'rebal-summary');
+  const kpi=(label,value)=>{const k=create('div',undefined,'rebal-kpi');k.append(create('small',label),create('strong',value));kpis.append(k);};
+  kpi(owner+' · 전체 유휴현금',usdText(o.idle_cash_usd));
+  kpi('배정 가능 현금',usdText(o.available_usd));
+  const totals=policyDoc?.doc&&policyConnection===current?policyTotals(policyDoc.doc.rows):null;
+  if(totals){const total=totals[owner],k=create('div',undefined,'rebal-kpi'),line=create('div',undefined,'badge-row');
+   k.append(create('small',owner+' · 활성 목표비중 합계'));line.append(create('strong',total.toFixed(2)+'%'));
+   if(total>100)line.append(warningBadge(total>150?'150% 초과 · 저장 불가':'100% 초과'));
+   k.append(line);kpis.append(k);}
+  sec.append(kpis);
+  const grid=create('div',undefined,'strategy-grid');sec.append(grid);
+  for(const s of Array.isArray(o.strategies)?o.strategies:[]){
+   const problem=rebalProblem(s),card=create('section',undefined,'rebal-strategy'+(problem?' isolated':''));
+   const ch=create('div',undefined,'badge-row');ch.append(create('h4',String(s.strategy??'전략 이름 없음')));
+   if(problem)ch.append(isolatedBadge('격리 · '+(s.next_action_ko||s.status_ko||'값 없음')));
+   card.append(ch);
+   const planned=usdAmount(s.planned_allocation_usd);
+   card.append(create('small','배정예정액','hint'),create('strong',usdText(s.planned_allocation_usd,{sign:true}),'rebal-hero'+(planned===null?'':planned>0?' pos':planned<0?' neg':'')));
+   const lines=create('div',undefined,'strategy-lines');
+   const line=(label,value)=>{const r=create('div');r.append(create('span',label),create('b',value));lines.append(r);};
+   line('목표액',usdText(s.target_usd));line('목표 비중',pctText(s.target_weight_pct));line('현재 평가액',usdText(s.current_usd));line('차액',usdText(s.diff_usd));line('적용 후 시드',usdText(s.after_seed_usd));
+   card.append(lines);
+   if(s.status_ko)card.append(create('span',String(s.status_ko),'tag '+(/대기|검증|불일치|오류/.test(String(s.status_ko))?'demo':'good')));
+   if(s.next_action_ko)card.append(create('p',String(s.next_action_ko),'strategy-note'));
+   grid.append(card);
+  }
+ }
+ sec.append(create('p','승인·적용은 아직 열리지 않았어요. 리밸 계산 미리보기는 준비 중 · 서버 증빙 API 연결 후 활성화. 빈 값은 0이 아니라 —로 표시해요.','hint'));
+}
+function renderRebalanceFallback(){
+ if(rebalDashLoading){panel('리밸런싱 카드','조회 중','리밸 대시보드 API를 조회하고 있어요. 조회가 끝나면 아래 시트 표가 카드로 바뀌어요.');return;}
+ const top=create('section',undefined,'panel'),head=create('div',undefined,'panel-head');
+ const wrap=create('div',undefined,'badge-row');wrap.append(create('h2','리밸런싱'),sourceBadge(sheetView?'sheet_fallback':'none'));
+ if(sheetView)wrap.append(freshnessBadge(sheetView.observed_at));
+ head.append(wrap);top.append(head);
+ if(rebalDashError)top.append(create('p','실서버 리밸 대시보드를 불러오지 못해 시트 값으로 표시해요 · '+rebalDashError,'hint'));
+ else if(!sheetView)top.append(create('p',sheetError||(loading?'시트 조회 중':'시트 조회를 시작해 주세요.'),'hint'));
+ else top.append(create('p','시트 폴백 값은 조회용이에요. 실서버 대시보드가 연결되면 카드로 바뀌어요.','hint'));
+ if(sheetView&&sheetError)top.append(create('p','최신 조회 실패: '+sheetError+' 마지막 성공 응답을 이 세션에서만 표시하고 있어요.','hint'));
+ pane().append(top);
+ if(!sheetView)return;
+ const list=sheetView.tables.filter(t=>!t.owner||t.owner===owner);
+ list.forEach(t=>{const p=panel(t.title,'시트 폴백');renderRebalanceRankTable(p,t);});
+ if(!list.length)panel(modes.rebalance[0],'미연결','선택한 명의에서 표시할 시트 자료를 확인하지 못했어요.');
+ if(sheetView.references.length){
+  const p=panel('원본 시트','시트 폴백','Google 계정에 접근 권한이 있어야 열 수 있어요.');
+  for(const ref of sheetView.references){
+   let u;try{u=new URL(ref.url);}catch{continue;}
+   if(u.origin!=='https://docs.google.com'||!u.pathname.startsWith('/spreadsheets/d/'))continue;
+   const a=create('a',ref.label+' 열기','source-link');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';p.append(a);
+  }
+ }
+}
+function renderRebalancePage(){
+ renderTargetWeights();
+ if(!current){panel('리밸런싱 카드','미연결','먼저 계좌설정 API로 로그인해 주세요.');renderExecutionHistory();return;}
+ if(rebalDash&&rebalDashConnection===current)renderRebalanceDashboardCards();else renderRebalanceFallback();
+ renderExecutionHistory();
+}
+const EXEC_TIME_KEYS=['ts_kst','ts','timestamp','time','executed_at','created_at','observed_at','as_of','date_time','datetime','date'];
+const EXEC_LABELS={ts_kst:'시각(KST)',ts:'시각',timestamp:'시각',time:'시각',executed_at:'실행 시각',created_at:'생성 시각',observed_at:'관측 시각',as_of:'기준 시각',date_time:'일시',datetime:'일시',date:'날짜',owner:'명의',strategy:'전략',action:'구분',kind:'구분',type:'구분',amount_usd:'금액(USD)',amount:'금액',from_usd:'이전(USD)',to_usd:'이후(USD)',status:'상태',status_ko:'상태',reason_ko:'사유',reason:'사유',error:'오류',mismatch:'불일치',isolated:'격리',note:'메모',note_ko:'메모',session:'세션',receipt_id:'증빙'};
+function execRows(env){
+ const d=env?.data;
+ if(Array.isArray(d))return d.filter(r=>r&&typeof r==='object');
+ if(d&&Array.isArray(d.rows))return d.rows.filter(r=>r&&typeof r==='object');
+ if(d&&Array.isArray(d.items))return d.items.filter(r=>r&&typeof r==='object');
+ if(Array.isArray(env?.rows))return env.rows.filter(r=>r&&typeof r==='object');
+ if(d&&typeof d==='object')return [d];
+ return null;
+}
+function execTimeKey(r){return EXEC_TIME_KEYS.find(k=>r&&Object.hasOwn(r,k)&&r[k]!==null&&r[k]!==undefined&&r[k]!=='')||'';}
+function execTimeText(r){
+ const k=execTimeKey(r);if(!k)return '';
+ const v=r[k],t=Date.parse(v);
+ if(Number.isFinite(t))return new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(t));
+ return String(v);
+}
+function execAction(r){
+ const raw=String(r?.action??r?.kind??r?.type??'').trim();
+ const low=raw.toLowerCase();
+ if(/increase|증액|add/.test(low))return '증액';
+ if(/decrease|감액|reduce/.test(low))return '감액';
+ if(/rebal|리밸/.test(low))return '리밸런싱';
+ if(/error|fail|오류|실패/.test(low))return '오류';
+ return raw;
+}
+function execIsProblem(r){
+ if(!r||typeof r!=='object')return false;
+ const text=[r.status,r.status_ko,r.result,r.level,r.severity,r.action].filter(v=>typeof v==='string').join(' ').toLowerCase();
+ if(/(error|fail|warn|isolated|경고|오류|실패|격리|불일치)/.test(text))return true;
+ for(const k of ['error','reason_ko','mismatch','isolated','failed'])if(r[k])return true;
+ return false;
+}
+function execReason(r){
+ for(const k of ['reason_ko','reason','error','message','detail','note_ko','note'])if(r&&typeof r[k]==='string'&&r[k].trim())return r[k].trim();
+ return '';
+}
+function execValue(k,v){
+ if(v===null||v===undefined||v==='')return '—';
+ if(/_usd$/.test(k))return usdText(v);
+ if(typeof v==='boolean')return v?'예':'아니오';
+ if(typeof v==='number')return Number.isFinite(v)?String(v):'—';
+ if(typeof v==='object'){try{return JSON.stringify(v);}catch{return String(v);}}
+ return String(v);
+}
+function execItem(r){
+ const problem=execIsProblem(r),item=create('article',undefined,'exec-item'+(problem?' isolated':'')),head=create('div',undefined,'exec-head');
+ const timeText=execTimeText(r);if(timeText||execTimeKey(r))head.append(create('time',timeText||'—'));
+ const action=execAction(r);if(action)head.append(create('span',action,'tag '+(/오류|실패/.test(action)?'demo':'good')));
+ const who=[r.owner,r.strategy].filter(v=>v!==undefined&&v!==null&&String(v).trim()).map(String).join(' · ');
+ if(who)head.append(create('span',who,'exec-strategy'));
+ for(const k of ['amount_usd','amount']){if(Object.hasOwn(r,k)&&r[k]!==null&&r[k]!==undefined&&r[k]!==''){const n=usdAmount(r[k]);head.append(create('span',k==='amount_usd'&&n!==null?usdText(r[k],{sign:n>0}):execValue(k,r[k]),'exec-amount'));break;}}
+ if(problem)head.append(isolatedBadge('격리'));
+ item.append(head);
+ const reason=execReason(r);if(problem&&reason)item.append(create('p','사유 · '+reason,'strategy-note'));
+ const used=new Set(['owner','strategy',execTimeKey(r),'action','kind','type','amount_usd','amount']);
+ if(problem)for(const k of ['reason_ko','reason','error','message','detail','note_ko','note'])used.add(k);
+ const keys=Object.keys(r).filter(k=>!used.has(k));
+ if(keys.length){const dl=create('dl',undefined,'kv-grid');for(const k of keys)dl.append(create('dt',EXEC_LABELS[k]||k),create('dd',execValue(k,r[k])));item.append(dl);}
+ return item;
+}
+function renderExecutionHistory(){
+ const sec=create('section',undefined,'panel'),head=create('div',undefined,'panel-head'),wrap=create('div',undefined,'badge-row');
+ wrap.append(create('h2','실행 이력'));
+ if(!current){wrap.append(sourceBadge('none'));head.append(wrap);sec.append(head,create('p','먼저 계좌설정 API로 로그인해 주세요.','hint'));pane().append(sec);return;}
+ if(execHistory&&execHistoryConnection===current){
+  const env=execHistory,rows=execRows(env);
+  wrap.append(env.available?sourceBadge(env.source||'execution_history'):sourceBadge('none'));
+  if(env.available)wrap.append(freshnessBadge(env.as_of));
+  head.append(wrap);sec.append(head);
+  if(env.available===false){sec.append(create('p','연결 안 됨'+(env.reason?' ('+env.reason+')':'')+' · 서버 실행 이력이 아직 준비되지 않았어요.','hint'));pane().append(sec);return;}
+  if(!rows){sec.append(create('p','응답에서 실행 항목을 확인하지 못했어요. 값은 0으로 채우지 않아요.','hint'));pane().append(sec);return;}
+  const badCount=rows.filter(execIsProblem).length,chips=create('div',undefined,'filter-chips');
+  chips.setAttribute('role','group');chips.setAttribute('aria-label','실행 이력 필터');
+  for(const [id,label,n] of [['all','전체',rows.length],['ok','정상',rows.length-badCount],['warn','경고·오류',badCount]]){
+   const b=create('button',label+' ('+n+')');b.type='button';b.setAttribute('aria-pressed',String(execFilter===id));
+   b.addEventListener('click',()=>{execFilter=id;renderView();});chips.append(b);
+  }
+  sec.append(chips);
+  const shown=rows.filter(r=>execFilter==='all'||(execFilter==='warn'?execIsProblem(r):!execIsProblem(r)));
+  if(!rows.length)sec.append(create('p','아직 기록된 실행 이력이 없어요.','hint'));
+  else if(!shown.length)sec.append(create('p','이 필터에 해당하는 실행 이력이 없어요.','hint'));
+  for(const r of shown)sec.append(execItem(r));
+  sec.append(create('p','빈 값은 0으로 표시하지 않아요 · 출처 /v1/execution-history'+(env.as_of?' · 기준 '+String(env.as_of):''),'hint'));
+  pane().append(sec);return;
+ }
+ if(execHistoryLoading){wrap.append(badge('조회 중','pending'));head.append(wrap);sec.append(head,create('p','서버 실행 이력을 조회하고 있어요.','hint'));pane().append(sec);return;}
+ wrap.append(sourceBadge('none'));head.append(wrap);
+ sec.append(head,create('p','서버 실행 이력은 아직 연결되지 않았어요.'+(execHistoryError?' ('+execHistoryError+')':'')+' · 준비가 되면 이 카드가 자동으로 채워져요.','hint'));
+ pane().append(sec);
 }
 
 let orderSettingRows=[];
@@ -1109,8 +1398,12 @@ function renderTargetWeights(){
   button('취소',()=>{policyDraft=null;policyKey='';policyNote='';renderView();}).disabled=policySaving;
   const key=create('input');key.type='password';key.autocomplete='off';key.placeholder='편집 키';key.setAttribute('aria-label','편집 키');key.value=policyKey;key.addEventListener('input',()=>policyKey=key.value);actions.prepend(key);
  }
- const totalLine=create('p','','hint');
- const drawTotal=()=>{const totals=policyTotals(allRows);totalLine.textContent='활성 목표비중 합계 · 신정 '+totals['신정'].toFixed(2)+'% · 동규 '+totals['동규'].toFixed(2)+'%'+(totals[owner]>100&&totals[owner]<=150?' · '+owner+' 합계가 100%를 넘어요. 저장은 되지만 확인해 주세요.':totals[owner]>150?' · '+owner+' 합계가 150%를 넘어 저장할 수 없어요.':'');};
+ const totalLine=create('p','','hint'),warnRow=create('div',undefined,'badge-row');
+ const drawTotal=()=>{const totals=policyTotals(allRows);totalLine.textContent='활성 목표비중 합계 · 신정 '+totals['신정'].toFixed(2)+'% · 동규 '+totals['동규'].toFixed(2)+'%'+(totals[owner]>100&&totals[owner]<=150?' · '+owner+' 합계가 100%를 넘어요. 저장은 되지만 확인해 주세요.':totals[owner]>150?' · '+owner+' 합계가 150%를 넘어 저장할 수 없어요.':'');
+  warnRow.replaceChildren();
+  for(const name of ['신정','동규'])if(totals[name]>100)warnRow.append(warningBadge(name+' 활성 목표비중 '+totals[name].toFixed(2)+'% · 100% 초과'+(totals[name]>150?' · 150% 초과 안내(저장 불가)':'')));
+  for(const w of policyDoc?.warnings||[])warnRow.append(warningBadge(String(w)));
+ };
  drawTotal();
  const tableRows=rows.map(r=>{
   if(!edit)return [r.owner,r.strategy,r.target_weight_pct+'%',r.enabled?'사용':'중지'];
@@ -1120,8 +1413,7 @@ function renderTargetWeights(){
   return [r.owner,r.strategy,wrap,r.enabled?'사용':'중지'];
  });
  const u=create('div',undefined,'order-settings-table');renderTable(u,{columns:['명의','전략','목표비중','활성'],rows:tableRows});
- p.append(u,totalLine);
- for(const w of policyDoc?.warnings||[])p.append(create('p',w,'hint'));
+ p.append(u,totalLine,warnRow);
  p.append(create('p',policyNote||(!current?'먼저 계좌설정 API로 로그인해 주세요.':policyDoc?.doc?'':'목표비중 API 연결 후 조회돼요. 아래 리밸 카드는 그대로 볼 수 있어요.'),'hint'));
 }
 
@@ -1142,7 +1434,7 @@ function renderView(){
  if(page==='accounts'){renderRoutingExceptions();by('status').textContent=accountSeen?accounts.length+'개 계좌 · '+(accountMeta?.mode==='read_write'?'설정 저장 가능':'조회 전용'):'계좌설정 API에 연결해 주세요.';if(accountStamp)by('stamp').textContent=accountStamp;return;}
  by('status').textContent='';
  const syncFormat=d=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'short',timeStyle:'short'}).format(d)+' KST';
- const observed=new Date((page==='params'||page==='ledger')?(queryView?.as_of??NaN):(sheetView?.observed_at??NaN));
+ const observed=new Date((page==='params'||page==='ledger')?(queryView?.as_of??NaN):(page==='rebalance'&&rebalDashConnection===current&&rebalDash?.observed_at)?rebalDash.observed_at:(sheetView?.observed_at??NaN));
  by('stamp').textContent=lastSync?(Number.isFinite(observed.valueOf())?'자료 기준 '+syncFormat(observed):'조회 '+syncFormat(lastSync))+(sheetError?' · 이전 자료':''):'조회 없음';
  if(page==='server'){
   panel('계좌설정 API',accountSeen?'API 연결됨':'미연결',accountSeen?'인증된 읽기 요청 성공. 편집이나 발주는 하지 않아요.':'계좌설정 API에 연결해 주세요.');
@@ -1152,7 +1444,7 @@ function renderView(){
  if(page==='orderSettings'){renderOrderSettings();return;}
  if(page==='roster'){renderRoster();return;}
  if(page==='params'||page==='ledger'){renderQueryView();return;}
- if(page==='rebalance')renderTargetWeights();
+ if(page==='rebalance'){renderRebalancePage();return;}
  if(!meta[2]){panel(meta[0],'미연결',meta[1]);return;}
  if(!sheetView){
   if(page==='home')homeTimeline();
@@ -1216,7 +1508,7 @@ async function loadView(force=false){
  if(page==='params'||page==='ledger')return loadQueryView(force);
  if(page==='orderSettings')return loadOrderSettings(force);
  if(page==='roster')return loadRoster(force);
- if(page==='rebalance')void loadTargetWeights(force);
+ if(page==='rebalance'){void loadTargetWeights(force);void loadRebalDashboard(force);void loadExecutionHistory(force);}
  const id=modes[page][2];if(!current||!id||(!force&&sheetView))return;
  viewController?.abort();const req=new AbortController();viewController=req;sheetError='';loading=true;
  renderView();
