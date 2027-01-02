@@ -9,6 +9,10 @@
   tab.setAttribute("aria-expanded","false");
   const view=document.createElement("section");view.id="board-strategies";view.hidden=true;view.setAttribute("aria-label","전략 현황"); tab.setAttribute("aria-controls",view.id);
   const el=(tag,txt,parent)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=String(txt);if(parent)parent.appendChild(n);return n;};
+  // 투자 관리 웹앱(account/)으로 들어가는 상단 탭. 최상단 탭 맨 뒤(전략 현황 다음)에 붙는다.
+  const accountTab=el("a","계좌·전략·설정");
+  accountTab.className="board-account-link";accountTab.href="account/#home";
+  accountTab.setAttribute("aria-label","계좌·전략·설정 · 투자 관리 웹앱 열기");
   view.classList.add("bui-view");
   const hero=el("div",null,view);hero.className="bui-hero";
   const hTitle=el("div",null,hero);el("div","PORTFOLIO OPERATIONS",hTitle).className="bui-kicker";
@@ -418,6 +422,9 @@
     const nav=document.getElementById("views"); if(!nav)return;
     const primary=document.getElementById("board-primary");
     if(tab.parentNode!==(primary||nav))(primary||nav).appendChild(tab);
+    const host=primary||nav;
+    // 전략 현황 탭 바로 뒤, 최상단 탭 줄의 맨 끝에 계좌·전략·설정 탭을 둔다.
+    if(accountTab.parentNode!==host||accountTab.previousElementSibling!==tab)tab.after(accountTab);
     const all=nav.querySelector('button[data-view="all"]'), weekly=nav.querySelector('button[data-view="sj"]');
     if(all&&all.textContent!=="총자산 · 비용지출")all.textContent="총자산 · 비용지출";
     if(weekly&&weekly.textContent!=="투자 · 주간기록")weekly.textContent="투자 · 주간기록";
@@ -445,7 +452,7 @@
     const secondary=el("div",null);secondary.className="board-secondary";header.append(secondary);
     if(legacy){legacy.setAttribute("aria-label","현재 페이지의 세부 메뉴");secondary.append(legacy);}
     secondary.append(subnav);
-    primary.append(tab);
+    primary.append(tab);primary.append(accountTab);
     function go(route){
       hideView();const existing=legacy?.querySelector('button[data-view="'+route+'"]');
       if(existing)existing.click();else if(location.hash!=="#"+route)location.hash=route;

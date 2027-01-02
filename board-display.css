@@ -24,6 +24,12 @@ header.top.board-commonbar .board-top-actions button,
 header.top.board-commonbar #board-primary button[aria-expanded=true],header.top.board-commonbar #board-primary button.board-current,#board-strategies .bui-reveal[aria-expanded=true]{
   background:var(--paper-accent);color:var(--paper-card);border-color:var(--paper-accent)
 }
+header.top.board-commonbar #board-primary a.board-account-link{
+  box-sizing:border-box;display:inline-flex;align-items:center;border:1px solid var(--paper-line);background:var(--paper-tint);color:var(--paper-accent);border-radius:10px;line-height:1.15;
+  min-height:26px;height:auto;padding:2px clamp(5px,1vw,9px);font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;flex:0 0 auto;width:auto;text-decoration:none
+}
+header.top.board-commonbar #board-primary a.board-account-link:hover{background:var(--paper-accent);color:var(--paper-card);border-color:var(--paper-accent)}
+header.top.board-commonbar #board-primary a.board-account-link:focus-visible{outline:2px solid var(--paper-accent);outline-offset:2px}
 header.top.board-commonbar #live{background:var(--paper-tint);font-variant-numeric:tabular-nums}
 header.top.board-commonbar .board-home:focus-visible,header.top.board-commonbar button:focus-visible,#board-strategies button:focus-visible,#board-strategies a:focus-visible{
   outline:2px solid var(--paper-accent);outline-offset:2px
@@ -80,7 +86,7 @@ html[data-board-layout][data-theme=work] #grid :is(.pos,.neg,.up,.down,.gain,.lo
  header.top.board-commonbar .ttl .source-version{font-size:10px}
  .board-brand-square{width:20px;height:20px;font-size:12px}
  header.top.board-commonbar .board-top-actions button{padding-inline:4px;font-size:10px}
- header.top.board-commonbar #board-primary button{padding-inline:6px;font-size:11px}
+ header.top.board-commonbar #board-primary :is(button,a.board-account-link){padding-inline:6px;font-size:11px}
  #board-strategies .bui-hero h2{font-size:32px}
  #board-strategies .bui-hero{margin:10px 0 6px;align-items:start}
  #board-strategies .bui-asof{font-size:10px;max-width:42%}
