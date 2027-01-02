@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Board account release: 2027-01-02, redesign port (portal v2) -->
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-78pGpVflxRDdojX5afxsgaVNqDkho+f06fstDlhsuV4='; style-src 'sha256-GGeZ0nebN4juFtPxpvN9TadtquGNvdiLMgn3aHXn5iE='"><style>/* ============ tokens ============ */
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-Pes7NUHPj48yFc77FBy5lMxEmOp6K2mNkg8+qXuGOO8='; style-src 'sha256-y6qXgtcNbp8jopmTcPqMfIEv0eE3Tpan7hapRjyIrqI='"><style>/* ============ tokens ============ */
 :root{
   --font:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --bg:#070b11; --header-bg:rgba(7,11,17,.82);
@@ -504,7 +504,7 @@ table.data td .blk{display:block;font-size:11.5px;color:var(--faint);font-weight
 .hist-panel .seg{flex-wrap:wrap}
 
 /* weights / allocation */
-.donut-slice{transform-origin:100px 100px}
+.donut-slice{transform-box:view-box;transform-origin:0 0}
 .alloc-list{display:grid;gap:0}
 .alloc-row{grid-template-columns:minmax(140px,1.05fr) minmax(90px,1.25fr) auto}
 .alloc-label span{max-width:130px;overflow:hidden;text-overflow:ellipsis}
@@ -877,6 +877,65 @@ button.pill:disabled{opacity:.6;cursor:default}
 @media(max-width:760px){
   .header-tools #autoStatus{font-size:11px;min-height:28px;padding:4px 8px}
   .header-tools .fx-note{order:9;flex-basis:100%}
+}
+
+/* ============ weights donut v2 ============ */
+.donut-tgt{opacity:.5}
+.donut-center small{font-size:11px;font-weight:650;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+.donut-legend{display:flex;gap:5px 12px;flex-wrap:wrap;justify-content:center;font-size:11.5px;color:var(--muted)}
+.donut-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.donut-legend i{display:inline-block;border-radius:50%;flex:none}
+.donut-legend .ring-cur{width:12px;height:12px;border:4px solid var(--text-soft)}
+.donut-legend .ring-tgt{width:12px;height:12px;border:2.5px solid var(--muted);opacity:.85}
+.donut-tip{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--surface-3);border:1px solid var(--line-strong);border-radius:8px;padding:3px 8px;font-size:10.5px;font-weight:600;color:var(--text);pointer-events:none;z-index:2}
+
+/* ============ legacy flat ledger cards ============ */
+.tier.tier-virtual{background:transparent;border-style:dashed;border-color:var(--line-strong);color:var(--muted);font-weight:700}
+.legacy-table td{font-variant-numeric:tabular-nums}
+.legacy-table tr.is-soft td{color:var(--faint)}
+.legacy-table tr.is-soft td .tier{opacity:.9}
+.tier-fold.is-soft .fold-l2{color:var(--faint)}
+.pm-role{font-size:10px;font-weight:700;letter-spacing:.02em;color:var(--mint-strong);background:var(--mint-soft);border:1px solid var(--mint-line);border-radius:999px;padding:2px 7px;line-height:1.4;white-space:nowrap}
+.legacy-card .sc-head{align-items:flex-start}
+
+/* ============ params cards (regime groups) ============ */
+.pm-card .sc-head{padding-bottom:8px}
+.pm-common{padding:2px 22px 8px}
+.pm-body{padding:0 22px 16px}
+.pm-regimes{display:grid;gap:12px;align-items:start}
+.pm-regimes.pm-multi{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+@media (min-width:960px){.pm-regimes.pm-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pm-regime{min-width:0;border:1px solid var(--line);border-top:3px solid var(--rm,var(--line-strong));border-radius:14px;background:var(--surface);padding:10px 12px 11px}
+.pm-floor{--rm:var(--blue);--rm-soft:var(--blue-soft)}
+.pm-mid{--rm:var(--amber);--rm-soft:var(--amber-soft)}
+.pm-high{--rm:var(--rose);--rm-soft:var(--rose-soft)}
+.pm-other{--rm:var(--slate);--rm-soft:var(--hover)}
+.pm-regime-head{display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap}
+.pm-mode-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:760;letter-spacing:.01em;color:var(--rm,var(--text-soft));background:var(--rm-soft,var(--surface-3));border-radius:999px;padding:3px 10px;line-height:1.35}
+.pm-regime-count{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pm-row + .pm-row{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-strong)}
+.pm-row-head{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.pm-sig{font-size:10.5px;font-weight:760;letter-spacing:.03em;border-radius:7px;padding:2px 7px;line-height:1.4;border:1px solid var(--line-strong);color:var(--text-soft);background:var(--surface-2)}
+.pm-sig.buy{color:var(--mint-strong);background:var(--mint-soft);border-color:var(--mint-line)}
+.pm-sig.sell{color:var(--rose);background:var(--rose-soft);border-color:var(--rose)}
+.pm-kv{grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:6px;padding:0}
+.pm-kv .param{padding:7px 9px;border-radius:10px;background:var(--surface-2)}
+.pm-kv .param span{font-size:10.5px;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-kv .param b{font-size:13.5px;font-weight:730;font-variant-numeric:tabular-nums}
+.pm-single .pm-kv{grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+.pm-single .pm-kv .param{padding:9px 11px}
+.pm-single .pm-kv .param b{font-size:15px}
+.pm-section-head{padding:10px 0 6px;font-size:11.5px;font-weight:760;letter-spacing:.05em;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pm-section-head span{font-weight:600;letter-spacing:0;color:var(--faint);font-size:11px}
+.pm-plain{min-width:0}
+@media (max-width:760px){
+  .pm-common{padding:0 12px 6px}
+  .pm-body{padding:0 10px 10px}
+  .pm-regimes.pm-multi,.pm-regimes.pm-cols-3{grid-template-columns:1fr}
+  .pm-regime{padding:9px 10px 10px;border-radius:12px}
+  .pm-kv,.pm-single .pm-kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pm-single .pm-kv .param{padding:7px 9px}
+  .pm-single .pm-kv .param b{font-size:13.5px}
 }
 </style><title>투자관리</title></head>
 <body>
@@ -1804,35 +1863,56 @@ function historyGraph(parent,t){
 }
 /* ============================ 비중 도넛 ============================ */
 function drawAllocation(t){
- const i=t.columns.indexOf('현재 비중'),amt=t.columns.indexOf('현재 평가액');
- const vals=t.rows.map(r=>[String(r[0]??''),numeric(r[i]),r[amt]]).filter(r=>r[1]!==null&&r[1]>0);
+ const i=t.columns.indexOf('현재 비중'),amt=t.columns.indexOf('현재 평가액'),tgt=t.columns.indexOf('목표 비중');
+ const pctVal=v=>{if(v===null||v===undefined||v==='')return null;const n=numeric(v);return n===null?null:n;};
+ const vals=t.rows.map(r=>[String(r[0]??''),pctVal(r[i]),tgt>=0?pctVal(r[tgt]):null,r[amt]]).filter(r=>r[1]!==null&&r[1]>0);
  if(!vals.length)return;
  const p=create('section',undefined,'panel'),head=create('div',undefined,'panel-head');
- head.append(create('h2','실제 비중 구성'),sourceBadge('시트 조회'));p.append(head);
+ head.append(create('h2','목표 · 현재 비중'),sourceBadge('시트 조회'));p.append(head);
  const total=vals.reduce((sum,r)=>sum+r[1],0),scale=Math.max(100,total);
+ const hasTarget=vals.some(r=>r[2]!==null);
  const two=create('div',undefined,'two-col');
  const left=create('div',undefined,'donut-wrap'),box=create('div',undefined,'donut-box');
- const svg=svgEl('svg',{class:'donut',viewBox:'0 0 200 200',role:'img','aria-label':'실제 비중 도넛'});
+ const svg=svgEl('svg',{class:'donut',viewBox:'0 0 200 200',role:'img','aria-label':'현재 비중 · 목표 비중 도넛'});
  let start=0;const tip=create('div',undefined,'donut-tip');tip.hidden=true;
- vals.forEach(([n,x,v],k)=>{
-  const seg=x/scale*100,label=n+' · '+fmt(x)+'% · '+(v||'평가액 없음');
-  const circle=svgEl('circle',{cx:100,cy:100,r:70,fill:'none','stroke-width':22,pathLength:100,'stroke-dasharray':seg.toFixed(2)+' '+(100-seg).toFixed(2),'stroke-dashoffset':(-start).toFixed(2),transform:'rotate(-90 100 100)',class:'donut-slice p'+(k%7)+'-stroke',tabindex:0,'aria-label':label});
-  const title=svgEl('title',{});title.textContent=label;circle.append(title);svg.append(circle);start+=seg;
-  for(const e of ['pointerenter','focus','click'])circle.addEventListener(e,()=>{tip.textContent=label;tip.hidden=false;});
-  for(const e of ['pointerleave','blur'])circle.addEventListener(e,()=>{tip.hidden=true;});
+ vals.forEach(([n,x,tv,v],k)=>{
+  const seg=x/scale*100,label=n+' · 현재 '+fmt(x)+'%'+(tv!==null?' · 목표 '+fmt(tv)+'%':'')+' · '+(v==null||v===''?'평가액 없음':String(v));
+  const ring=svgEl('circle',{cx:100,cy:100,r:74,fill:'none','stroke-width':16,pathLength:100,'stroke-dasharray':seg.toFixed(2)+' '+(100-seg).toFixed(2),'stroke-dashoffset':(-start).toFixed(2),transform:'rotate(-90 100 100)',class:'donut-slice donut-cur p'+(k%7)+'-stroke',tabindex:0,'aria-label':label});
+  const title=svgEl('title',{});title.textContent=label;ring.append(title);svg.append(ring);start+=seg;
+  for(const e of ['pointerenter','focus','click'])ring.addEventListener(e,()=>{tip.textContent=label;tip.hidden=false;});
+  for(const e of ['pointerleave','blur'])ring.addEventListener(e,()=>{tip.hidden=true;});
  });
- const center=create('div',undefined,'donut-center');center.append(create('span','실제 비중'),create('strong',fmt(total)+'%'));
- box.append(svg,center,tip);left.append(box,create('div',fmt(total)+'% 합계 · 시트 기준','donut-cap'));
+ if(hasTarget){
+  let tStart=0;
+  vals.forEach(([n,x,tv,v],k)=>{
+   if(tv===null||tv<=0)return;
+   const seg=tv/scale*100;
+   svg.append(svgEl('circle',{cx:100,cy:100,r:54,fill:'none','stroke-width':9,pathLength:100,'stroke-dasharray':seg.toFixed(2)+' '+(100-seg).toFixed(2),'stroke-dashoffset':(-tStart).toFixed(2),transform:'rotate(-90 100 100)',class:'donut-slice donut-tgt p'+(k%7)+'-stroke','aria-hidden':'true'}));
+   tStart+=seg;
+  });
+ }
+ const center=create('div',undefined,'donut-center');center.append(create('span','현재 비중 합계'),create('strong',fmt(total)+'%'));
+ if(hasTarget)center.append(create('small','목표 '+fmt(vals.reduce((sum,r)=>sum+(r[2]??0),0))+'%'));
+ box.append(svg,center,tip);
+ left.append(box);
+ const legend=create('div',undefined,'donut-legend');
+ const addLegend=(cls,text)=>{const s=create('span');s.append(create('i',undefined,cls),document.createTextNode(text));return s;};
+ legend.append(addLegend('ring-cur','바깥 고리 · 현재 비중'));
+ if(hasTarget)legend.append(addLegend('ring-tgt','안쪽 고리 · 목표 비중'));
+ left.append(legend,create('div',fmt(total)+'% 합계 · 시트 기준','donut-cap'));
  const right=create('div',undefined,'alloc-list');
- vals.forEach(([n,x,v],k)=>{
+ vals.forEach(([n,x,tv,v],k)=>{
   const row=create('div',undefined,'alloc-row'),lab=create('div',undefined,'alloc-label');
   lab.append(create('i',undefined,'p'+(k%7)+'-bg'),create('b',n),create('span',v==null||v===''?'—':String(v)));
   const abar=create('div',undefined,'abar'),fill=create('i',undefined,'p'+(k%7)+'-bg');
   fill.style.width=Math.min(x,100).toFixed(2)+'%';abar.append(fill);
-  const nums=create('div',undefined,'alloc-num');nums.append(create('b',fmt(x)+'%'),create('span','평가액','tgt'));
+  if(tv!==null){const mark=create('em');mark.style.left=Math.min(Math.max(tv,0),100).toFixed(2)+'%';mark.title='목표 '+fmt(tv)+'%';abar.append(mark);}
+  const nums=create('div',undefined,'alloc-num');nums.append(create('b',fmt(x)+'%'),create('span',tv===null?'목표 —':'목표 '+fmt(tv)+'%','tgt'));
   row.append(lab,abar,nums);right.append(row);
  });
- two.append(left,right);p.append(two);pane().append(p);
+ two.append(left,right);p.append(two);
+ p.append(create('p',hasTarget?'바깥 고리는 현재 비중, 안쪽 얇은 고리는 목표 비중이에요. 막대의 세로 표시는 목표 비중 위치예요.':'목표 비중 열이 없어 현재 비중만 표시해요.','foot-note'));
+ pane().append(p);
 }
 function recordedHistoryDrawdown(t){
  if(t.owner!=='신정')return null;
@@ -2014,6 +2094,73 @@ function normalizeLedger(payload){
  return {owners,observedAt:observedAt?String(observedAt):null};
 }
 
+/* ============================ 구형 평면 원장(owner_workbook_ledger) → 새 카드 모델 ============================ */
+/* 라이브 /v1/ledger는 아직 평면 행 목록 {available, source:'owner_workbook_ledger', as_of, data:[{owner, strategy, symbol, tier, qty, cash, seed, entry_price, target_price, book_cost, ...}]}을 내려준다.
+   이 행들을 전략별 카드 모델로 변환해 ledger/v1과 같은 새 카드 렌더러로 그린다. ledger/v1 응답이 오면 이 변환기는 쓰이지 않는다. */
+const legacyText=v=>(v===null||v===undefined)?'':String(v).trim();
+function normalizeLegacyRow(raw,idx){
+ const r=(raw&&typeof raw==='object')?raw:{};
+ const tierRaw=r.tier;
+ return {idx,
+  owner:legacyText(r.owner),strategy:legacyText(r.strategy??r.strategy_id).replace(/\s+/g,' '),symbol:legacyText(r.symbol??r.ticker).toUpperCase(),
+  tier:tierNum(tierRaw),isVirtual:r.tier_is_virtual===true||/가상/.test(legacyText(tierRaw)),
+  mode:legacyText(r.mode),segment:legacyText(r.segment),entrySegment:legacyText(r.entry_segment),entrySignal:legacyText(r.entry_signal),
+  qty:numeric(r.qty),cash:numeric(r.cash),seed:numeric(r.seed),unitPrice:numeric(r.unit_price),avgPrice:numeric(r.avg_price),
+  entryPrice:numeric(r.entry_price),targetPrice:numeric(r.target_price),fillPrice:numeric(r.fill_price),bookCost:numeric(r.book_cost),
+  evalAmount:numeric(r.eval_amount),profit:numeric(r.profit),buyDate:normDate(r.buy_date),ledgerDay:normDate(r.ledger_day),
+  exitDueDay:normDate(r.exit_due_day),holdDays:numeric(r.hold_days),sellRatio:numeric(r.sell_ratio),mocExceptionDay:normDate(r.moc_exception_day),
+  status:legacyText(r.status),note:legacyText(r.note),reason:legacyText(r.reason),mismatch:r.mismatch===true,raw:r};
+}
+function legacyKindOf(name,symbol,rows){
+ const key=String(name||'')+' '+String(symbol||'');
+ if(/IBS/i.test(key))return 'ibs';
+ if(/WTR|위대리|423920/i.test(key))return 'wtr';
+ if(/(2T|6T|9T)/i.test(key))return 'tier';
+ if(rows.some(r=>r.tier!==null))return 'tier';
+ return 'plain';
+}
+function legacySharedValue(rows,get){
+ const vals=rows.map(get).filter(v=>v!==null&&v!==undefined&&v!=='');
+ if(!vals.length)return {present:false,shared:false,value:null};
+ const first=vals[0];
+ if(vals.length===rows.length&&vals.every(v=>String(v)===String(first)))return {present:true,shared:true,value:first};
+ return {present:true,shared:false,value:null};
+}
+function normalizeLegacyFlatLedger(payload){
+ if(!payload||typeof payload!=='object'||!Array.isArray(payload.data))return null;
+ const rowObjs=payload.data.filter(r=>r&&typeof r==='object'&&('strategy' in r||'symbol' in r||'owner' in r));
+ if(payload.data.length&&!rowObjs.length)return null;
+ const owners={},groups=new Map();
+ rowObjs.forEach((raw,i)=>{
+  const r=normalizeLegacyRow(raw,i);if(!r.strategy&&!r.symbol)return;
+  const owner=r.owner||'기타',sid=(r.strategy||r.symbol||'기타')+'|'+r.symbol;
+  const key=owner+'|'+sid;
+  if(!groups.has(key))groups.set(key,{owner,name:r.strategy||r.symbol||'기타',symbol:r.symbol,rows:[]});
+  const g=groups.get(key);if(!g.symbol&&r.symbol)g.symbol=r.symbol;g.rows.push(r);
+ });
+ for(const g of groups.values()){
+  const name=g.name,symbol=g.symbol||legacyText(g.rows[0]?.symbol),kind=legacyKindOf(name,symbol,g.rows);
+  const sharedCash=legacySharedValue(g.rows,r=>r.cash),sharedSeed=legacySharedValue(g.rows,r=>r.seed);
+  const cash=sharedCash.shared?sharedCash.value:null,seed=sharedSeed.shared?sharedSeed.value:null;
+  const positions=g.rows.map((r,i)=>({idx:i,tier:r.tier,entryTier:null,buyDate:r.buyDate,regime:r.entrySegment||r.segment||'',
+   qty:r.qty,buyPrice:r.entryPrice,targetPrice:r.targetPrice,bookCost:r.bookCost,mocDay:r.exitDueDay,mocException:r.mocExceptionDay,
+   sellRatio:r.sellRatio,holdDays:r.holdDays,status:r.status,isVirtual:r.isVirtual,mismatch:r.mismatch,note:r.note,reason:r.reason,
+   pnl:r.profit,pct:null,value:r.evalAmount,row:r}));
+  const days=g.rows.map(r=>r.ledgerDay).filter(Boolean).sort();
+  const lastDay=days.length?days[days.length-1]:'';
+  const ccy=/^[0-9]{6}$/.test(symbol)?'KRW':'USD';
+  const st={id:name,name,ticker:symbol,currency:ccy,owner:g.owner,kind,legacy:true,records:[],latest:null,currentPrice:null,
+   positions,accounting:{ledgerDay:lastDay,seed,cash},asOf:payload.as_of?String(payload.as_of):'',source:payload.source?String(payload.source):'',
+   ledgerDay:lastDay,legacyRows:g.rows,
+   shared:{cash:sharedCash.shared,seed:sharedSeed.shared,cashVaries:sharedCash.present&&!sharedCash.shared,seedVaries:sharedSeed.present&&!sharedSeed.shared}};
+  if(!owners[g.owner])owners[g.owner]=[];
+  owners[g.owner].push(st);
+ }
+ if(!rowObjs.length&&!Object.keys(owners).length){owners['신정']=[];owners['동규']=[];}
+ const asOf=payload.as_of??payload.asOf??payload.observed_at??null;
+ return {owners,observedAt:asOf?String(asOf):null,asOf:asOf?String(asOf):null,legacyFlat:true,source:payload.source?String(payload.source):''};
+}
+
 /* ---------- 정렬 · 집계 ---------- */
 function compareEntryDate(a,b){
  const da=a.buyDate||'',db=b.buyDate||'';
@@ -2066,6 +2213,7 @@ function strategyPnl(s){
  return s.positions.reduce((a,p)=>a+p.pnl,0);
 }
 function strategyStats(s){
+ if(s.legacy)return legacyStrategyStats(s);
  const qty=strategyQty(s),value=strategyValue(s),cost=strategyCost(s),pnl=strategyPnl(s);
  const pct=(pnl!==null&&cost)?pnl/cost*100:null,avg=(qty&&cost!==null)?cost/qty:null;
  let tierCount=s.positions.filter(p=>p.tier!==null).length;
@@ -2624,7 +2772,7 @@ function tickerGroups(list){
   const pnlOk=stats.length>0&&sameCcy&&stats.every(st=>st.pnl!==null),pnl=pnlOk?stats.reduce((a,st)=>a+st.pnl,0):null;
   const pct=(pnl!==null&&cost)?pnl/cost*100:null,avg=(qty&&cost!==null)?cost/qty:null;
   const priceItem=items.map(x=>x.s.currentPrice).find(v=>v!==null&&v!==undefined);
-  return {ticker,items,qty,value,pnl,pct,avg,currency:items[0].s.currency,currentPrice:priceItem??null};
+  return {ticker,items,qty,value,pnl,pct,avg,currency:items[0].s.currency,currentPrice:priceItem??null,legacy:items.every(x=>x.s.legacy)};
  }).sort((a,b)=>(b.value??-1)-(a.value??-1)||String(a.ticker).localeCompare(String(b.ticker)));
 }
 function ledgerSeg(container,options,current,fn){
@@ -2692,16 +2840,16 @@ function renderLedgerPage(){
   const stats=create('div',undefined,'ls-stats');
   const addStat=(label,text,cls,small)=>{const d=create('div',undefined,'ls-stat');d.append(create('span',label));const b=create('b',text,cls||'');if(small)b.append(create('small',small));d.append(b);stats.append(d);};
   addStat('보유주식 평가액',o.value===null?'—':fmtSigned(o.value,baseCcy).replace(/^\+/,''),'',o.value===null?'':'원본 '+baseCcy);
-  addStat('투자원금',o.cost===null?'—':fmtSigned(o.cost,baseCcy).replace(/^\+/,''),'',o.costPartial?'티어 전략':'');
-  addStat('평가손익',o.pnl===null?'—':fmtSigned(o.pnl,baseCcy),o.pnl===null?'':(o.pnl>=0?'pos':'neg'),o.pct===null?'':(pctStr(o.pct)+(o.pnlPartial?' · 티어 전략':'')));
+  addStat(ledgerData.legacyFlat?'전략 장부원가':'투자원금',o.cost===null?'—':fmtSigned(o.cost,baseCcy).replace(/^\+/,''),'',o.costPartial?(ledgerData.legacyFlat?'확인된 전략':'티어 전략'):'');
+  addStat('평가손익',o.pnl===null?'—':fmtSigned(o.pnl,baseCcy),o.pnl===null?'':(o.pnl>=0?'pos':'neg'),o.pct===null?'':(pctStr(o.pct)+(o.pnlPartial?(ledgerData.legacyFlat?'':' · 티어 전략'):'')));
   summary.append(id,stats);pane().append(summary);
   if(!list.length){const p=panel('전략 원장','API 조회','이 명의의 원장 데이터가 비어 있어요.');p.append(create('p','원장 API가 연결됐지만 표시할 원장이 없어요.','empty'));return;}
   const wrap=create('div',undefined,'ledger-list');
   if(ledgerView==='ticker'){
-   tickerGroups(list).forEach(g=>wrap.append(tickerCard(g)));
+   tickerGroups(list).forEach(g=>wrap.append(g.legacy?legacyTickerCard(g):tickerCard(g)));
   }else{
    const tools=mobileLedgerTools(wrap,list);if(tools)pane().append(tools);
-   list.forEach((s,idx)=>wrap.append(ledgerCard(s,idx)));
+   list.forEach((s,idx)=>wrap.append(s.legacy?legacyLedgerCard(s,idx):ledgerCard(s,idx)));
   }
   pane().append(wrap);
   return;
@@ -2876,7 +3024,11 @@ async function loadLedger(force=false){
    else{
     const data=normalizeLedger(payload);
     if(data){ledgerData=data;detectFx(payload);ledgerState='ready';ledgerLegacy=null;lastSync=new Date();}
-    else if(payload&&Array.isArray(payload.data)){ledgerLegacy={view:'ledger',...payload};detectFx(payload);ledgerState='legacy';ledgerData=null;lastSync=new Date();}
+    else if(payload&&Array.isArray(payload.data)){
+     const flat=normalizeLegacyFlatLedger(payload);
+     if(flat){ledgerData=flat;detectFx(payload);ledgerState='ready';ledgerLegacy=null;lastSync=new Date();}
+     else{ledgerLegacy={view:'ledger',...payload};detectFx(payload);ledgerState='legacy';ledgerData=null;lastSync=new Date();}
+    }
     else{ledgerState='waiting';ledgerError='원장 API 응답 형식을 확인할 수 없어요.';ledgerData=null;ledgerLegacy=null;}
    }
   }
@@ -2895,6 +3047,250 @@ function renderLedgerLegacy(ownerName){
  const p=panel('전략 원장 · '+ownerName,'조회',when+' · 출처 '+(ledgerLegacy.source||'미확인')+' · 확인된 범위만 표시하고 미확인은 비워 둬요.');
  if(ledgerLegacy.available===false)p.append(create('p','연결 안 됨 ('+(ledgerLegacy.reason||'unavailable')+')','hint'));
  renderTable(p,{columns:fields.map(f=>f[1]).concat('상태'),rows:rows.map(r=>fields.map(([k])=>formatQueryValue(k,r)).concat(r.mismatch?'원장 불일치':(r.reason||null)))});
+}
+/* ============================ 구형 평면 원장 → 새 카드 렌더러 ============================ */
+function legacySum(rows,get){let total=0;for(const r of rows){const v=get(r);if(v===null||v===undefined||!Number.isFinite(v))return null;total+=v;}return rows.length?total:null;}
+function legacyStrategyStats(s){
+ const rows=s.legacyRows||[];
+ const qty=legacySum(rows,r=>r.qty),cost=legacySum(rows,r=>r.bookCost),value=legacySum(rows,r=>r.evalAmount),pnl=legacySum(rows,r=>r.profit);
+ const pct=(pnl!==null&&cost)?pnl/cost*100:null;
+ const tierCount=s.positions.filter(p=>p.tier!==null).length;
+ return {qty,value,cost,pnl,pct,avg:null,tierCount};
+}
+function legacySortedPositions(s){
+ const arr=s.positions.map(p=>({...p}));
+ const entry=(a,b)=>{
+  const da=a.buyDate||'',db=b.buyDate||'';
+  if(da&&db&&da!==db)return da<db?-1:1;
+  if(!da&&db)return 1;
+  if(da&&!db)return -1;
+  const pa=(a.buyPrice===null||a.buyPrice===undefined)?Infinity:a.buyPrice,pb=(b.buyPrice===null||b.buyPrice===undefined)?Infinity:b.buyPrice;
+  if(pa!==pb)return pa-pb;
+  return a.idx-b.idx;
+ };
+ const tier=(a,b)=>{
+  const an=a.tier===null||a.tier===undefined,bn=b.tier===null||b.tier===undefined;
+  if(an&&!bn)return 1;
+  if(!an&&bn)return -1;
+  if(!an&&!bn&&a.tier!==b.tier)return a.tier-b.tier;
+  return entry(a,b);
+ };
+ arr.sort(ledgerSort==='entrydate'?entry:tier);
+ return arr;
+}
+const LEGACY_ROW_FIELDS=[
+ {key:'qty',label:'수량',align:'r',title:'보유 수량 (qty)',get:r=>r.qty,fmt:(v,s)=>qtyTxt(v)},
+ {key:'entry_price',label:'전략 진입가',align:'r',title:'전략 진입가 (entry_price)',get:r=>r.entryPrice,fmt:(v,s)=>fmtPrice(v,s.currency)},
+ {key:'target_price',label:'LOC 목표가',align:'r',title:'LOC 목표가 (target_price)',get:r=>r.targetPrice,fmt:(v,s)=>fmtPrice(v,s.currency)},
+ {key:'book_cost',label:'전략 장부원가',align:'r',title:'전략 장부원가 (book_cost)',get:r=>r.bookCost,fmt:(v,s)=>fmtPrice(v,s.currency)},
+ {key:'eval_amount',label:'평가액',align:'r',title:'평가액 (eval_amount)',get:r=>r.evalAmount,fmt:(v,s)=>fmtPrice(v,s.currency)},
+ {key:'profit',label:'평가손익',align:'r',title:'평가손익 (profit)',get:r=>r.profit,fmt:(v,s)=>fmtSigned(v,s.currency)},
+ {key:'buy_date',label:'매수일',align:'',title:'매수일 (buy_date)',get:r=>r.buyDate,fmt:v=>v},
+ {key:'exit_due_day',label:'MOC청산일',align:'',title:'MOC청산일 (exit_due_day)',get:r=>r.exitDueDay,fmt:(v,s,r)=>(v||'—')+(r.mocExceptionDay?' (예외 '+r.mocExceptionDay+')':'')},
+ {key:'entry_segment',label:'진입 구간',align:'',title:'진입 구간/레짐 (entry_segment)',get:r=>r.entrySegment,fmt:v=>v},
+ {key:'segment',label:'구간',align:'',title:'현재 구간 (segment)',get:r=>r.segment,fmt:v=>v},
+ {key:'avg_price',label:'평단',align:'r',title:'평단 (avg_price)',get:r=>r.avgPrice,fmt:(v,s)=>fmtPrice(v,s.currency)},
+ {key:'unit_price',label:'단가',align:'r',title:'단가 (unit_price)',get:r=>r.unitPrice,fmt:(v,s)=>fmtPrice(v,s.currency)},
+ {key:'fill_price',label:'체결가',align:'r',title:'체결가 (fill_price)',get:r=>r.fillPrice,fmt:(v,s)=>fmtPrice(v,s.currency)},
+ {key:'hold_days',label:'최대 거래일',align:'r',title:'최대 거래일 (hold_days)',get:r=>r.holdDays,fmt:v=>fmt(v)+'일'},
+ {key:'sell_ratio',label:'익절률',align:'r',title:'익절률 (sell_ratio)',get:r=>r.sellRatio,fmt:v=>pctCompact(v)},
+ {key:'status',label:'상태',align:'',title:'상태 (status)',get:r=>r.status,fmt:v=>v},
+ {key:'reason',label:'사유',align:'',title:'사유 (reason)',get:r=>r.reason||(r.mismatch?'원장 불일치':''),fmt:v=>v},
+ {key:'note',label:'비고',align:'',title:'비고 (note)',get:r=>r.note,fmt:v=>v}
+];
+function legacyActiveColumns(s,excludeKeys){
+ const rows=s.legacyRows||[],ex=new Set(excludeKeys||[]),cols=[];
+ const has=v=>v!==null&&v!==undefined&&v!=='';
+ const push=def=>{
+  if(ex.has(def.key))return;
+  if(!rows.some(r=>has(def.get(r))))return;
+  cols.push({key:def.key,label:def.label,align:def.align||'',title:def.title||def.label,get:def.get,fmt:(v,r)=>def.fmt(v,s,r)});
+ };
+ if(s.shared.cashVaries)push({key:'cash',label:'현금',align:'r',title:'현금 (cash)',get:r=>r.cash,fmt:(v,s)=>fmtPrice(v,s.currency)});
+ if(s.shared.seedVaries)push({key:'seed',label:'시드',align:'r',title:'시드 (seed)',get:r=>r.seed,fmt:(v,s)=>fmtPrice(v,s.currency)});
+ LEGACY_ROW_FIELDS.forEach(push);
+ return cols;
+}
+function legacyKpiKeys(s){
+ const st=legacyStrategyStats(s),keys=[];
+ if(st.qty!==null)keys.push('qty');
+ if(st.cost!==null)keys.push('book_cost');
+ if(st.value!==null)keys.push('eval_amount');
+ if(st.pnl!==null)keys.push('profit');
+ return keys;
+}
+function legacyTierBadge(t){
+ if(t.tier===null||t.tier===undefined)return create('span','—','tier tier-empty');
+ const wrap=create('span',undefined,'tier-wrap');
+ wrap.append(create('span','T'+t.tier,'tier '+(t.isVirtual?'tier-virtual':'tier-current')));
+ if(t.isVirtual){const f=create('span','가상','tier-flag');f.title='가상 티어 (실주문 아님)';wrap.append(f);}
+ return wrap;
+}
+function legacyKpis(s){
+ const st=legacyStrategyStats(s),nodes=[];
+ const add=(label,text,cls)=>{const n=statItem(label,document.createTextNode(text));if(cls)n.classList.add(cls);nodes.push(n);};
+ if(s.kind==='tier'){
+  if(st.qty!==null)add('보유수량',qtyTxt(st.qty));
+  if(s.accounting.cash!==null&&s.accounting.cash!==undefined)add('현금',fmtPrice(s.accounting.cash,s.currency));
+  if(s.accounting.seed!==null&&s.accounting.seed!==undefined)add('시드',fmtPrice(s.accounting.seed,s.currency));
+  return nodes;
+ }
+ if(st.qty!==null)add('수량',qtyTxt(st.qty));
+ if(s.accounting.cash!==null&&s.accounting.cash!==undefined)add('현금',fmtPrice(s.accounting.cash,s.currency));
+ if(s.accounting.seed!==null&&s.accounting.seed!==undefined)add('시드',fmtPrice(s.accounting.seed,s.currency));
+ if(st.cost!==null)add('전략 장부원가',fmtPrice(st.cost,s.currency));
+ if(st.value!==null)add('평가액',fmtPrice(st.value,s.currency));
+ if(st.pnl!==null)add('평가손익',fmtSigned(st.pnl,s.currency),st.pnl>=0?'pos':'neg');
+ return nodes;
+}
+function legacyTableNode(s,rows,cols,withTier){
+ const wrap=create('div',undefined,'table-wrap sc-table ledger-table');
+ const tbl=create('table',undefined,'data ledger legacy-table'),thead=create('thead'),htr=create('tr');
+ const th=(label,title,cls)=>{const n=create('th',undefined,cls||'');n.title=title||label;n.textContent=label;return n;};
+ if(withTier)htr.append(th('티어','배정 티어 (tier)'));
+ cols.forEach(c=>htr.append(th(c.label,c.title,c.align)));
+ thead.append(htr);tbl.append(thead);
+ const tb=create('tbody');
+ rows.forEach(t=>{
+  const r=withTier?t.row:t;
+  const tr=create('tr');if(t.qty===0||t.isVirtual)tr.className='is-soft';
+  if(withTier){const td=create('td');td.append(legacyTierBadge(t));tr.append(td);}
+  cols.forEach(c=>{const td=create('td',undefined,c.align);const v=c.get(r);td.textContent=(v===null||v===undefined||v==='')?'—':c.fmt(v,r);tr.append(td);});
+  tb.append(tr);
+ });
+ tbl.append(tb);wrap.append(tbl);return wrap;
+}
+function legacyTierCardEl(s,t,cols){
+ const soft=t.qty===0||t.isVirtual;
+ const card=create('details',undefined,'tier-card tier-fold legacy-fold'+(soft?' is-soft':''));
+ const sum=create('summary',undefined,'fold-sum');
+ const left=create('span',undefined,'fold-l'),l1=create('span',undefined,'fold-l1'),l2=create('span',undefined,'fold-l2');
+ l1.append(legacyTierBadge(t));
+ const bits=[];
+ if(t.qty!==null)bits.push('수량 '+qtyTxt(t.qty));
+ if(t.buyPrice!==null)bits.push('진입 '+fmtPrice(t.buyPrice,s.currency));
+ l2.append(document.createTextNode(bits.length?bits.join(' · '):'확인된 값 없음'));
+ left.append(l1,l2);
+ const right=create('span',undefined,'fold-r'),pnlLine=create('span',undefined,'fold-pnl');
+ if(t.targetPrice!==null)pnlLine.append(create('small','목표','lbl'),create('b',fmtPrice(t.targetPrice,s.currency)));
+ else if(t.bookCost!==null)pnlLine.append(create('small','장부원가','lbl'),create('b',fmtPrice(t.bookCost,s.currency)));
+ else pnlLine.append(create('b','—'));
+ right.append(pnlLine);
+ if(t.targetPrice!==null&&t.bookCost!==null)right.append(create('span','장부원가 '+fmtPrice(t.bookCost,s.currency),'fold-sub'));
+ else if(t.bookCost!==null&&t.targetPrice===null)right.append(create('span','전략 장부원가','fold-sub'));
+ sum.append(left,right,foldChev());card.append(sum);
+ const body=create('div',undefined,'fold-body'),grid=create('div',undefined,'fold-grid');
+ cols.forEach(c=>{const v=c.get(t.row);grid.append(foldCell(c.label,(v===null||v===undefined||v==='')?'—':c.fmt(v,t.row)));});
+ body.append(grid);card.append(body);return card;
+}
+function legacyPlainCardEl(s,r,cols){
+ const card=create('details',undefined,'tier-card tier-fold legacy-fold'+(r.qty===0?' is-soft':''));
+ const sum=create('summary',undefined,'fold-sum');
+ const left=create('span',undefined,'fold-l'),l1=create('span',undefined,'fold-l1'),l2=create('span',undefined,'fold-l2');
+ l1.append(create('b',r.ledgerDay||s.ledgerDay||'원장 행','fold-day'));
+ if(r.status)l1.append(statusChip(r.status));
+ const preview=cols.slice(0,2).map(c=>{const v=c.get(r);return (v===null||v===undefined||v==='')?'':c.label+' '+c.fmt(v,r);}).filter(Boolean).join(' · ');
+ l2.append(document.createTextNode(preview||'눌러서 세부 항목 보기'));
+ left.append(l1,l2);
+ sum.append(left,create('span',undefined,'fold-r'),foldChev());card.append(sum);
+ const body=create('div',undefined,'fold-body'),grid=create('div',undefined,'fold-grid');
+ cols.forEach(c=>{const v=c.get(r);grid.append(foldCell(c.label,(v===null||v===undefined||v==='')?'—':c.fmt(v,r)));});
+ body.append(grid);card.append(body);return card;
+}
+function legacyStrategyBody(s){
+ const nodes=[];
+ if(s.kind==='tier'){
+  const rows=legacySortedPositions(s),cols=legacyActiveColumns(s,[]);
+  nodes.push(legacyTableNode(s,rows,cols,true));
+  const cards=create('div',undefined,'tier-cards');rows.forEach(t=>cards.append(legacyTierCardEl(s,t,cols)));
+  nodes.push(cards);
+  return nodes;
+ }
+ const cols=legacyActiveColumns(s,legacyKpiKeys(s));
+ if(cols.length){
+  nodes.push(legacyTableNode(s,s.legacyRows,cols,false));
+  const cards=create('div',undefined,'tier-cards');s.legacyRows.forEach(r=>cards.append(legacyPlainCardEl(s,r,cols)));
+  nodes.push(cards);
+ }
+ if(s.legacyRows.some(r=>r.mismatch||r.reason)){
+  const notes=create('div',undefined,'lg-signals pm-common');const seen=new Set();
+  s.legacyRows.forEach(r=>{const t=r.reason||(r.mismatch?'원장 불일치':'');if(t&&!seen.has(t)){seen.add(t);const c=create('span',undefined,'lg-chip');c.append(create('i','사유'),create('b',t));notes.append(c);}});
+  if(notes.childNodes.length)nodes.push(notes);
+ }
+ return nodes;
+}
+function legacyRoleLabel(kind){return kind==='wtr'?'위대리 전용':kind==='ibs'?'IBS 전용':'';}
+function legacyLedgerCard(s,idx){
+ const bodyNodes=legacyStrategyBody(s);
+ const card=create('article',undefined,'strategy-card legacy-card'+(s.kind==='tier'?' legacy-tier':' legacy-plain'));
+ const head=create('header',undefined,'sc-head');
+ const sid=create('div',undefined,'sc-id'),title=create('div',undefined,'sc-title');
+ title.append(create('i',undefined,'sdot p'+(idx%7)+'-bg'),create('h2',s.name));
+ if(s.ticker)title.append(create('span',s.ticker,'ticker'));
+ const role=legacyRoleLabel(s.kind);if(role)title.append(create('span',role,'pm-role'));
+ if(bodyNodes.length){
+  const foldBtn=create('button','접기','sc-fold');foldBtn.type='button';
+  foldBtn.setAttribute('aria-expanded','true');foldBtn.setAttribute('aria-label','전략 카드 접기');
+  foldBtn.addEventListener('click',()=>{
+   const collapsed=card.classList.toggle('sc-collapsed');
+   foldBtn.textContent=collapsed?'펼치기':'접기';
+   foldBtn.setAttribute('aria-expanded',String(!collapsed));
+   foldBtn.setAttribute('aria-label',collapsed?'전략 카드 펼치기':'전략 카드 접기');
+  });
+  title.append(foldBtn);
+ }
+ const meta=create('div',undefined,'sc-meta');
+ const day=s.ledgerDay||'';
+ const tierN=s.positions.filter(p=>p.tier!==null).length;
+ const metaParts=s.kind==='tier'?[(day?'원장 기준일 '+day:'원장 기준일 미확인'),'티어 '+tierN+'개']
+  :[(day?'원장 기준일 '+day:'원장 기준일 미확인'),(s.kind==='wtr'?'위대리 주간 원장':s.kind==='ibs'?'IBS 원장':'전략 원장')];
+ meta.append(create('span',metaParts.join(' · ')));
+ if(s.source)meta.append(create('span','·','sep'),create('span','출처 '+s.source));
+ sid.append(title,meta);
+ const stats=create('div',undefined,'sc-stats');legacyKpis(s).forEach(n=>stats.append(n));
+ head.append(sid,stats);card.append(head);
+ bodyNodes.forEach(n=>card.append(n));
+ return card;
+}
+function legacyTickerCard(group){
+ const items=group.items;const stats=items.map(x=>legacyStrategyStats(x.s));
+ const sumAll=get=>{let t=0;for(const s of items.map(x=>x.s)){const v=get(s);if(v===null||v===undefined||!Number.isFinite(v))return null;t+=v;}return items.length?t:null;};
+ const sumSt=k=>{let t=0;for(const st of stats){const v=st[k];if(v===null||v===undefined||!Number.isFinite(v))return null;t+=v;}return items.length?t:null;};
+ const qty=sumSt('qty'),cost=sumSt('cost'),value=sumSt('value'),pnl=sumSt('pnl');
+ const cash=sumAll(s=>s.accounting?s.accounting.cash:null),seed=sumAll(s=>s.accounting?s.accounting.seed:null);
+ const card=create('article',undefined,'strategy-card ticker-card legacy-card legacy-plain');
+ const head=create('header',undefined,'sc-head');
+ const sid=create('div',undefined,'sc-id'),title=create('div',undefined,'sc-title');
+ title.append(create('h2',group.ticker||'—'),create('span',items.length+'개 전략','ticker'));
+ const day=items.map(x=>x.s.ledgerDay).filter(Boolean).sort().pop()||'';
+ const meta=create('div',undefined,'sc-meta');
+ meta.append(create('span',(day?'원장 기준일 '+day+' · ':'')+items.map(x=>x.s.name).join(' · ')));
+ sid.append(title,meta);
+ const statsEl=create('div',undefined,'sc-stats');
+ const add=(label,text,cls)=>{const n=statItem(label,document.createTextNode(text));if(cls)n.classList.add(cls);statsEl.append(n);};
+ if(qty!==null)add('보유수량',qtyTxt(qty));
+ if(cash!==null)add('현금',fmtPrice(cash,group.currency));
+ if(seed!==null)add('시드',fmtPrice(seed,group.currency));
+ if(cost!==null)add('전략 장부원가',fmtPrice(cost,group.currency));
+ if(value!==null)add('평가액',fmtPrice(value,group.currency));
+ if(pnl!==null)add('평가손익',fmtSigned(pnl,group.currency),pnl>=0?'pos':'neg');
+ head.append(sid,statsEl);card.append(head);
+ const body=create('div',undefined,'tk-body');
+ items.forEach(({s,idx})=>{
+  const st=legacyStrategyStats(s);
+  const block=create('section',undefined,'tk-block'),bh=create('div',undefined,'tk-block-head');
+  const name=create('div',undefined,'tk-block-name');name.append(create('i',undefined,'sdot p'+(idx%7)+'-bg'),create('b',s.name));
+  const role=legacyRoleLabel(s.kind);if(role)name.append(create('span',role,'pm-role'));
+  const nums=create('div',undefined,'tk-block-nums');
+  if(st.qty!==null)nums.append(create('span','보유 '+fmt(st.qty)+'주'));
+  if(s.accounting.cash!==null&&s.accounting.cash!==undefined)nums.append(create('span','현금 '+fmtPrice(s.accounting.cash,s.currency)));
+  if(s.accounting.seed!==null&&s.accounting.seed!==undefined)nums.append(create('span','시드 '+fmtPrice(s.accounting.seed,s.currency)));
+  if(st.cost!==null)nums.append(create('span','장부원가 '+fmtPrice(st.cost,s.currency)));
+  bh.append(name,nums);block.append(bh);
+  for(const node of legacyStrategyBody(s))block.append(node);
+  body.append(block);
+ });
+ card.append(body);return card;
 }
 async function loadTrades(force=false){
  if(!current||tradesLoading||(!force&&tradesLoaded))return;
@@ -3619,6 +4015,137 @@ function formatQueryValue(k,r){const v=r[k];if(k==='tier'&&r.tier_is_virtual&&v!
 const queryFields={
  params:[['strategy','전략'],['symbol','종목'],['mode','모드'],['tier','티어'],['segment','구간'],['entry_segment','진입 구간'],['entry_signal','진입 신호'],['seed_share','시드 비중'],['buy_ratio','매수율'],['sell_ratio','익절률'],['buy_target','매수목표'],['sell_target','매도목표'],['entry_price','전략 진입가'],['target_price','LOC 목표가'],['fill_price','체결가'],['hold_days','최대 거래일']],
  ledger:[['strategy','전략'],['symbol','종목'],['tier','티어'],['segment','구간'],['entry_segment','진입 구간'],['qty','수량'],['cash','현금'],['seed','시드'],['unit_price','단가'],['avg_price','평단'],['entry_price','전략 진입가'],['target_price','LOC 목표가'],['fill_price','체결가'],['book_cost','전략 장부원가'],['eval_amount','평가액'],['profit','손익'],['buy_date','매수일'],['ledger_day','원장일']]};
+const PARAM_LABELS=Object.fromEntries(queryFields.params.concat([['deviation_pct','이격도']]));
+const PARAM_SKIP=new Set(['owner','strategy','strategy_id','symbol','ticker','mode','tier','tier_is_virtual','mismatch','reason','ledger_day','updated_at_kst','entry_signal']);
+const PARAM_PRICE_KEYS=new Set(['entry_price','target_price','fill_price']);
+const PARAM_ORDER=queryFields.params.map(f=>f[0]).filter(k=>!['strategy','symbol','mode','tier','entry_signal'].includes(k)).concat(['deviation_pct']);
+const PARAM_MODES=['바닥','중간','천장'];
+function paramCurrency(symbol){return /^[0-9]{6}$/.test(String(symbol||''))?'KRW':'USD';}
+function paramValueText(k,v,r,ccy){
+ if(v===null||v===undefined||v==='')return '';
+ if(PARAM_PRICE_KEYS.has(k)){const n=numeric(v);return n===null?String(v):fmtPrice(n,ccy);}
+ if(k==='hold_days'){const n=numeric(v);return n===null?String(v):fmt(n)+'일';}
+ if(ratioFields.has(k)){const n=numeric(v);return n===null?String(v):(n*100).toLocaleString('ko-KR',{maximumFractionDigits:2})+'%';}
+ if(k==='deviation_pct'){const n=numeric(v);return n===null?String(v):n.toLocaleString('ko-KR',{maximumFractionDigits:2})+'%';}
+ if(typeof v==='number')return Number.isFinite(v)?v.toLocaleString('ko-KR',{maximumFractionDigits:4}):String(v);
+ return String(v);
+}
+function paramSignalClass(sig){const t=String(sig||'');return /buy|매수/i.test(t)?'buy':/sell|매도/i.test(t)?'sell':'';}
+function paramModeClass(mode){const m=String(mode||'').trim();return m==='바닥'?'pm-floor':m==='중간'?'pm-mid':m==='천장'?'pm-high':'pm-other';}
+function paramKindOf(name,symbol,rows){
+ const key=String(name||'')+' '+String(symbol||'');
+ if(/IBS/i.test(key))return 'ibs';
+ if(/WTR|위대리|423920/i.test(key))return 'wtr';
+ if(/(2T|6T|9T)/i.test(key))return 'tier';
+ const modes=new Set(rows.map(r=>legacyText(r.mode)).filter(Boolean));
+ if(modes.size>1&&[...modes].some(m=>PARAM_MODES.includes(m)))return 'tier';
+ return 'plain';
+}
+function paramCommonFields(rows){
+ const common=new Set();
+ if(rows.length<2)return common;
+ PARAM_ORDER.concat(['entry_signal']).forEach(k=>{
+  const vals=rows.map(r=>r[k]).filter(v=>v!==null&&v!==undefined&&v!=='');
+  if(vals.length!==rows.length)return;
+  const first=vals[0];
+  if(vals.every(v=>String(v)===String(first)))common.add(k);
+ });
+ return common;
+}
+function paramModeGroups(rows){
+ const map=new Map();
+ rows.forEach((r,i)=>{const key=legacyText(r.mode);if(!map.has(key))map.set(key,[]);map.get(key).push({r,i});});
+ const keys=[...map.keys()].sort((a,b)=>{
+  const ia=PARAM_MODES.indexOf(a),ib=PARAM_MODES.indexOf(b);
+  const xa=ia<0?PARAM_MODES.length:ia,xb=ib<0?PARAM_MODES.length:ib;
+  if(xa!==xb)return xa-xb;
+  if(!a)return 1;if(!b)return -1;
+  return a.localeCompare(b);
+ });
+ return keys.map(k=>{
+  const list=map.get(k).slice().sort((A,B)=>{
+   const ta=tierNum(A.r.tier),tb=tierNum(B.r.tier);
+   const xa=ta===null?Infinity:ta,xb=tb===null?Infinity:tb;
+   if(xa!==xb)return xa-xb;
+   return A.i-B.i;
+  });
+  return {mode:k,rows:list.map(x=>x.r)};
+ });
+}
+function paramCellKeys(r,common){
+ const out=[];
+ PARAM_ORDER.forEach(k=>{if(common.has(k)||PARAM_SKIP.has(k))return;const v=r[k];if(v===null||v===undefined||v==='')return;out.push(k);});
+ Object.keys(r).forEach(k=>{
+  if(PARAM_ORDER.includes(k)||common.has(k)||PARAM_SKIP.has(k))return;
+  const v=r[k];if(v===null||v===undefined||v===''||typeof v==='object'||typeof v==='boolean')return;
+  out.push(k);
+ });
+ return out;
+}
+function paramRowBlock(r,common,ccy){
+ const block=create('div',undefined,'pm-row');
+ const tier=tierNum(r.tier);
+ const sig=common.has('entry_signal')?'':legacyText(r.entry_signal);
+ if(tier!==null||sig){
+  const rh=create('div',undefined,'pm-row-head');
+  if(tier!==null){
+   const wrap=create('span',undefined,'tier-wrap');
+   wrap.append(create('span','T'+tier,'tier tier-current'));
+   const virt=r.tier_is_virtual===true||/^(true|1|가상|y)$/i.test(legacyText(r.tier_is_virtual));
+   if(virt){const f=create('span','가상','tier-flag');f.title='가상 티어 (실주문 아님)';wrap.append(f);}
+   rh.append(wrap);
+  }
+  if(sig){const cls=paramSignalClass(sig);const chip=create('span',undefined,'pm-sig'+(cls?' '+cls:''));chip.textContent=sig;rh.append(chip);}
+  block.append(rh);
+ }
+ const grid=create('div',undefined,'param-grid pm-kv');
+ paramCellKeys(r,common).forEach(k=>{
+  const text=paramValueText(k,r[k],r,ccy);if(!text)return;
+  const cell=create('div',undefined,'param');cell.append(create('span',PARAM_LABELS[k]||k),create('b',text));grid.append(cell);
+ });
+ if(grid.childNodes.length)block.append(grid);
+ return block;
+}
+function paramCard(g,idx){
+ const card=create('article',undefined,'strategy-card pm-card pm-card-'+g.kind);
+ const head=create('header',undefined,'sc-head');
+ const sid=create('div',undefined,'sc-id'),title=create('div',undefined,'sc-title');
+ title.append(create('i',undefined,'sdot p'+(idx%7)+'-bg'),create('h2',g.name));
+ if(g.symbol)title.append(create('span',g.symbol,'ticker'));
+ if(g.kind==='wtr')title.append(create('span','위대리 전용 · 비티어','pm-role'));
+ else if(g.kind==='ibs')title.append(create('span','IBS 전용 · 비티어','pm-role'));
+ const meta=create('div',undefined,'sc-meta');
+ const modes=g.groups.map(m=>m.mode).filter(Boolean);
+ meta.append(create('span',(modes.length?modes.join(' · ')+' · ':'')+'파라미터 '+g.rows.length+'개'+(g.groups.length>1?' · 레짐 '+g.groups.length+'개':'')));
+ sid.append(title,meta);head.append(sid);card.append(head);
+ const common=paramCommonFields(g.rows);
+ const chips=create('div',undefined,'lg-signals pm-common');
+ const addChip=(label,text,cls)=>{const c=create('span',undefined,'lg-chip'+(cls?' '+cls:''));c.append(create('i',label),create('b',text));chips.append(c);};
+ if(common.has('entry_signal')){const v=legacyText(g.rows[0].entry_signal);if(v)addChip('진입 신호',v,paramSignalClass(v));}
+ [...common].forEach(k=>{if(k==='entry_signal')return;const text=paramValueText(k,g.rows[0][k],g.rows[0],g.ccy);if(text)addChip(PARAM_LABELS[k]||k,text);});
+ if(chips.childNodes.length)card.append(chips);
+ const body=create('div',undefined,'pm-body');
+ const multi=g.groups.length>1;
+ const grid=create('div',undefined,'pm-regimes'+(multi?' pm-multi'+(g.groups.length===3?' pm-cols-3':''):' pm-single'));
+ g.groups.forEach(mg=>{
+  if(g.kind!=='tier'&&g.groups.length<=1){
+   const plain=create('div',undefined,'pm-plain');
+   mg.rows.forEach(r=>plain.append(paramRowBlock(r,common,g.ccy)));
+   grid.append(plain);return;
+  }
+  const box=create('section',undefined,'pm-regime'+(mg.mode?' '+paramModeClass(mg.mode):''));
+  if(multi||mg.mode){
+   const bh=create('div',undefined,'pm-regime-head');
+   bh.append(create('span',mg.mode||'기타','pm-mode-badge'));
+   const tierRows=mg.rows.filter(r=>tierNum(r.tier)!==null).length;
+   bh.append(create('span','행 '+mg.rows.length+'개'+(tierRows?' · 티어 '+tierRows+'개':''),'pm-regime-count'));
+   box.append(bh);
+  }
+  mg.rows.forEach(r=>box.append(paramRowBlock(r,common,g.ccy)));
+  grid.append(box);
+ });
+ body.append(grid);card.append(body);return card;
+}
 function renderQueryView(){
  const meta=modes[page];
  if(!current){panel(meta[0],'미연결','먼저 계좌설정 API로 로그인해 주세요.');return;}
@@ -3627,11 +4154,41 @@ function renderQueryView(){
  if(!queryView||queryView.view!==page){panel(meta[0],'미연결','새로고침하면 조회해요.');return;}
  const when=queryView.as_of?'갱신일 '+queryView.as_of:'갱신일 미확인';
  if(!queryView.available){panel(meta[0],'미연결',when+' · 연결 안 됨 ('+(queryView.reason||'unavailable')+')');return;}
- const fields=queryFields[page];
  const rows=(Array.isArray(queryView.data)?queryView.data:[]).filter(r=>r&&r.owner===owner);
- const p=panel(meta[0],'조회',when+' · 출처 '+(queryView.source||'미확인')+' · 확인된 범위만 표시하고 미확인은 비워 둬요.');
- if(queryError)p.append(create('p','최신 조회 실패: '+queryError+' 마지막 성공 응답을 이 세션에서만 표시하고 있어요.','hint'));
- renderTable(p,{columns:fields.map(f=>f[1]).concat('상태'),rows:rows.map(r=>fields.map(([k])=>formatQueryValue(k,r)).concat(r.mismatch?'원장 불일치':(r.reason||null)))});
+ const summary=create('div',undefined,'ledger-summary pm-summary'),id=create('div',undefined,'ls-id');
+ id.append(create('strong',owner+' 전략 파라미터'),create('span',when+' · 출처 '+(queryView.source||'미확인')+' · 확인된 범위만 표시해요'));
+ const statsEl=create('div',undefined,'ls-stats');
+ const stat=(label,text)=>{const d=create('div',undefined,'ls-stat');d.append(create('span',label),create('b',text));statsEl.append(d);};
+ stat('전략',new Set(rows.map(r=>legacyText(r.strategy??r.strategy_id)||legacyText(r.symbol)||'기타')).size+'개');
+ stat('파라미터 행',rows.length+'개');
+ summary.append(id,statsEl);pane().append(summary);
+ if(queryError)pane().append(create('p','최신 조회 실패: '+queryError+' 마지막 성공 응답을 이 세션에서만 표시하고 있어요.','hint'));
+ if(!rows.length){const p=panel(meta[0],'조회','이 명의에 표시할 파라미터가 없어요.');p.append(create('p','이 명의에 표시할 행이 없어요.','empty'));pane().append(p);return;}
+ const groups=new Map();
+ rows.forEach(r=>{
+  const name=legacyText(r.strategy??r.strategy_id)||legacyText(r.symbol)||'기타';
+  const symbol=legacyText(r.symbol??r.ticker).toUpperCase();
+  const key=name+'|'+symbol;
+  if(!groups.has(key))groups.set(key,{name,symbol,rows:[]});
+  groups.get(key).rows.push(r);
+ });
+ const list=[...groups.values()].map(g=>{
+  const kind=paramKindOf(g.name,g.symbol,g.rows);
+  return {...g,kind,ccy:paramCurrency(g.symbol),groups:paramModeGroups(g.rows)};
+ });
+ const rank=g=>{const m=/(\d+)\s*T/i.exec(g.name);if(m)return Number(m[1]);if(/IBS/i.test(g.name))return 52;if(/WTR|위대리/i.test(g.name))return 51;return 90;};
+ const tierList=list.filter(g=>g.kind==='tier').sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name));
+ const otherList=list.filter(g=>g.kind!=='tier');
+ let idx=0;
+ if(tierList.length){
+  const h=create('div',undefined,'pm-section-head');h.append(document.createTextNode('레짐별 전략 파라미터'),create('span','바닥 · 중간 · 천장'));pane().append(h);
+  tierList.forEach(g=>pane().append(paramCard(g,idx++)));
+ }
+ if(otherList.length){
+  const allSpecial=otherList.every(g=>g.kind==='wtr'||g.kind==='ibs');
+  const h=create('div',undefined,'pm-section-head');h.append(document.createTextNode(allSpecial?'위대리 · IBS 전용 파라미터':'전용 전략 파라미터'),create('span',allSpecial?'티어·레짐 구분 없이 따로 표시':'티어·레짐 구분이 없는 전략'));pane().append(h);
+  otherList.forEach(g=>pane().append(paramCard(g,idx++)));
+ }
 }
 async function loadQueryView(force=false){
  if(!current||page!=='params'||(!force&&queryView?.view===page))return;
