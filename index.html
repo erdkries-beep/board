@@ -351,6 +351,14 @@ function patchDashboardHtml(source) {
   html = html.replace(/<\/head\s*>/i, () => '<link rel="stylesheet" href="board-display.css?v=20261217-sticky1"></head>');
   // Connect the strategy panel only after successful dashboard unlock.
   html = html.replace(/<\/body\s*>/i, () => "<scr" + "ipt src=\"dashboard-strategy.js?v=20261217-status1\" defer></scr" + "ipt></body>");
+  // Shinjeong long-term cash ratio: source record column I is the actual
+  // cash ratio, and tax/reserve totals are no longer considered there.
+  // Neutralize the SJ tax/reserve deduction in derived displays (trend,
+  // holdings) so the ratio follows the source cash ratio.
+  html = html.replace(/\b[A-Za-z_$][\w$]*\.taxReserveSum\b/g, "0");
+  html = html.replace(/현금\(세금·준비금 제외\)/g, "현금");
+  html = html.replace(/평가액 대비 현금성 자산 비율 \(SGOV 등 포함, 지급준비금 제외\)/g,
+    "평가액 대비 현금성 자산 비율 (SGOV 등 포함)");
   return html;
 }
 
