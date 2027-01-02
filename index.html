@@ -348,9 +348,9 @@ function patchDashboardHtml(source) {
   }
 
   // Load the approved visual skin without replacing any of the authenticated views.
-  html = html.replace(/<\/head\s*>/i, () => '<link rel="stylesheet" href="board-display.css?v=20261217-sticky1"></head>');
+  html = html.replace(/<\/head\s*>/i, () => '<link rel="stylesheet" href="board-display.css?v=20270102-accounttab1"></head>');
   // Connect the strategy panel only after successful dashboard unlock.
-  html = html.replace(/<\/body\s*>/i, () => "<scr" + "ipt src=\"dashboard-strategy.js?v=20261217-status1\" defer></scr" + "ipt></body>");
+  html = html.replace(/<\/body\s*>/i, () => "<scr" + "ipt src=\"dashboard-strategy.js?v=20270102-accounttab1\" defer></scr" + "ipt></body>");
   // Shinjeong long-term cash ratio: source record column I is the actual
   // cash ratio, and tax/reserve totals are no longer considered there.
   // Neutralize the SJ tax/reserve deduction in derived displays (trend,
